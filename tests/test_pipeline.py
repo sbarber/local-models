@@ -276,7 +276,7 @@ class ChangeDetectionTests(unittest.TestCase):
 
     def test_incomplete_release_does_not_replace_score_cache(self):
         from tempfile import TemporaryDirectory
-        with TemporaryDirectory(dir="/tmp/opencode") as directory:
+        with TemporaryDirectory(dir="/tmp/opencode" if Path("/tmp/opencode").is_dir() else None) as directory:
             cache = Path(directory) / "aa.json"
             cache.write_text("previous valid scores")
             current = {"name": "Current", "release": {"slug": "current"},
