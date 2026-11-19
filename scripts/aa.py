@@ -17,9 +17,12 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 URL = "https://artificialanalysis.ai/leaderboards/models"
+RELEASES = "https://artificialanalysis.ai/models/releases"
 METHODOLOGY = "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, ".cache", "aa_models.json")
@@ -74,18 +77,49 @@ def _scored_array(txt, key, url):
     return arr
 
 
+def _releases():
+    """Every release on the releases page: slug, deprecated flag, creator, model names."""
+    txt = _rsc(RELEASES)
+    for i in (m.start() for m in re.finditer(r'"releases":\[\{', txt)):
+        arr, _ = json.JSONDecoder().raw_decode(txt[i + len('"releases":'):])
+        arr = [r for r in arr if isinstance(r, dict)]
+        if any(r.get("deprecated") for r in arr):
+            return arr
+    sys.exit(f'AA page format changed: no "releases" array with deprecated releases in {RELEASES}. Update scripts/aa.py.')
+
+
+def _slug(m):
+    return (m.get("release") or {}).get("slug") or m.get("slug")
+
+
+def _release_models(release):
+    page = f"https://artificialanalysis.ai/models/{release['slug']}"
+    try:
+        arr = _scored_array(_rsc(page), "initialModels", page)
+    except urllib.error.HTTPError:
+        return []
+    rows = [m for m in arr if _slug(m) == release["slug"]]
+    for m in rows:
+        m.setdefault("modelCreatorName", (m.get("creator") or {}).get("name")
+                     or (release.get("creator") or {}).get("name"))
+    return rows
+
+
 def fetch():
     # Since October 2026 the leaderboard embeds only current models ("initialModels").
-    # Deprecated models are still scored on every model page's "models" array, which
-    # names the creator in a "creator" object instead of "modelCreatorName".
+    # Since November 2026 deprecated models are scored only on their own model page
+    # (its "initialModels" array lists the release's variants plus comparison models);
+    # the releases page lists every deprecated release with its model names.
     models = _scored_array(_rsc(URL), "initialModels", URL)
-    page = f"https://artificialanalysis.ai/models/{models[0]['slug']}"
     known = {m["name"] for m in models}
-    for m in _scored_array(_rsc(page), "models", page):
-        if m["name"] in known:
-            continue
-        m.setdefault("modelCreatorName", (m.get("creator") or {}).get("name"))
-        models.append(m)
+    current = {_slug(m) for m in models}
+    releases = [r for r in _releases() if r["slug"] not in current]
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        for rows in pool.map(_release_models, releases):
+            for m in rows:
+                if m["name"] not in known:
+                    known.add(m["name"])
+                    models.append(m)
     os.makedirs(os.path.dirname(CACHE), exist_ok=True)
     with open(CACHE, "w") as f:
         json.dump(models, f)

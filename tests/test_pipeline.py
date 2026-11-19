@@ -3,6 +3,7 @@
 import json
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -247,6 +248,14 @@ class ChangeDetectionTests(unittest.TestCase):
                                "scores": {"terminalbench-2-1": 0.3, "humanitys-last-exam": 0.1}})
         self.assertEqual((m["terminalBench21"], m["hle"], m["lcr"]), (0.3, 0.1, None))
         self.assertNotIn("scores", m)
+
+    def test_deprecated_release_page_keeps_only_its_own_rows(self):
+        own = {"name": "Old (High)", "release": {"slug": "old"}, "intelligenceIndex": 1, "terminalBench21": 0.2}
+        other = {"name": "Comparison", "release": {"slug": "new"}, "intelligenceIndex": 1, "terminalBench21": 0.3}
+        with mock.patch.object(aa, "_rsc", return_value='"initialModels":' + json.dumps([own, other])):
+            rows = aa._release_models({"slug": "old", "creator": {"name": "Lab"}})
+        self.assertEqual([m["name"] for m in rows], ["Old (High)"])
+        self.assertEqual(rows[0]["modelCreatorName"], "Lab")
 
     def test_general_score_needs_no_omniscience(self):
         # GS = HLE 10, AA-LCR 5; AA-Omniscience (2026-11-02) and CritPt (2026-11-04) left out.
