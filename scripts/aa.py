@@ -17,7 +17,6 @@ import json
 import os
 import re
 import sys
-import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -48,6 +47,7 @@ def _rsc(url):
 # (checked value-for-value against a model page's "models" array on 2026-10-26).
 SCORE_SLUGS = {
     "humanitys-last-exam": "hle",
+    "hle-diamond": "hleDiamond",
     "critpt": "critpt",
     "omniscience-accuracy": "omniscienceAccuracy",
     "artificial-analysis-long-context-reasoning": "lcr",
@@ -94,11 +94,12 @@ def _slug(m):
 
 def _release_models(release):
     page = f"https://artificialanalysis.ai/models/{release['slug']}"
-    try:
-        arr = _scored_array(_rsc(page), "initialModels", page)
-    except urllib.error.HTTPError:
-        return []
+    arr = _scored_array(_rsc(page), "initialModels", page)
     rows = [m for m in arr if _slug(m) == release["slug"]]
+    expected = set(release.get("modelNames") or [])
+    found = {m["name"] for m in rows}
+    if not rows or expected - found:
+        raise ValueError(f"AA release page {page} missing scored rows: {sorted(expected - found) or [release['slug']]}")
     for m in rows:
         m.setdefault("modelCreatorName", (m.get("creator") or {}).get("name")
                      or (release.get("creator") or {}).get("name"))

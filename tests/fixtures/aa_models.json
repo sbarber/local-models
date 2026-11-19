@@ -712,5 +712,33 @@
     "modelCreatorName": "OpenBMB",
     "isOpenWeights": true,
     "deprecated": false
+  },
+  {
+    "name": "LFM3-1.7B",
+    "hle": null,
+    "critpt": null,
+    "omniscienceAccuracy": 0.06633333333333333,
+    "omniscience": -1.2333333333333334,
+    "lcr": null,
+    "terminalBench21": null,
+    "intelligenceIndex": 5.99389916662478,
+    "intelligenceIndexIsEstimated": null,
+    "modelCreatorName": "Liquid AI",
+    "isOpenWeights": true,
+    "deprecated": false
+  },
+  {
+    "name": "LFM3-VL-2B",
+    "hle": null,
+    "critpt": null,
+    "omniscienceAccuracy": 0.08733333333333333,
+    "omniscience": -75.9,
+    "lcr": null,
+    "terminalBench21": null,
+    "intelligenceIndex": 1.70629313092144,
+    "intelligenceIndexIsEstimated": null,
+    "modelCreatorName": "Liquid AI",
+    "isOpenWeights": true,
+    "deprecated": false
   }
 ]

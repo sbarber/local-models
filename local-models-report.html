@@ -357,12 +357,16 @@ models <a href="#ref-18">[18]</a>.</li>
 </ul></li>
 <li><strong>Equivalent paid model</strong>: a paid model whose score on
 the same benchmark is close. Among paid models within 3 points, current
-models come before deprecated ones, then the closest score. It's marked
-<strong>low confidence</strong> when the local model's score is
-vendor-reported: the paid model's score comes from AA, so the two
-weren't measured by the same tester, and differences in how they were
-run can easily exceed 3 points <a href="#ref-17">[17]</a><a
-href="#ref-7">[7]</a>.</li>
+models come before deprecated ones, then the closest score. Most Agentic
+coding equivalents are deprecated models: AA still publishes
+Terminal-Bench 2.1 scores for them, but hasn't scored many current paid
+models on that benchmark, including GPT-6.2 Astra and Sol <a
+href="#ref-7">[7]</a>. An equivalent is a benchmark comparison, not a
+suggestion to subscribe to that model. It's marked <strong>low
+confidence</strong> when the local model's score is vendor-reported: the
+paid model's score comes from AA, so the two weren't measured by the
+same tester, and differences in how they were run can easily exceed 3
+points <a href="#ref-17">[17]</a><a href="#ref-7">[7]</a>.</li>
 <li><strong>Est. tok/s</strong>: estimated output speed, computed as 0.6
 × memory bandwidth ÷ GB of weights read per token. It's a rough
 estimate, <strong>never measured</strong> (unsourced). The range runs
@@ -2875,7 +2879,7 @@ href="#ref-65">[65]</a>:</p>
       },
     },
   },
-  &quot;compaction&quot;: { &quot;auto&quot;: true, &quot;background&quot;: false },
+  &quot;compaction&quot;: { &quot;auto&quot;: true },
 }</code></pre>
 <ul>
 <li><strong><code>limit.context</code> must equal the model's
@@ -2887,15 +2891,17 @@ applies, so at 64k it keeps 16k free; at 128k about 19.7k is kept free.
 <code>compaction.buffer</code> takes a percentage, such as
 <code>"20%"</code>, as well as a token count <a
 href="#ref-1">[1]</a>.</li>
-<li><strong>Turn off background compaction for local models.</strong> By
-default OpenCode writes the compaction summary ahead of time, while the
-session keeps going, and a summary that ends up unused still costs
-tokens <a href="#ref-69">[69]</a><a href="#ref-1">[1]</a>. Ollama
-processes one request per model at a time by default and queues the rest
-<a href="#ref-55">[55]</a>, so on a local model the summary and the
-session's next step wait on each other rather than run side by side
-(estimate). <code>"background": false</code> writes the summary only
-when compaction is due <a href="#ref-69">[69]</a>.</li>
+<li><strong>Background compaction is optional.</strong> OpenCode writes
+a summary ahead of time by default, while the session keeps going; an
+unused summary still costs tokens <a href="#ref-69">[69]</a><a
+href="#ref-1">[1]</a>. Ollama defaults to one parallel request per model
+<a href="#ref-55">[55]</a>, so summary generation could contend with the
+next step if both reach Ollama together (estimate). The example keeps
+OpenCode's default; if you observe contention or want to avoid unused
+summaries, set <code>"compaction": { "background": false }</code> to
+write the summary only when compaction is due <a
+href="#ref-69">[69]</a>. Preparing it during idle time can instead make
+compaction less disruptive.</li>
 <li><strong>Malformed tool calls fail visibly.</strong> OpenCode doesn't
 repair bad tool-call JSON; it sends the model a tool error so it can
 retry <a href="#ref-71">[71]</a>. So a model that sometimes emits
@@ -3117,11 +3123,11 @@ two_bit_rule: 2-bit tags rankable only as the vendor's own quantization-aware re
 mac_tag_choice: best build per model per tier, GGUF or MLX (MLX within 10% wins); user decision 2026-10-15
 new_models_2026-11-10: mimo-v2.6:9b (vendor TB 37.1, harness unstated; no AA) and ripple-preview:65b (vendor TB 80.5 Terminus 2; dense, fails speed) not ranked; kimi-k3.1-pro cloud-only; autotrust-jev, pplx-decider-flash decision models
 new_models_2026-11-19: inkling-2-small cloud-only (AA GS 57.2, TB 81.3); K2 Horizon family on AA but not in the Ollama library
-lfm3: lfm3 (vendor TB 12.9) and lfm3-vl/-audio/-omni have no GS (AA lists LFM3-1.7B and LFM3-VL-2B with Index only); recorded in candidates.json, not ranked
+lfm3: lfm3 (vendor TB 12.9) and lfm3-vl/-audio/-omni have no GS (AA lists LFM3-1.7B and LFM3-VL-2B with Index only); lfm3 and lfm3-vl AA rows and local tags recorded in candidates.json, not ranked
 open_watched_issues: 19439,19273,19268,19191,18754,16279,18131,17426,15880,17362,18840,17778,18649,18390,18354,16383,18053,18530,17882,17562,11991,12203,17197,16992,17957,13820,17602,17638,17656,18269,18275,15445,15315,18468,15670,17568,18861,15573,15719,16686,12751,18421,18658,18659,17765,19057,17347,14986,19549,19529,19493,19694,19650
 watched_note: open_watched_issues includes unverified tool-call reports tracked for confirmation only (not shown in the report; see candidates.json tool_call_note)
 fleet_sha256: 3204c373cf09e4896f6290db09d8ac30a3ac95797f3ed910db649f1a7d860088
-candidates_sha256: cbae9a98b458b3e81a653c8cfd1e2ec4b9d864b8f67304a2719f615b619c14a4
+candidates_sha256: 3ede5f45d46e065e91882f53cbfdf173ef40b4d76c6426f2e4a370e2db217f85
 [picks]
 Mac M1 8 GB | general | 1 | qwen3:4b-thinking-2507-q4_K_M | GS 16.6
 Mac M1 8 GB | general | 2 | granite4.2:3b-q4_K_M | GS 12.5

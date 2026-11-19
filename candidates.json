@@ -1221,8 +1221,31 @@
       },
       "tag_tb": {},
       "score_source": "vendor",
-      "aa_name": null,
+      "aa_name": "LFM3-1.7B",
       "tb_harness": "opencode"
+    },
+    {
+      "name": "lfm3-vl:2b",
+      "total": 1.92,
+      "active": null,
+      "gs": null,
+      "tb": null,
+      "flag": false,
+      "tags": {
+        "lfm3-vl:2b-q4_K_M": {
+          "size_gb": 1.5,
+          "format": "gguf",
+          "kv64k_gb": 0.81
+        },
+        "lfm3-vl:2b-nvfp4": {
+          "size_gb": 1.75,
+          "format": "mlx",
+          "kv64k_gb": 0.81
+        }
+      },
+      "tag_tb": {},
+      "score_source": "AA (2026-11-19; no GS or Terminal-Bench 2.1)",
+      "aa_name": "LFM3-VL-2B"
     },
     {
       "name": "qwen3-vl:4b-thinking",

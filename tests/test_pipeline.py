@@ -3,8 +3,9 @@
 import json
 import sys
 import unittest
-from unittest import mock
 from pathlib import Path
+from unittest import mock
+from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -245,8 +246,10 @@ class ChangeDetectionTests(unittest.TestCase):
 
     def test_nested_leaderboard_scores_are_flattened(self):
         m = aa.flatten_scores({"name": "x", "intelligenceIndex": 20,
-                               "scores": {"terminalbench-2-1": 0.3, "humanitys-last-exam": 0.1}})
+                               "scores": {"terminalbench-2-1": 0.3, "humanitys-last-exam": 0.1,
+                                          "hle-diamond": 0.2}})
         self.assertEqual((m["terminalBench21"], m["hle"], m["lcr"]), (0.3, 0.1, None))
+        self.assertEqual(m["hleDiamond"], 0.2)
         self.assertNotIn("scores", m)
 
     def test_deprecated_release_page_keeps_only_its_own_rows(self):
@@ -256,6 +259,34 @@ class ChangeDetectionTests(unittest.TestCase):
             rows = aa._release_models({"slug": "old", "creator": {"name": "Lab"}})
         self.assertEqual([m["name"] for m in rows], ["Old (High)"])
         self.assertEqual(rows[0]["modelCreatorName"], "Lab")
+
+    def test_release_page_failure_cannot_silently_drop_scores(self):
+        release = {"slug": "old", "modelNames": ["Old (High)"]}
+        with mock.patch.object(aa, "_rsc", side_effect=HTTPError("https://example.test", 429, "rate limited", {}, None)):
+            with self.assertRaises(HTTPError):
+                aa._release_models(release)
+
+    def test_release_page_missing_own_rows_is_incomplete(self):
+        comparison = {"name": "Comparison", "release": {"slug": "new"},
+                      "intelligenceIndex": 1, "terminalBench21": 0.3}
+        release = {"slug": "old", "modelNames": ["Old (High)"]}
+        with mock.patch.object(aa, "_rsc", return_value='"initialModels":' + json.dumps([comparison])):
+            with self.assertRaisesRegex(ValueError, "Old \\(High\\)"):
+                aa._release_models(release)
+
+    def test_incomplete_release_does_not_replace_score_cache(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory(dir="/tmp/opencode") as directory:
+            cache = Path(directory) / "aa.json"
+            cache.write_text("previous valid scores")
+            current = {"name": "Current", "release": {"slug": "current"},
+                       "intelligenceIndex": 1, "terminalBench21": 0.2}
+            with mock.patch.object(aa, "CACHE", str(cache)), \
+                 mock.patch.object(aa, "_rsc", return_value='"initialModels":' + json.dumps([current])), \
+                 mock.patch.object(aa, "_releases", return_value=[{"slug": "old", "modelNames": ["Old"]}]):
+                with self.assertRaisesRegex(ValueError, "Old"):
+                    aa.fetch()
+            self.assertEqual(cache.read_text(), "previous valid scores")
 
     def test_general_score_needs_no_omniscience(self):
         # GS = HLE 10, AA-LCR 5; AA-Omniscience (2026-11-02) and CritPt (2026-11-04) left out.
