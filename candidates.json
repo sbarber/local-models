@@ -1,11 +1,12 @@
 {
-  "source_date": "2026-11-19",
+  "source_date": "2026-11-27",
   "models": [
     {
       "name": "qwen3.5:0.8b",
       "total": 0.8,
       "active": null,
       "gs": 3.7,
+      "gs5": null,
       "tb": 0,
       "flag": false,
       "tags": {
@@ -29,6 +30,7 @@
       "total": 2,
       "active": null,
       "gs": 8.7,
+      "gs5": null,
       "tb": 3.0,
       "flag": false,
       "tags": {
@@ -52,6 +54,7 @@
       "total": 4,
       "active": null,
       "gs": 27.6,
+      "gs5": null,
       "tb": 25.8,
       "flag": false,
       "tags": {
@@ -75,6 +78,7 @@
       "total": 9,
       "active": null,
       "gs": 33.3,
+      "gs5": null,
       "tb": 29.2,
       "flag": false,
       "tags": {
@@ -98,6 +102,7 @@
       "total": 27,
       "active": null,
       "gs": 41.8,
+      "gs5": null,
       "tb": null,
       "flag": false,
       "tags": {
@@ -131,6 +136,7 @@
       "total": 35,
       "active": 3,
       "gs": 38.0,
+      "gs5": null,
       "tb": null,
       "flag": false,
       "tags": {
@@ -164,6 +170,7 @@
       "total": 122,
       "active": 10,
       "gs": 42.3,
+      "gs5": 6.0,
       "tb": 47.6,
       "flag": false,
       "tags": {
@@ -178,7 +185,7 @@
       "aa_name": "Qwen3.5 122B A10B (Reasoning)",
       "arena": {
         "name": "Qwen3.5-122B-A10B",
-        "rating": 1416,
+        "rating": 1417,
         "ci": 4
       }
     },
@@ -187,6 +194,7 @@
       "total": 27,
       "active": null,
       "gs": 41.2,
+      "gs5": null,
       "tb": 60.7,
       "flag": false,
       "tags": {
@@ -210,6 +218,7 @@
       "total": 35,
       "active": 3,
       "gs": 38.7,
+      "gs5": 6.8,
       "tb": 44.9,
       "flag": false,
       "tags": {
@@ -233,6 +242,7 @@
       "total": 27,
       "active": null,
       "gs": 35.9,
+      "gs5": 8.7,
       "tb": 65.2,
       "flag": false,
       "tags": {
@@ -252,7 +262,7 @@
       "aa_name": "Qwen3.8 27B (Medium)",
       "arena": {
         "name": "Qwen3.8-27B",
-        "rating": 1434,
+        "rating": 1435,
         "ci": 4
       }
     },
@@ -261,6 +271,7 @@
       "total": 176,
       "active": 6,
       "gs": 51.9,
+      "gs5": 16.1,
       "tb": 86.1,
       "flag": false,
       "tags": {
@@ -284,6 +295,7 @@
       "total": 5.1,
       "active": null,
       "gs": 8.6,
+      "gs5": null,
       "tb": 0.4,
       "flag": false,
       "tags": {
@@ -307,6 +319,7 @@
       "total": 8,
       "active": null,
       "gs": 13.2,
+      "gs5": null,
       "tb": 1.9,
       "flag": false,
       "tags": {
@@ -330,6 +343,7 @@
       "total": 12,
       "active": null,
       "gs": 31.7,
+      "gs5": null,
       "tb": 27.3,
       "flag": false,
       "tags": {
@@ -353,6 +367,7 @@
       "total": 26,
       "active": 4,
       "gs": 34.8,
+      "gs5": 5.0,
       "tb": 39.0,
       "flag": false,
       "tags": {
@@ -372,7 +387,7 @@
       "aa_name": "Gemma 4 26B A4B (Reasoning)",
       "arena": {
         "name": "Gemma 4 26B A4B",
-        "rating": 1437,
+        "rating": 1438,
         "ci": 7
       }
     },
@@ -381,6 +396,7 @@
       "total": 31,
       "active": null,
       "gs": 39.0,
+      "gs5": 6.8,
       "tb": 43.4,
       "flag": false,
       "tags": {
@@ -409,6 +425,7 @@
       "total": 30,
       "active": null,
       "gs": 42.4,
+      "gs5": 9.4,
       "tb": 51.7,
       "flag": false,
       "tags": {
@@ -437,6 +454,7 @@
       "total": 120,
       "active": 12,
       "gs": 43.5,
+      "gs5": 8.5,
       "tb": 66.7,
       "flag": false,
       "tags": {
@@ -468,6 +486,7 @@
       "total": 30,
       "active": 3,
       "gs": 27.2,
+      "gs5": null,
       "tb": 24.3,
       "flag": false,
       "tags": {
@@ -496,6 +515,7 @@
       "total": 74,
       "active": 9,
       "gs": 39.7,
+      "gs5": null,
       "tb": 51.0,
       "flag": false,
       "tags": {
@@ -518,6 +538,7 @@
       "total": 30,
       "active": 3,
       "gs": 19.8,
+      "gs5": null,
       "tb": 35.6,
       "flag": false,
       "tags": {
@@ -541,6 +562,7 @@
       "total": 3,
       "active": null,
       "gs": 12.5,
+      "gs5": null,
       "tb": 13.9,
       "flag": false,
       "tags": {
@@ -564,6 +586,7 @@
       "total": 8,
       "active": null,
       "gs": 21.5,
+      "gs5": null,
       "tb": 18.4,
       "flag": false,
       "tags": {
@@ -578,7 +601,7 @@
       "aa_name": "Granite 4.2 8B",
       "arena": {
         "name": "Granite 4.2 8B",
-        "rating": 1290,
+        "rating": 1289,
         "ci": 11
       }
     },
@@ -587,6 +610,7 @@
       "total": 30,
       "active": null,
       "gs": 23.8,
+      "gs5": null,
       "tb": 26.6,
       "flag": false,
       "tags": {
@@ -601,7 +625,7 @@
       "aa_name": "Granite 4.2 30B",
       "arena": {
         "name": "Granite 4.2 30B",
-        "rating": 1340,
+        "rating": 1339,
         "ci": 11
       }
     },
@@ -610,6 +634,7 @@
       "total": 0.35,
       "active": null,
       "gs": 4.3,
+      "gs5": null,
       "tb": null,
       "flag": false,
       "tags": {
@@ -628,6 +653,7 @@
       "total": 1.5,
       "active": null,
       "gs": 5.7,
+      "gs5": null,
       "tb": null,
       "flag": false,
       "tags": {
@@ -646,6 +672,7 @@
       "total": 3,
       "active": null,
       "gs": 5.7,
+      "gs5": null,
       "tb": null,
       "flag": false,
       "tags": {
@@ -664,6 +691,7 @@
       "total": 4,
       "active": null,
       "gs": 6.8,
+      "gs5": null,
       "tb": null,
       "flag": false,
       "tags": {
@@ -682,6 +710,7 @@
       "total": 8.3,
       "active": 1.5,
       "gs": 4.6,
+      "gs5": null,
       "tb": null,
       "flag": false,
       "tags": {
@@ -700,6 +729,7 @@
       "total": 4,
       "active": null,
       "gs": 16.6,
+      "gs5": null,
       "tb": null,
       "flag": false,
       "tags": {
@@ -718,6 +748,7 @@
       "total": 30,
       "active": 3,
       "gs": 27.3,
+      "gs5": null,
       "tb": 1.5,
       "flag": false,
       "tags": {
@@ -736,6 +767,7 @@
       "total": 80,
       "active": 3,
       "gs": 29.6,
+      "gs5": null,
       "tb": 6.7,
       "flag": false,
       "tags": {
@@ -750,7 +782,7 @@
       "aa_name": "Qwen3 Next 80B A3B (Reasoning)",
       "arena": {
         "name": "Qwen3-Next-80B-A3B-Thinking",
-        "rating": 1369,
+        "rating": 1370,
         "ci": 6
       }
     },
@@ -759,6 +791,7 @@
       "total": 9,
       "active": null,
       "gs": null,
+      "gs5": null,
       "tb": 43.1,
       "flag": false,
       "tags": {
@@ -778,6 +811,7 @@
       "total": 35,
       "active": 3,
       "gs": null,
+      "gs5": null,
       "tb": 64.2,
       "flag": false,
       "tags": {
@@ -797,6 +831,7 @@
       "total": 9,
       "active": null,
       "gs": null,
+      "gs5": null,
       "tb": 46.2,
       "flag": false,
       "tags": {
@@ -816,6 +851,7 @@
       "total": 35,
       "active": 3,
       "gs": null,
+      "gs5": null,
       "tb": 67.8,
       "flag": false,
       "tags": {
@@ -835,6 +871,7 @@
       "total": 117,
       "active": 5.1,
       "gs": 30.4,
+      "gs5": null,
       "tb": 26.2,
       "flag": false,
       "tags": {
@@ -858,6 +895,7 @@
       "total": 21,
       "active": 3.6,
       "gs": 18.9,
+      "gs5": null,
       "tb": 13.9,
       "flag": false,
       "tags": {
@@ -872,7 +910,7 @@
       "aa_name": "gpt-oss-20b (High)",
       "arena": {
         "name": "gpt-oss-20b",
-        "rating": 1318,
+        "rating": 1317,
         "ci": 6
       }
     },
@@ -881,6 +919,7 @@
       "total": 120,
       "active": 12,
       "gs": 35.7,
+      "gs5": null,
       "tb": 38.6,
       "flag": false,
       "tags": {
@@ -904,6 +943,7 @@
       "total": 80,
       "active": 3,
       "gs": 22.4,
+      "gs5": null,
       "tb": 38.2,
       "flag": false,
       "tags": {
@@ -922,6 +962,7 @@
       "total": 24,
       "active": null,
       "gs": 11.7,
+      "gs5": null,
       "tb": 29.6,
       "flag": false,
       "tags": {
@@ -940,6 +981,7 @@
       "total": 30,
       "active": 3,
       "gs": 21.1,
+      "gs5": null,
       "tb": 20.6,
       "flag": false,
       "tags": {
@@ -963,6 +1005,7 @@
       "total": 30,
       "active": 3,
       "gs": 19.0,
+      "gs5": null,
       "tb": null,
       "flag": false,
       "tags": {
@@ -986,6 +1029,7 @@
       "total": 128,
       "active": null,
       "gs": 32.3,
+      "gs5": null,
       "tb": 50.6,
       "flag": false,
       "tags": {
@@ -1009,6 +1053,7 @@
       "total": 123,
       "active": null,
       "gs": 13.2,
+      "gs5": null,
       "tb": 30.3,
       "flag": false,
       "tags": {
@@ -1027,6 +1072,7 @@
       "total": 39.8,
       "active": 2.5,
       "gs": null,
+      "gs5": null,
       "tb": 54.9,
       "flag": false,
       "tags": {
@@ -1038,8 +1084,7 @@
         "flint:40b-a2b-gguf-nvfp4": {
           "size_gb": 23.0,
           "format": "gguf",
-          "kv64k_gb": 1.92,
-          "mac": false
+          "kv64k_gb": 1.92
         },
         "flint:40b-a2b-q4_1": {
           "size_gb": 26.0,
@@ -1059,6 +1104,7 @@
       "total": 122,
       "active": 10,
       "gs": null,
+      "gs5": null,
       "tb": 81.2,
       "flag": false,
       "tags": {
@@ -1083,6 +1129,7 @@
       "total": 9,
       "active": null,
       "gs": null,
+      "gs5": null,
       "tb": 37.1,
       "flag": false,
       "tags": {
@@ -1107,6 +1154,7 @@
       "total": 65,
       "active": null,
       "gs": null,
+      "gs5": null,
       "tb": 80.5,
       "flag": false,
       "tags": {
@@ -1131,6 +1179,7 @@
       "total": 4,
       "active": null,
       "gs": 10.5,
+      "gs5": null,
       "tb": 3.7,
       "flag": false,
       "tags": {
@@ -1154,6 +1203,7 @@
       "total": 30,
       "active": 3,
       "gs": 20.3,
+      "gs5": null,
       "tb": 6.7,
       "flag": false,
       "tags": {
@@ -1182,6 +1232,7 @@
       "total": 33,
       "active": 3,
       "gs": 16.4,
+      "gs5": null,
       "tb": 6.7,
       "flag": false,
       "tags": {
@@ -1205,6 +1256,7 @@
       "total": 1.73,
       "active": null,
       "gs": null,
+      "gs5": null,
       "tb": 12.9,
       "flag": false,
       "tags": {
@@ -1229,6 +1281,7 @@
       "total": 1.92,
       "active": null,
       "gs": null,
+      "gs5": null,
       "tb": null,
       "flag": false,
       "tags": {
@@ -1252,6 +1305,7 @@
       "total": 4,
       "active": null,
       "gs": 10.2,
+      "gs5": null,
       "tb": null,
       "flag": false,
       "tags": {
@@ -1270,6 +1324,7 @@
       "total": 8,
       "active": null,
       "gs": 13.7,
+      "gs5": null,
       "tb": null,
       "flag": false,
       "tags": {
@@ -1288,6 +1343,7 @@
       "total": 32,
       "active": null,
       "gs": 25.2,
+      "gs5": null,
       "tb": null,
       "flag": false,
       "tags": {
@@ -1306,6 +1362,7 @@
       "total": 3,
       "active": null,
       "gs": 9.3,
+      "gs5": null,
       "tb": 0.0,
       "flag": false,
       "tags": {
@@ -1324,6 +1381,7 @@
       "total": 8,
       "active": null,
       "gs": 11.4,
+      "gs5": null,
       "tb": 4.1,
       "flag": false,
       "tags": {
@@ -1342,6 +1400,7 @@
       "total": 14,
       "active": null,
       "gs": 11.9,
+      "gs5": null,
       "tb": 9.7,
       "flag": false,
       "tags": {
@@ -1360,6 +1419,7 @@
       "total": 1.2,
       "active": null,
       "gs": 5.7,
+      "gs5": null,
       "tb": 0.0,
       "flag": false,
       "tags": {
@@ -1372,12 +1432,43 @@
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
       "aa_name": "MiniCPM-V 4.6 1.3B"
+    },
+    {
+      "name": "inkling-2-mini",
+      "total": 26.4,
+      "active": 5.4,
+      "gs": null,
+      "gs5": 15.7,
+      "tb": 71.6,
+      "flag": false,
+      "tags": {
+        "inkling-2-mini:26b-a5b-iq4_NL": {
+          "size_gb": 19.0,
+          "format": "gguf",
+          "kv64k_gb": 2.32
+        },
+        "inkling-2-mini:26b-a5b-nvfp4": {
+          "size_gb": 20.19,
+          "format": "mlx",
+          "kv64k_gb": 2.32
+        }
+      },
+      "tag_tb": {},
+      "score_source": "vendor",
+      "aa_name": "Inkling 2 Mini",
+      "tb_harness": "pi",
+      "arena": {
+        "name": "Inkling 2 Mini",
+        "rating": 1367,
+        "ci": 15
+      }
     }
   ],
-  "kv_note": "kv64k_gb: f16 K+V at 65536 tokens from the GGUF header of the model's GGUF tag (attention layers only; sliding layers hold the window). MLX tags use the same value. glm-4.7-flash uses MLA, so its figure overstates. qwen3-next has no full_attention_interval key; llama.cpp defaults it to 4 (src/models/qwen3next.cpp), so 12 of 48 layers hold context.",
-  "params_note": "qwen3.8-flash-next: 125B MoE parameters plus a 51B n-gram embedding table (Ollama library page); total counts all 176B in the file, 6B active. flint: 39.8B total, ~2.5B active incl. output head (Hugging Face card). ornith-1.5:122b: 10B active is inferred from its config (same layout as Qwen3.5-122B-A10B: 48 layers, 256 experts, 8 routed); the card gives no active count. nemotron-3-nano:30b and nemotron3:33b: from the tag/AA names. nemotron-3.5-bolt:74b: 74B total, 9B active (NVIDIA card and Ollama page). minicpm-v4.6: SigLIP2-400M vision encoder plus Qwen3.5-0.8B LLM (OpenBMB card); tool support from its GGUF chat template (no renderer or parser in the registry config). mimo-v2.6:9b: fine-tune of Qwen3.5-9B (Xiaomi card), MIT; parser qwen3.5, renderer mimo-v2.6. ripple-preview:65b: 65B dense (Ricursive card), Apache 2.0; parser and renderer ripple; MLX tag ships num_ctx 16384.",
-  "tag_flag_note": "flint GGUF tags (40b-a2b-q4_1, 40b-a2b-gguf-nvfp4) require Ollama 0.40.9, stable since 2026-10-22; Recursive's NVFP4 score (TB 53.7) applies to 40b-a2b-gguf-nvfp4 only. flint is not flagged: open #19191 (integer tool arguments from history re-emitted as float strings) is in the flint renderer, not the parser, so Ranking rule 3 doesn't apply; the report cautions instead. A tag with \"mac\": false is skipped on Mac tiers: flint:40b-a2b-gguf-nvfp4 is NVFP4 GGUF, which llama.cpp b11803 (Ollama 0.40.9) can't run on Metal, nor can b11845 (Ollama 0.40.11); Recursive points Apple silicon to the Q4_1 GGUF. nemotron-3.5-bolt:74b-a9b-iq2 is NVIDIA's quantization-aware IQ2_XXS release (the only local 74B build); Ollama's page says Apple Silicon/Metal isn't supported for 74B-A9B, so \"mac\": false. Its TB 51.0 is NVIDIA's score for this build (card); its GS 39.7 is AA's, whose model page links the BF16 weights.",
-  "arena_note": "arena: LMArena text leaderboard with style control, category overall, published 2026-11-18 (huggingface.co/datasets/lmarena-ai/leaderboard-dataset, config text_style_control, split latest). Shown beside GS, not used in it (user decision 2026-11-04). Mapped by exact model; ci = half the 95% interval.",
-  "tb_harness_note": "tb_harness: harness behind a vendor Terminal-Bench 2.1 score. Only terminus-2 (AA's harness) counts (user decision 2026-11-04). Ornith 1.0/1.5 9B and 35B: Terminus-2 rows on ornith.ai/ornith_1_5.html. Flint: card says Terminal-Bench uses Terminus 2. nemotron-3.5-super: NeMo Gym recipe nemotron_recipes/super-3.5/terminal-bench-2.1.yaml uses the Terminus-2 agent. nemotron-3.5-bolt:74b: card names no harness and NeMo Gym has no Bolt recipe. ornith-1.5:122b: card footnote describes only the Claude Code setup. lfm3: Liquid ran it with OpenCode. mimo-v2.6:9b: Xiaomi's card and MiMo-V2.6 technical report give TB 2.1 37.1 (avg@1) without naming the harness. ripple-preview:65b: Ricursive's card lists 80.5 in its 'Terminal-Bench 2.1 (Terminus 2)' row (BF16).",
-  "tool_call_note": "flag: true only for a tool-call bug an Ollama member/owner/collaborator has confirmed (reproduced, acknowledged, or own fix PR linked); such a model is excluded from coding. Unverified reports are not mentioned in the report (user decision 2026-11-04). As of 2026-11-19 none is confirmed. Unverified open tool-call reports tracked for confirmation: qwen3.5 parser #16383 #19694 (qwen3.5/qwen3-coder parsers corrupt `<Name=value>` text in arguments; outside fix PR #19705); mimo-v2.6 via qwen3.5 parser, JSON arguments inside <function> dropped #19650 (outside fix PR #19651); gemma4 #19549 #18649 #18390 #18354 #17882 #19273 #18275 #15445 #15315 #18468 #15670 #17568 #18861 #15573 #15719 #17562; ornith #16992 #17957; cohere #18053; qwen3-coder #18530 #16686 #12751 #18421; glm-4.7 #13820 #18658 #18659; gpt-oss #11991 #12203 #17638; laguna #17602; MLX #16279; qwen3.8 #17765 #18840; qwen3 Go template tool rendering #19529 (collaborator suggests removing the Go template as a workaround; no bug acknowledged); GGUF chat-template models, tool call cut by num_predict returns 500 #19493; Windows #19439; bolt Metal #19057; q8_0 KV ROCm #17347; qwen3.5 /api/generate #14986. Previously flagged: qwen3.5:0.8b, qwen3.5:2b, qwen3.5:4b, qwen3.5:9b, qwen3.5:27b, qwen3.5:35b-a3b, qwen3.5:122b-a10b, qwen3.6:27b, qwen3.6:35b-a3b, qwen3.8:27b, qwen3.8-flash-next, gemma4:e2b, gemma4:e4b, gemma4:12b, gemma4:26b-a4b, gemma4:31b, north-mini-code-1.0, ornith:9b, ornith:35b, gpt-oss:120b, gpt-oss:20b, qwen3-coder-next, glm-4.7-flash, ornith-1.5:122b. Flint #19191 is confirmed (collaborator dhiltgen's PR 19252) but is a renderer bug, so it's a caution, not an exclusion. #19353 (qwen3.8:27b-mlx no tool call after preamble) closed 2026-11-05: collaborator attributed it to the prompt. #19524 (qwen2.5-coder/qwen3 native tool calling) closed 2026-11-16: collaborator called qwen2.5-coder a weak tool user; no bug acknowledged."
+  "kv_note": "kv64k_gb: f16 K+V at 65536 tokens from the GGUF header of the model's GGUF tag (attention layers only; sliding layers hold the window). MLX tags use the same value. glm-4.7-flash uses MLA, so its figure overstates. qwen3-next has no full_attention_interval key; llama.cpp defaults it to 4 (src/models/qwen3next.cpp), so 12 of 48 layers hold context. inkling-2-mini: layers 6-17 run three times per token (GGUF loop.start/end/count) and Ollama keeps a separate cache for each layer visit (v0.40.19 mlxrunner/model/inkling2/model.go, NewCaches), so gguf_kv.py counts those layers three times: 8 global-attention visits at 64k plus 40 sliding visits (window 1024).",
+  "params_note": "qwen3.8-flash-next: 125B MoE parameters plus a 51B n-gram embedding table (Ollama library page); total counts all 176B in the file, 6B active. flint: 39.8B total, ~2.5B active incl. output head (Hugging Face card). ornith-1.5:122b: 10B active is inferred from its config (same layout as Qwen3.5-122B-A10B: 48 layers, 256 experts, 8 routed); the card gives no active count. nemotron-3-nano:30b and nemotron3:33b: from the tag/AA names. nemotron-3.5-bolt:74b: 74B total, 9B active (NVIDIA card and Ollama page). minicpm-v4.6: SigLIP2-400M vision encoder plus Qwen3.5-0.8B LLM (OpenBMB card); tool support from its GGUF chat template (no renderer or parser in the registry config). mimo-v2.6:9b: fine-tune of Qwen3.5-9B (Xiaomi card), MIT; parser qwen3.5, renderer mimo-v2.6. ripple-preview:65b: 65B dense (Ricursive card), Apache 2.0; parser and renderer ripple; MLX tag ships num_ctx 16384. inkling-2-mini: 26.4B total, 3.4B active per pass; 12 of 24 layers run three times, which the Thinking Machines card counts as 5.4B effective active (also the Ollama page's figure), used here as the per-token read.",
+  "tag_flag_note": "flint GGUF tags (40b-a2b-q4_1, 40b-a2b-gguf-nvfp4) require Ollama 0.40.9, stable since 2026-10-22; Recursive's NVFP4 score (TB 53.7) applies to 40b-a2b-gguf-nvfp4 only. flint is not flagged: open #19191 (integer tool arguments from history re-emitted as float strings) is in the flint renderer, not the parser, so Ranking rule 3 doesn't apply; the report cautions instead. A tag with \"mac\": false is skipped on Mac tiers. flint:40b-a2b-gguf-nvfp4 runs on Macs: llama.cpp added Metal NVFP4 support in PR 32825 (merged 2026-11-23), included in b12734, the version pinned by Ollama 0.40.19 (LLAMA_CPP_VERSION); earlier pins (b11803, b11845, b12177) declined NVFP4 on Metal. nemotron-3.5-bolt:74b-a9b-iq2 is NVIDIA's quantization-aware IQ2_XXS release (the only local 74B build); Ollama's page says Apple Silicon/Metal isn't supported for 74B-A9B, so \"mac\": false. Its TB 51.0 is NVIDIA's score for this build (card); its GS 39.7 is AA's, whose model page links the BF16 weights.",
+  "arena_note": "arena: LMArena text leaderboard with style control, category overall, published 2026-11-22 (huggingface.co/datasets/lmarena-ai/leaderboard-dataset, config text_style_control, split latest). Shown beside GS, not used in it (user decision 2026-11-04). Mapped by exact model; ci = half the 95% interval.",
+  "tb_harness_note": "tb_harness: harness behind a vendor Terminal-Bench 2.1 score. Only terminus-2 (AA's harness) counts (user decision 2026-11-04). Ornith 1.0/1.5 9B and 35B: Terminus-2 rows on ornith.ai/ornith_1_5.html. Flint: card says Terminal-Bench uses Terminus 2. nemotron-3.5-super: NeMo Gym recipe nemotron_recipes/super-3.5/terminal-bench-2.1.yaml uses the Terminus-2 agent. nemotron-3.5-bolt:74b: card names no harness and NeMo Gym has no Bolt recipe. ornith-1.5:122b: card footnote describes only the Claude Code setup. lfm3: Liquid ran it with OpenCode. mimo-v2.6:9b: Xiaomi's card and MiMo-V2.6 technical report give TB 2.1 37.1 (avg@1) without naming the harness. ripple-preview:65b: Ricursive's card lists 80.5 in its 'Terminal-Bench 2.1 (Terminus 2)' row (BF16). inkling-2-mini: the Thinking Machines card reports Terminal-Bench 2.1 71.6 run in pi v0.83.0, not Terminus 2.",
+  "tool_call_note": "flag: true only for a tool-call bug an Ollama member/owner/collaborator has confirmed (reproduced, acknowledged, or own fix PR linked); such a model is excluded from coding. Unverified reports are not mentioned in the report (user decision 2026-11-04). As of 2026-11-27 none is confirmed. Unverified open tool-call reports tracked for confirmation: muse-glimmer glimmer parser error mid-stream ends /v1/chat/completions stream without finish_reason #19792 (outside fix PRs #19795 #19797); built-in parsers (qwen3.5, qwen3-coder, glm-4.7) consume call-shaped output when no tools are declared #19854; qwen3.5 parser ends thinking early on a literal close tag #19829 (thinking, not tool calls); /v1/messages tool_result without tool name #19947; qwen3.5 parser #16383 #19694 (qwen3.5/qwen3-coder parsers corrupt `<Name=value>` text in arguments; outside fix PR #19705); mimo-v2.6 via qwen3.5 parser, JSON arguments inside <function> dropped #19650 (outside fix PR #19651); gemma4 #19549 #18649 #18390 #18354 #17882 #19273 #18275 #15445 #15315 #18468 #15670 #17568 #18861 #15573 #15719 #17562; ornith #16992 #17957; cohere #18053; qwen3-coder #18530 #16686 #12751 #18421; glm-4.7 #13820 #18658 #18659; gpt-oss #11991 #12203 #17638; laguna #17602; MLX #16279; qwen3.8 #17765 #18840; qwen3 Go template tool rendering #19529 (collaborator suggests removing the Go template as a workaround; no bug acknowledged); GGUF chat-template models, tool call cut by num_predict returns 500 #19493; Windows #19439; bolt Metal #19057; q8_0 KV ROCm #17347; qwen3.5 /api/generate #14986. Previously flagged: qwen3.5:0.8b, qwen3.5:2b, qwen3.5:4b, qwen3.5:9b, qwen3.5:27b, qwen3.5:35b-a3b, qwen3.5:122b-a10b, qwen3.6:27b, qwen3.6:35b-a3b, qwen3.8:27b, qwen3.8-flash-next, gemma4:e2b, gemma4:e4b, gemma4:12b, gemma4:26b-a4b, gemma4:31b, north-mini-code-1.0, ornith:9b, ornith:35b, gpt-oss:120b, gpt-oss:20b, qwen3-coder-next, glm-4.7-flash, ornith-1.5:122b. Flint #19191 is confirmed (collaborator dhiltgen's PR 19252) but is a renderer bug, so it's a caution, not an exclusion. #19353 (qwen3.8:27b-mlx no tool call after preamble) closed 2026-11-05: collaborator attributed it to the prompt. #19524 (qwen2.5-coder/qwen3 native tool calling) closed 2026-11-16: collaborator called qwen2.5-coder a weak tool user; no bug acknowledged.",
+  "gs5_note": "gs5: AA HLE-Diamond 10 + GDP.pdf all-pass 5 (scripts/aa.py GS5_WEIGHTS), null when either is missing or HLE-Diamond <= 6.0 (GS5_HLE_D_FLOOR). A tier's General table uses GS5 when at least 5 models that pass its filter have one (ranking.py GS5_SWITCH), else GS (the user's call, 2026-11-27). No vendor fallback."
 }

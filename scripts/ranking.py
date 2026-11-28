@@ -12,6 +12,8 @@ from pathlib import Path
 
 import yaml
 
+from aa import TOLERANCE
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -98,7 +100,7 @@ def choose_tag(model, tier, machines, use):
     for name, tag in model["tags"].items():
         if tag["format"] == "mlx" and not mac:
             continue
-        if mac and tag.get("mac") is False:  # e.g. NVFP4 GGUF: llama.cpp's Metal backend can't run it
+        if mac and tag.get("mac") is False:  # e.g. nemotron-3.5-bolt:74b, which Ollama doesn't support on Apple silicon
             continue
         size = tag_size(tag)
         if not all(fits(tier, machine, memory, tag, size, use) for machine, memory in machines):
@@ -144,7 +146,22 @@ def coding_scores(model):
     return model["tb"], model["tag_tb"]
 
 
+# A tier's General table switches from GS to GS5 once this many models that pass its filter
+# have a GS5 (the user's call, 2026-11-27); the two scales are never mixed in one table.
+GS5_SWITCH = 5
+SCORE_LABEL = {"gs": "GS", "gs5": "GS5", "tb": "TB"}
+
+
 def rank(fleet, candidates, tier, use):
+    if use == "general":
+        rows = _rank(fleet, candidates, tier, use, "gs5", full=True)
+        if len(rows) >= GS5_SWITCH:
+            return _top(rows)
+        return _rank(fleet, candidates, tier, use, "gs")
+    return _rank(fleet, candidates, tier, use, "tb")
+
+
+def _rank(fleet, candidates, tier, use, key, full=False):
     machines = machines_for_tier(fleet, tier)
     if not machines:
         raise ValueError(f"No machines in {tier}")
@@ -162,11 +179,11 @@ def rank(fleet, candidates, tier, use):
         # A confirmed tool-call parser bug (flag) excludes the model from coding.
         if use == "coding" and model.get("tag_flag", {}).get(tag, model["flag"]):
             continue
-        score = model["gs"] if use == "general" else model["tag_tb"].get(tag, model["tb"])
+        score = model.get(key) if use == "general" else model["tag_tb"].get(tag, model["tb"])
         if score is None or (use == "coding" and score < 20):
             continue
         rows.append({
-            "tag": tag, "score": score, "speed_min": min(speeds), "speed_max": maximum,
+            "tag": tag, "score": score, "kind": SCORE_LABEL[key], "speed_min": min(speeds), "speed_max": maximum,
             "machine_speeds": speeds, "rank_speed": fastest_speed,
             "vendor": use == "coding" and (model["score_source"] == "vendor" or tag in model["tag_tb"]),
             # Tags of one model can use different parsers (e.g. an MLX tag with a parser,
@@ -176,14 +193,19 @@ def rank(fleet, candidates, tier, use):
             "arena": model.get("arena") if use == "general" else None,
         })
     rows.sort(key=lambda row: -row["score"])
+    tolerance = TOLERANCE["tb21" if key == "tb" else key]
     changed = True
     while changed:
         changed = False
         for i in range(len(rows) - 1):
             a, b = rows[i:i + 2]
-            if a["score"] - b["score"] <= 3 and b["rank_speed"] > a["rank_speed"]:
+            if a["score"] - b["score"] <= tolerance and b["rank_speed"] > a["rank_speed"]:
                 rows[i:i + 2] = b, a
                 changed = True
+    return rows if full else _top(rows)
+
+
+def _top(rows):
     top = rows[:5]
     if top and not any(all(s >= 15 for s in row["machine_speeds"]) for row in top):
         fallback = next((row for row in rows[5:] if all(s >= 15 for s in row["machine_speeds"])), None)
@@ -219,7 +241,7 @@ def main():
         for use, rows in uses.items():
             print(f"== {tier} | {use}")
             for i, row in enumerate(rows, 1):
-                label = "GS" if use == "general" else "TB"
+                label = row["kind"]
                 flag = " (vendor)" if row["vendor"] else ""
                 flag += " ⚠" if row["flag"] else ""
                 print(f"  {i} {row['tag']:48} {label} {row['score']:.1f}{flag}  {formatted_speed(row)}")

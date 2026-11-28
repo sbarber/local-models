@@ -106,6 +106,22 @@ class RankingTests(unittest.TestCase):
         model["tb_harness"] = "terminus-2"
         self.assertEqual(ranking.rank(fleet, [model], "Mac 16 GB", "coding")[0]["score"], 40.0)
 
+    def test_general_switches_to_gs5_with_enough_scored_models(self):
+        def model(i, gs5):
+            return {"name": f"m{i}", "total": 4, "active": None, "gs": 30.0 - i, "gs5": gs5, "tb": None,
+                    "score_source": "AA", "tag_tb": {}, "flag": False,
+                    "tags": {f"m{i}:q4": {"format": "gguf", "size_gb": 2 + i / 10, "kv64k_gb": 0}}}
+        fleet = {"tiers": {"Mac 16 GB": {}},
+                 "machines": [{"name": "mac", "memory_gb": [16], "bandwidth_gbs": 400, "tiers": {16: "Mac 16 GB"}}]}
+        four = [model(i, 10.0 + i if i < 4 else None) for i in range(6)]
+        rows = ranking.rank(fleet, four, "Mac 16 GB", "general")
+        self.assertEqual({row["kind"] for row in rows}, {"GS"})
+        five = [model(i, g) for i, g in enumerate((10.0, 12.0, 14.0, 16.0, 20.5, 21.0))]
+        rows = ranking.rank(fleet, five, "Mac 16 GB", "general")
+        self.assertEqual({row["kind"] for row in rows}, {"GS5"})
+        # 1-point tolerance: 21.0 and 20.5 swap for speed (m4 is smaller than m5); 16.0 stays below.
+        self.assertEqual([row["tag"] for row in rows][:2], ["m4:q4", "m5:q4"])
+
     def test_coding_floor_and_fast_fallback(self):
         machines = [{"name": "low", "memory_gb": [16], "bandwidth_gbs": 100,
                      "tiers": {16: "Mac 16 GB"}}]
@@ -151,6 +167,17 @@ class ContextTests(unittest.TestCase):
         self.assertEqual(ranking.bandwidth(machine, 17, tag, "general"), 896)
         self.assertEqual(ranking.bandwidth(machine, 17, tag, "coding"), 100)
 
+    def test_looped_layers_hold_context_per_visit(self):
+        import gguf_kv
+        arch = "loopy"
+        meta = {"general.architecture": arch, f"{arch}.block_count": 4,
+                f"{arch}.attention.head_count_kv": 1, f"{arch}.attention.head_count": 1,
+                f"{arch}.attention.key_length": 128, f"{arch}.attention.value_length": 128}
+        plain = gguf_kv.kv_gb(meta)
+        looped = gguf_kv.kv_gb({**meta, f"{arch}.loop.start": 1, f"{arch}.loop.end": 3, f"{arch}.loop.count": 3})
+        # Layers 0 and 3 once, layers 1 and 2 three times each: 8 visits instead of 4.
+        self.assertAlmostEqual(looped, plain * 2)
+
 
 class FactCheckTests(unittest.TestCase):
     @classmethod
@@ -177,6 +204,13 @@ class FactCheckTests(unittest.TestCase):
         score = aa.row(paid[0])["gs"]
         self.assertEqual(self.vf.check_equivalents([("x:y", "GS", score, "Paid A, low confidence")], paid), [])
         self.assertTrue(self.vf.check_equivalents([("x:y", "GS", score, "Paid B")], paid))
+
+    def test_deprecated_equivalent_must_be_marked(self):
+        paid = [{"name": "Paid A", "isOpenWeights": False, "modelCreatorName": "OpenAI", "deprecated": True,
+                 "hle": .2, "lcr": .3}]
+        score = aa.row(paid[0])["gs"]
+        self.assertTrue(self.vf.check_equivalents([("x:y", "GS", score, "Paid A")], paid))
+        self.assertEqual(self.vf.check_equivalents([("x:y", "GS", score, "Paid A, deprecated, low confidence")], paid), [])
 
     def test_closed_issue_must_be_described_as_closed(self):
         line = "- watch [\\#1](https://github.com/ollama/ollama/issues/1) on Macs\n"
@@ -293,6 +327,21 @@ class ChangeDetectionTests(unittest.TestCase):
         m = {"name": "x", "hle": 0.2, "critpt": 0.5, "lcr": 0.5}
         self.assertEqual(aa.general_score(m), 30.0)
         self.assertIsNone(aa.general_score({**m, "lcr": None}))
+
+    def test_gs5_uses_v5_evals_with_floor(self):
+        # GS5 = HLE-Diamond 10, GDP.pdf 5 (2026-11-27); none at or below the HLE-Diamond floor.
+        m = {"name": "x", "hleDiamond": 0.12, "gdpPdfAllPass": 0.06}
+        self.assertEqual(aa.general_score5(m), 10.0)
+        self.assertIsNone(aa.general_score5({**m, "hleDiamond": 0.06}))
+        self.assertIsNone(aa.general_score5({**m, "gdpPdfAllPass": None}))
+
+    def test_gs5_prefers_current_paid_only_within_one_point(self):
+        paid = [{"name": "Old", "isOpenWeights": False, "modelCreatorName": "OpenAI", "deprecated": True,
+                 "hleDiamond": 0.10, "gdpPdfAllPass": 0.10},
+                {"name": "New", "isOpenWeights": False, "modelCreatorName": "OpenAI",
+                 "hleDiamond": 0.125, "gdpPdfAllPass": 0.10}]
+        self.assertEqual(aa.nearest_paid(paid, "gs5", 10.0)[0]["name"], "Old")  # New is 1.7 away
+        self.assertEqual(aa.nearest_paid(paid, "gs5", 10.8)[0]["name"], "New")
 
     def test_zero_score_prints_as_zero(self):
         entry = {"name": "Zero", "gs": 0.0, "ii": 0, "ii_est": False, "tb21": 0.0,

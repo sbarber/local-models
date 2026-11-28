@@ -25,7 +25,7 @@ import ollama_library
 from change_detection import score_changes
 
 ROOT = Path(__file__).resolve().parent.parent
-ROW = re.compile(r"^\|\s*(\d+)\s*\|\s*`([^`]+)`\s*\|\s*(GS|TB) ([\d.]+)[^|]*\|[^|]+\|\s*([^|]+?)\s*\|(?:[^|\n]*\|)?[ \t]*$", re.M)
+ROW = re.compile(r"^\|\s*(\d+)\s*\|\s*`([^`]+)`\s*\|\s*(GS5|GS|TB) ([\d.]+)[^|]*\|[^|]+\|\s*([^|]+?)\s*\|(?:[^|\n]*\|)?[ \t]*$", re.M)
 ISSUE = re.compile(r"github\.com/ollama/ollama/issues/(\d+)")
 WATCHED = re.compile(r"(?m)^open_watched_issues:\s*(.*)$")
 
@@ -43,16 +43,21 @@ def size_gb(text):
 
 
 def equivalent_name(text):
-    return re.sub(r",\s*low confidence$", "", text.strip()).lower()
+    """(name, marked deprecated) from an Equivalent paid model cell."""
+    text = re.sub(r",\s*low confidence$", "", text.strip())
+    deprecated = text.endswith(", deprecated")
+    return re.sub(r",\s*deprecated$", "", text).lower(), deprecated
 
 
 def check_equivalents(rows, models):
     problems = []
     for tag, kind, score, equivalent in rows:
-        key = "gs" if kind == "GS" else "tb21"
-        expected = aa.nearest_paid(models, key, score)[0]["name"]
-        if equivalent_name(equivalent) != expected.lower():
-            problems.append(f"{tag} {kind} {score}: report says '{equivalent}', nearest paid is '{expected}'")
+        key = {"GS": "gs", "GS5": "gs5", "TB": "tb21"}[kind]
+        expected = aa.nearest_paid(models, key, score)[0]
+        name, deprecated = equivalent_name(equivalent)
+        if name != expected["name"].lower() or deprecated != bool(expected["deprecated"]):
+            label = expected["name"] + (", deprecated" if expected["deprecated"] else "")
+            problems.append(f"{tag} {kind} {score}: report says '{equivalent}', nearest paid is '{label}'")
     return problems
 
 

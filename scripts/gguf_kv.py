@@ -89,6 +89,9 @@ def kv_gb(metadata, context=CONTEXT):
     value_length = get("attention.value_length") or key_length
     interval = get("full_attention_interval") or DEFAULT_FULL_ATTENTION_INTERVAL.get(arch)
     window, pattern = get("attention.sliding_window"), get("attention.sliding_window_pattern")
+    # Looped models (inkling2_loop) run layers [loop.start, loop.end) loop.count times, and Ollama
+    # keeps a separate cache for each visit (mlxrunner/model/inkling2/model.go, NewCaches).
+    loop_start, loop_end, loop_count = get("loop.start"), get("loop.end"), get("loop.count") or 1
     total = 0
     for layer in range(layers):
         if not heads[layer] or (interval and (layer + 1) % interval):
@@ -98,7 +101,8 @@ def kv_gb(metadata, context=CONTEXT):
             sliding = pattern[layer] if isinstance(pattern, list) else bool(pattern and (layer + 1) % pattern)
             if sliding:
                 tokens = min(context, window)
-        total += heads[layer] * (key_length + value_length) * 2 * tokens
+        visits = loop_count if loop_start is not None and loop_start <= layer < loop_end else 1
+        total += heads[layer] * (key_length + value_length) * 2 * tokens * visits
     return total / 1e9
 
 

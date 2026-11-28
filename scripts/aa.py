@@ -11,7 +11,8 @@ Usage:
 
 Scores are printed as AA shows them (0-100). "E" = intelligence index estimated by AA.
 GS = General score: weighted mean of HLE and AA-LCR (see GS_WEIGHTS);
-blank when any input is missing.
+GS5 = weighted mean of HLE-Diamond and GDP.pdf (see GS5_WEIGHTS);
+blank when any input is missing (GS5 also below the HLE-Diamond floor).
 """
 import json
 import os
@@ -55,6 +56,8 @@ SCORE_SLUGS = {
     "terminalbench-hard": "terminalbenchHard",
     "terminalbench-2-1": "terminalBench21",
     "terminalbench-4-0": "terminalBench40",
+    "terminalbench-4-1": "terminalBench41",
+    "gdp-pdf": "gdpPdfAllPass",
 }
 
 
@@ -150,6 +153,18 @@ def pct(x):
 OMNI_PENALTY = 0.5
 GS_WEIGHTS = {"hle": 10, "lcr": 5}
 
+# GS5 (the user's call, 2026-11-27; docs/research/benchmark-selection-2026-11-27.md): AA stopped
+# running HLE and AA-LCR on models released from 2026-11-10, so GS can't rank new models. GS5 uses
+# two Index v5.0.2 evals at AA's own weights, in the same 2:1 ratio as GS: HLE-Diamond 10 and
+# GDP.pdf (all-pass) 5. Both are near their floor for small models, so a model with HLE-Diamond at
+# or below GS5_HLE_D_FLOOR has no GS5. The two scales differ about 3x and are never mixed in one
+# table: ranking.py picks one per tier (GS5_SWITCH).
+GS5_WEIGHTS = {"hleDiamond": 10, "gdpPdfAllPass": 5}
+GS5_HLE_D_FLOOR = 0.060
+# Within this many points a current paid model is preferred over a deprecated one, and
+# neighbouring picks are swapped by speed (ranking.py). GS5 spreads about a third as wide as GS.
+TOLERANCE = {"gs": 3, "gs5": 1, "tb21": 3}
+
 
 def omni_penalty(m):
     """Omniscience penalty score, 0-1. Wrong-answer share = accuracy - Omniscience Index/100."""
@@ -167,6 +182,13 @@ def general_score(m):
     return round(100 * sum(vals[k] * w for k, w in GS_WEIGHTS.items()) / sum(GS_WEIGHTS.values()), 1)
 
 
+def general_score5(m):
+    vals = {k: m.get(k) for k in GS5_WEIGHTS}
+    if any(not isinstance(v, (int, float)) for v in vals.values()) or vals["hleDiamond"] <= GS5_HLE_D_FLOOR:
+        return None
+    return round(100 * sum(vals[k] * w for k, w in GS5_WEIGHTS.items()) / sum(GS5_WEIGHTS.values()), 1)
+
+
 def row(m):
     ii = m.get("intelligenceIndex")
     return {
@@ -175,6 +197,7 @@ def row(m):
         "open": m.get("isOpenWeights"),
         "deprecated": m.get("deprecated"),
         "gs": general_score(m),
+        "gs5": general_score5(m),
         "ii": None if ii is None else round(ii, 1),
         "ii_est": m.get("intelligenceIndexIsEstimated"),
         "tb21": pct(m.get("terminalBench21")),
@@ -192,22 +215,22 @@ def fmt(r):
     p = r["price"]
     price = "" if p[0] is None else f"${p[0]:g}/{p[1]:g}"
     dep = " (deprecated)" if r["deprecated"] else ""
-    return (f'{r["name"][:52]:52} GS={score(r["gs"]):5} II={ii:6} TB2.1={score(r["tb21"]):5} '
+    return (f'{r["name"][:52]:52} GS={score(r["gs"]):5} GS5={score(r.get("gs5")):5} II={ii:6} TB2.1={score(r["tb21"]):5} '
             f'TBH={score(r["tbh"]):5} GPQA={score(r["gpqa"]):5} {price}{dep}')
 
 
 def nearest_paid(models, key, score):
-    """Paid models ordered as Equivalent paid models for a score ("gs" or "tb21")."""
+    """Paid models ordered as Equivalent paid models for a score ("gs", "gs5" or "tb21")."""
     paid = [row(m) for m in models
             if not m.get("isOpenWeights") and m.get("modelCreatorName") in PAID_CREATORS]
     candidates = [p for p in paid if p[key] is not None]
 
-    # Within 3 points: prefer current over deprecated, then closest.
-    # Beyond 3 points: closest wins outright.
+    # Within the score's tolerance (3 points; 1 for GS5): prefer current over deprecated,
+    # then closest. Beyond it: closest wins outright.
     def rank(p):
         d = abs(p[key] - score)
         # Name breaks exact ties, so the choice doesn't depend on AA's list order.
-        if d <= 3:
+        if d <= TOLERANCE[key]:
             return (0, bool(p["deprecated"]), d, p["name"])
         return (1, False, d, p["name"])
 
@@ -221,7 +244,8 @@ def nearest(models, name, n=3):
     t = target[0]
     print(fmt(t))
     for key, label in (("tb21", "Agentic coding: Terminal-Bench 2.1"),
-                       ("gs", "General use: General score")):
+                       ("gs", "General use: General score"),
+                       ("gs5", "General use: GS5")):
         if t[key] is None:
             print(f"  {label}: no score for this model")
             continue

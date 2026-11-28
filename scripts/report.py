@@ -19,7 +19,7 @@ STATE = re.compile(r"<!-- STATE[^\n]*\n.*?\nEND STATE -->", re.S)
 SOURCES = re.compile(r'<li id="ref-(\d+)">')
 CITATIONS = re.compile(r"\[\\\[(\d+)\\\]\]\(#ref-(\d+)\)")
 TIER = re.compile(r"(?m)^### .*\{#(tier-[\w-]+)\}\n")
-ROW = re.compile(r"^\|\s*(\d+)\s*\|\s*`([^`]+)`\s*\|\s*(GS|TB) ([\d.]+)(.*?)\|\s*([^|]+)\|[^|\n]*\|(?:([^|\n]*)\|)?[ \t]*$", re.M)
+ROW = re.compile(r"^\|\s*(\d+)\s*\|\s*`([^`]+)`\s*\|\s*(GS5|GS|TB) ([\d.]+)(.*?)\|\s*([^|]+)\|[^|\n]*\|(?:([^|\n]*)\|)?[ \t]*$", re.M)
 
 
 NAMED_CITATION = re.compile(r"\[\\\[(@?\w+)\\\]\]\(#ref-(@?\w+)\)")
@@ -104,7 +104,7 @@ def validate(source):
             for i, (row, pick) in enumerate(zip(actual, expected), 1):
                 n, tag, kind, score, vendor, flag, display_speed, arena = row
                 if (n, tag, kind, score, vendor, flag, display_speed, arena) != (
-                    i, pick["tag"], "GS" if use == "general" else "TB", pick["score"],
+                    i, pick["tag"], pick["kind"], pick["score"],
                     pick["vendor"], pick["flag"], ranking.formatted_speed(pick),
                     ranking.formatted_arena(pick) if use == "general" else None
                 ):

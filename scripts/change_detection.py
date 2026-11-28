@@ -20,10 +20,10 @@ def score_changes(models, candidates):
             reasons.append(f"AA no longer lists {name}")
             continue
         actual = live[name]
-        for field, key in (("gs", "gs"), ("tb21", "tb")):
+        for field, key in (("gs", "gs"), ("gs5", "gs5"), ("tb21", "tb")):
             if key == "tb" and candidate["score_source"] == "vendor":
                 continue
-            if actual[field] != candidate[key]:
+            if actual[field] != candidate.get(key):
                 reasons.append(f"AA {name} {key}: {candidate[key]} -> {actual[field]}")
     return reasons
 

@@ -39,8 +39,12 @@ One of the 5 highest-quality models for a Hardware tier and Use case that suppor
 _Avoid_: Best model, recommended model
 
 **General score (GS)**:
-The score that ranks General use: a weighted mean of HLE 10 and AA-LCR 5, two non-agentic, non-coding evals of the AA Intelligence Index up to v4.3.2 (AA's legacy columns since v5.0). AA-Omniscience (since 2026-11-02) and CritPt (since 2026-11-04) are left out. LMArena ratings are shown beside it, not part of it.
+One of the two scores that rank General use: a weighted mean of HLE 10 and AA-LCR 5, two non-agentic, non-coding evals of the AA Intelligence Index up to v4.3.2 (AA's legacy columns since v5.0; AA doesn't run them on models released since 2026-11-10). AA-Omniscience (since 2026-11-02) and CritPt (since 2026-11-04) are left out. LMArena ratings are shown beside it, not part of it.
 _Avoid_: Intelligence Index (it is about half agentic and coding work), II
+
+**GS5**:
+The other General use score: a weighted mean of HLE-Diamond 10 and GDP.pdf 5 (AA Intelligence Index v5.0.2 evals at AA's weights), with no score for a model at or below 6.0 on HLE-Diamond. A Hardware tier's General table uses GS5 once at least 5 models that pass its filter have one, otherwise GS; the two are never mixed in one table (since 2026-11-27).
+_Avoid_: GS v5, new GS
 
 **Equivalent paid model**:
 The paid, hosted model whose scores on the best public benchmarks for that Use case are closest to the local model's. Marked "low confidence" when the local model's score is vendor-reported rather than measured by AA.
