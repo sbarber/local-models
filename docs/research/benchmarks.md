@@ -1,5 +1,7 @@
 # Benchmarks for ranking local models: what to keep, add or watch
 
+> **Historical research (2026-11-04), not current policy.** For the 2026-11-19 primary-source review and revised coverage, see [Benchmark review](benchmark-review-2026-11-19.md) and [Ranking sensitivity review](ranking-review-2026-11-19.md). The recommendations below predate the decisions to exclude CritPt, show LMArena separately, and avoid model execution; they are not instructions to restore those earlier proposals.
+
 Research note, 2026-11-04. AA figures are from the cache used for the 2026-11-02 Refresh (`.cache/aa_models.json`, `/tmp/opencode/aa_raw.json`, AA Index v5.0.1); everything else was read on 2026-11-04 unless a row says otherwise. "Candidates" means the 57 models in `candidates.json` (50 mapped to an AA name; Ornith ×4, Ornith 1.5 122B, Flint and LFM3 aren't on AA). "Paid" means OpenAI, Anthropic, Google and xAI models, counted as *current / including deprecated* where AA marks deprecation. Anything not checked against a primary source is marked **(unverified)**.
 
 ## Summary: recommendations
