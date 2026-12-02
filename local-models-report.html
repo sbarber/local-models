@@ -207,8 +207,8 @@
 </head>
 <body>
 <h1 id="local-models-report">Local Models Report</h1>
-<p><strong>Updated:</strong> 2026-11-27 · <strong>Stack:</strong>
-OpenCode 2.4.2 <a href="#ref-1">[1]</a> + Ollama 0.40.19 <a
+<p><strong>Updated:</strong> 2026-12-01 · <strong>Stack:</strong>
+OpenCode 2.4.3 <a href="#ref-1">[1]</a> + Ollama 0.40.19 <a
 href="#ref-2">[2]</a></p>
 <nav class="toc">
 <strong>Contents</strong>
@@ -445,7 +445,7 @@ tool calls) that breaks or drops tool calls in normal use: they
 reproduced or acknowledged it, or linked their own fix. A confirmed bug
 elsewhere, such as in the code that writes earlier tool calls back into
 the prompt, is noted as a caution instead (see Flint). Unconfirmed bug
-reports aren't listed. As of 2026-11-27 none is confirmed for the models
+reports aren't listed. As of 2026-12-01 none is confirmed for the models
 here. Before adopting a coding pick, run a short OpenCode session that
 reads, edits and runs code, and watch for failed or missing tool
 calls.</li>
@@ -1073,7 +1073,7 @@ it to Ollama's <code>flint</code> renderer, which writes earlier
 arguments back into the prompt as decimals. An Ollama collaborator has
 opened a fix that says it fixes this report (<a
 href="https://github.com/ollama/ollama/pull/19252">PR 19252</a>, not
-merged as of 2026-11-27). Until a release ships the fix, test Flint in
+merged as of 2026-12-01). Until a release ships the fix, test Flint in
 OpenCode before relying on it.</li>
 <li><strong>General: <code>qwen3.5:27b-int4</code> is #1</strong> (GS
 41.8). This MLX build is 16 GB, smaller than the 17-18 GB of the other
@@ -3161,13 +3161,13 @@ holds the <code>30b-nvfp4</code> weights</td>
 <hr />
 <h2 id="sources">Sources</h2>
 <ol class="refs">
-<li id="ref-1">OpenCode 2.x release (npm <code>@opencode/cli</code> 2.4.2, published 2026-11-26): <a href="https://registry.npmjs.org/@opencode/cli/latest">https://registry.npmjs.org/@opencode/cli/latest</a>; release notes: <a href="https://github.com/anomalyco/opencode/releases/tag/v2.4.2">v2.4.2</a> · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.4.1">v2.4.1</a> (config-only providers such as Ollama listed in <code>/models</code>) · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.4.0">v2.4.0</a> (a provider <code>timeout</code> also covers compaction requests) · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.3.2">v2.3.2</a> · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.3.1">v2.3.1</a> (background compaction on by default) · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.3.0">v2.3.0</a> · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.2.7">v2.2.7</a> · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.2.6">v2.2.6</a> · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.2.5">v2.2.5</a> (<code>compaction.buffer</code> as a percentage)</li>
+<li id="ref-1">OpenCode 2.x release (npm <code>@opencode/cli</code> 2.4.3, published 2026-11-29): <a href="https://registry.npmjs.org/@opencode/cli/latest">https://registry.npmjs.org/@opencode/cli/latest</a>; release notes: <a href="https://github.com/anomalyco/opencode/releases/tag/v2.4.3">v2.4.3</a> · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.4.2">v2.4.2</a> · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.4.1">v2.4.1</a> (config-only providers such as Ollama listed in <code>/models</code>) · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.4.0">v2.4.0</a> (a provider <code>timeout</code> also covers compaction requests) · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.3.2">v2.3.2</a> · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.3.1">v2.3.1</a> (background compaction on by default) · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.3.0">v2.3.0</a> · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.2.7">v2.2.7</a> · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.2.6">v2.2.6</a> · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.2.5">v2.2.5</a> (<code>compaction.buffer</code> as a percentage)</li>
 <li id="ref-2">Ollama release notes: v0.40.19 (published 2026-11-26; Inkling 2 updates, llama-server bump): <a href="https://github.com/ollama/ollama/releases/tag/v0.40.19">https://github.com/ollama/ollama/releases/tag/v0.40.19</a>; v0.40.18 (published 2026-11-24; llama.cpp b12651, faster Inkling 2 on Metal): <a href="https://github.com/ollama/ollama/releases/tag/v0.40.18">https://github.com/ollama/ollama/releases/tag/v0.40.18</a>; v0.40.17 (published 2026-11-10; Inkling 2 Mini on Apple silicon, &ldquo;Ollama on Apple silicon now serves multiple requests at once&rdquo;, <code>ollama launch opencode</code> sets thinking options from model metadata): <a href="https://github.com/ollama/ollama/releases/tag/v0.40.17">https://github.com/ollama/ollama/releases/tag/v0.40.17</a>; v0.40.16 (published 2026-11-09; Ripple Preview, updated llama.cpp): <a href="https://github.com/ollama/ollama/releases/tag/v0.40.16">https://github.com/ollama/ollama/releases/tag/v0.40.16</a>; v0.40.15 (published 2026-11-03; MiMo V2.6, AutoTrust decision models): <a href="https://github.com/ollama/ollama/releases/tag/v0.40.15">https://github.com/ollama/ollama/releases/tag/v0.40.15</a>; v0.40.14 (published 2026-11-03; OpenAI-compatible endpoints keep a model&rsquo;s packaged sampler defaults): <a href="https://github.com/ollama/ollama/releases/tag/v0.40.14">https://github.com/ollama/ollama/releases/tag/v0.40.14</a>; v0.40.13 (published 2026-10-28; LFM3 on Linux and Windows): <a href="https://github.com/ollama/ollama/releases/tag/v0.40.13">https://github.com/ollama/ollama/releases/tag/v0.40.13</a>; v0.40.12 (published 2026-10-27; LFM3 on Apple silicon, DFlash2 speculative decoding on MLX, &ldquo;<code>ollama launch</code> now works with OpenCode v2&rdquo;): <a href="https://github.com/ollama/ollama/releases/tag/v0.40.12">https://github.com/ollama/ollama/releases/tag/v0.40.12</a>; v0.40.11 (published 2026-10-24; speech, d3 decision models): <a href="https://github.com/ollama/ollama/releases/tag/v0.40.11">https://github.com/ollama/ollama/releases/tag/v0.40.11</a>; v0.40.10 (published 2026-10-23; Nemotron 3.5 Bolt E4B): <a href="https://github.com/ollama/ollama/releases/tag/v0.40.10">https://github.com/ollama/ollama/releases/tag/v0.40.10</a>; v0.40.9 (published 2026-10-22; &ldquo;Flint on Linux and Windows&rdquo;): <a href="https://github.com/ollama/ollama/releases/tag/v0.40.9">https://github.com/ollama/ollama/releases/tag/v0.40.9</a>; v0.40.8 (published 2026-10-21; Flint, &ldquo;supported on MacOS&rdquo;, other GPUs in a later release): <a href="https://github.com/ollama/ollama/releases/tag/v0.40.8">https://github.com/ollama/ollama/releases/tag/v0.40.8</a>; v0.40.7 (published 2026-10-18; <code>ollama show</code> reports renderer and parser; llama.cpp and MLX update): <a href="https://github.com/ollama/ollama/releases/tag/v0.40.7">https://github.com/ollama/ollama/releases/tag/v0.40.7</a>; v0.40.5 (published 2026-10-14; Nemotron 3.5 support in llama.cpp, MLX update): <a href="https://github.com/ollama/ollama/releases/tag/v0.40.5">https://github.com/ollama/ollama/releases/tag/v0.40.5</a>; v0.40.4 (published 2026-10-12; MLX fixes in PRs 18955 and 18956): <a href="https://github.com/ollama/ollama/releases/tag/v0.40.4">https://github.com/ollama/ollama/releases/tag/v0.40.4</a></li>
 <li id="ref-3">Ollama blog, MLX on Apple silicon: <a href="https://ollama.com/blog/mlx">https://ollama.com/blog/mlx</a></li>
 <li id="ref-4">Ollama v0.40.0 release notes, &ldquo;Models run on MLX on Apple Silicon by default&rdquo;: <a href="https://github.com/ollama/ollama/releases/tag/v0.40.0">https://github.com/ollama/ollama/releases/tag/v0.40.0</a></li>
 <li id="ref-5">Ollama blog, MLX performance: <a href="https://ollama.com/blog/mlx-performance">https://ollama.com/blog/mlx-performance</a></li>
 <li id="ref-6">Ornith Team, Ornith-1.5 announcement and benchmark tables: <a href="https://ornith.ai/ornith_1_5.html">https://ornith.ai/ornith_1_5.html</a></li>
-<li id="ref-7">Artificial Analysis leaderboard (per-eval scores (HLE, AA-LCR, HLE-Diamond, GDP.pdf, AA-Omniscience v1.1) and Terminal-Bench 2.1 and 4.1, read 2026-11-27; deprecated models&rsquo; scores from the same data on each deprecated model&rsquo;s own AA page, e.g. <a href="https://artificialanalysis.ai/models/qwen3-5-27b">https://artificialanalysis.ai/models/qwen3-5-27b</a>): <a href="https://artificialanalysis.ai/leaderboards/models">https://artificialanalysis.ai/leaderboards/models</a></li>
+<li id="ref-7">Artificial Analysis leaderboard (per-eval scores (HLE, AA-LCR, HLE-Diamond, GDP.pdf, AA-Omniscience v1.1) and Terminal-Bench 2.1 and 4.1, read 2026-12-01; deprecated models&rsquo; scores from the same data on each deprecated model&rsquo;s own AA page, e.g. <a href="https://artificialanalysis.ai/models/qwen3-5-27b">https://artificialanalysis.ai/models/qwen3-5-27b</a>): <a href="https://artificialanalysis.ai/leaderboards/models">https://artificialanalysis.ai/leaderboards/models</a></li>
 <li id="ref-8">NVIDIA, Nemotron 3.5 Bolt 74B-A9B 24GB GGUF model card (74B total, 9B active; Terminal-Bench 2.1 50.98 for the IQ2 build; OpenMDW 1.1): <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF">https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF</a></li>
 <li id="ref-9">Ollama library, nemotron-3.5-bolt (IQ2_XXS expert weights by quantization-aware distillation; &ldquo;Apple Silicon / Metal is not currently supported for 74B-A9B&rdquo;): <a href="https://ollama.com/library/nemotron-3.5-bolt">https://ollama.com/library/nemotron-3.5-bolt</a></li>
 <li id="ref-10">Artificial Analysis, Nemotron 3.5 Bolt 74B-A9B model page (weights source: the BF16 release): <a href="https://artificialanalysis.ai/models/nemotron-3-5-bolt-74b-a9b">https://artificialanalysis.ai/models/nemotron-3-5-bolt-74b-a9b</a></li>
@@ -3239,10 +3239,10 @@ holds the <code>30b-nvfp4</code> weights</td>
 </ol>
 
 <!-- STATE (read by the update process; not shown on the page)
-refreshed: 2026-11-27
+refreshed: 2026-12-01
 [source versions]
-library_checked: 2026-11-28 01:14 UTC
-opencode_stable: v2.4.2
+library_checked: 2026-12-02 04:35 UTC
+opencode_stable: v2.4.3
 ollama_stable: v0.40.19
 aa_index_version: 5.0.2
 aa_coding_column: terminalBench21
@@ -3263,10 +3263,10 @@ new_models_2026-11-10: mimo-v2.6:9b (vendor TB 37.1, harness unstated; no AA) an
 new_models_2026-11-19: inkling-2-small cloud-only (AA GS 57.2, TB 81.3); K2 Horizon family on AA but not in the Ollama library
 new_models_2026-11-27: inkling-2-mini (AA GS5 15.7, no GS; vendor TB 2.1 71.6 in pi, not counted; looped layers counted 3x for KV and 5.4B effective active for speed); hy4 cloud-only
 lfm3: lfm3 (vendor TB 12.9) and lfm3-vl/-audio/-omni have no GS (AA lists LFM3-1.7B and LFM3-VL-2B with Index only); lfm3 and lfm3-vl AA rows and local tags recorded in candidates.json, not ranked
-open_watched_issues: 19900,19886,19866,19792,19829,19854,19947,19439,19273,19268,19191,18754,16279,18131,17426,15880,17362,18840,17778,18649,18390,18354,16383,18053,18530,17882,17562,11991,12203,17197,16992,17957,13820,17602,17638,17656,18269,18275,15445,15315,18468,15670,17568,18861,15573,15719,16686,12751,18421,18658,18659,17765,19057,17347,14986,19549,19529,19493,19694,19650
+open_watched_issues: 20079,20022,19900,19886,19866,19792,19829,19854,19947,19439,19273,19268,19191,18754,16279,18131,17426,15880,17362,18840,17778,18649,18390,18354,16383,18053,18530,17882,17562,11991,12203,17197,16992,17957,13820,17602,17638,17656,18269,18275,15445,15315,18468,15670,17568,18861,15573,15719,16686,12751,18421,18658,18659,17765,19057,17347,14986,19549,19529,19493,19694,19650
 watched_note: open_watched_issues includes unverified tool-call reports tracked for confirmation only (not shown in the report; see candidates.json tool_call_note)
 fleet_sha256: 3204c373cf09e4896f6290db09d8ac30a3ac95797f3ed910db649f1a7d860088
-candidates_sha256: 2369dba894890797d333448cd721e60962f245df90388da7355c8ce44b3a4e28
+candidates_sha256: c9131b9a6ed689a6e9999b04bff03e1e0065b2c49c5125364ceb825570840a80
 [picks]
 Mac M1 8 GB | general | 1 | qwen3:4b-thinking-2507-q4_K_M | GS 16.6
 Mac M1 8 GB | general | 2 | granite4.2:3b-q4_K_M | GS 12.5
