@@ -157,7 +157,7 @@
     "intelligenceIndexIsEstimated": null,
     "modelCreatorName": "Alibaba",
     "isOpenWeights": true,
-    "deprecated": false
+    "deprecated": true
   },
   {
     "name": "Qwen3.8-Flash-Next",
@@ -860,6 +860,22 @@
     "intelligenceIndex": 20.1315214698783,
     "intelligenceIndexIsEstimated": null,
     "modelCreatorName": "Thinking Machines",
+    "isOpenWeights": true,
+    "deprecated": false
+  },
+  {
+    "name": "Qwen4 35B A3B (Xhigh)",
+    "hle": null,
+    "critpt": null,
+    "omniscienceAccuracy": 0.18933333333333333,
+    "omniscience": 2.3666666666666667,
+    "lcr": null,
+    "hleDiamond": 0.111,
+    "gdpPdfAllPass": 0.156,
+    "terminalBench21": null,
+    "intelligenceIndex": 24.714610711491,
+    "intelligenceIndexIsEstimated": null,
+    "modelCreatorName": "Alibaba",
     "isOpenWeights": true,
     "deprecated": false
   }
