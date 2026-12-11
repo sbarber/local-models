@@ -1551,10 +1551,13 @@
         }
       },
       "parser": "qwen4",
-      "results": "Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average",
+      "results": "Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average; all at Xhigh effort",
       "effort": "xhigh",
       "card": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-      "provenance": "one merged file: tensor table equals ISTA's IQ3_S file 1 of 2 plus its BF16 n-gram table; sampled bytes equal; carries ISTA's pre-2026-12-07 MTP layer (speculative decoding only); no whole-file hash match (merged)"
+      "provenance": "one merged file: tensor table equals ISTA's IQ3_S file 1 of 2 plus its BF16 n-gram table; sampled bytes equal; carries ISTA's pre-2026-12-07 MTP layer (speculative decoding only); no whole-file hash match (merged)",
+      "recovery": 98.4,
+      "tb_build": 59.6,
+      "tb_full": 61.8
     },
     {
       "name": "slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest",
@@ -1571,11 +1574,81 @@
         }
       },
       "parser": "inkling2",
-      "results": "98.0% of the full model's AIME25, GPQA-Diamond and LiveCodeBench average; no Terminal-Bench score",
+      "results": "98.0% of the full model's AIME25, GPQA-Diamond and LiveCodeBench average, at Xhigh effort; no Terminal-Bench score",
       "effort": "xhigh",
       "card": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-      "provenance": "model layer sha256 equals ISTA's Inkling-2-Mini-GSQ-RCO-Q2_K_XL.gguf; ships num_ctx 28672"
+      "provenance": "model layer sha256 equals ISTA's Inkling-2-Mini-GSQ-RCO-Q2_K_XL.gguf; ships num_ctx 28672",
+      "recovery": 98.0
+    },
+    {
+      "name": "jetelain/Qwen4-35B-A3B:q4",
+      "base": "qwen4:35b-a3b",
+      "quant": "Unsloth UD-Q4_K_XL, n-gram table at IQ4_NL",
+      "quantizer": "Unsloth",
+      "total": 56.4,
+      "active": 3,
+      "table_params": 20.48,
+      "tags": {
+        "jetelain/Qwen4-35B-A3B:q4": {
+          "size_gb": 37.0,
+          "format": "gguf",
+          "kv64k_gb": 1.34,
+          "host_table_gb": 11.52
+        }
+      },
+      "parser": "qwen4",
+      "recovery": 99.7,
+      "results": "Accuracy 95.0% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each, thinking on; effort not stated)",
+      "effort": null,
+      "card": "https://unsloth.ai/docs/models/qwen4",
+      "provenance": "both model layers' sha256 equal Unsloth's UD-Q4_K_XL files 1 and 2 of 2 (unsloth/Qwen4-35B-A3B-GGUF); same as :latest"
+    },
+    {
+      "name": "jetelain/Qwen4-35B-A3B:q8",
+      "base": "qwen4:35b-a3b",
+      "quant": "Unsloth UD-Q8_K_XL, n-gram table at Q8_0",
+      "quantizer": "Unsloth",
+      "total": 56.4,
+      "active": 3,
+      "table_params": 20.48,
+      "tags": {
+        "jetelain/Qwen4-35B-A3B:q8": {
+          "size_gb": 63.0,
+          "format": "gguf",
+          "kv64k_gb": 1.34,
+          "host_table_gb": 21.76
+        }
+      },
+      "parser": "qwen4",
+      "recovery": 99.5,
+      "results": "Accuracy 94.8% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each, thinking on; effort not stated)",
+      "effort": null,
+      "card": "https://unsloth.ai/docs/models/qwen4",
+      "provenance": "both model layers' sha256 equal Unsloth's UD-Q8_K_XL files 1 and 2 of 2"
+    },
+    {
+      "name": "cabalbl4/qwen4-35b-a3b:q4_K_M",
+      "base": "qwen4:35b-a3b",
+      "quant": "Unsloth UD-Q4_K_M, n-gram table at IQ4_NL",
+      "quantizer": "Unsloth",
+      "total": 56.4,
+      "active": 3,
+      "table_params": 20.48,
+      "tags": {
+        "cabalbl4/qwen4-35b-a3b:q4_K_M": {
+          "size_gb": 36.0,
+          "format": "gguf",
+          "kv64k_gb": 1.34,
+          "host_table_gb": 11.52
+        }
+      },
+      "parser": "qwen4",
+      "recovery": 99.1,
+      "results": "Accuracy 94.4% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each, thinking on; effort not stated)",
+      "effort": null,
+      "card": "https://unsloth.ai/docs/models/qwen4",
+      "provenance": "both model layers' sha256 equal Unsloth's UD-Q4_K_M files 1 and 2 of 2"
     }
   ],
-  "variants_note": "Third-party quantized builds shown in a separate experimental table per tier (user decision 2026-12-10): on ollama.com (any namespace), a straight quantization of a candidate (no fine-tunes, abliterated, pruned 'Coder' builds), Ollama tool support (parser/renderer or tool-handling template), the upload's weights shown identical to the quantizer's published file (layer sha256, or tensor table + sampled bytes for merged files), and the quantizer's card states benchmarks measured on that build with run counts, reasoning effort and a re-measured full model. Not ranked against the main picks. Left out 2026-12-10: incu6us/qwen3.8-gsq:27b-iq3_s and sparksammy/ISTA-DASLab_Qwen3.8-27B-GSQ-RCO-GGUF:IQ3_XXS (exact ISTA files, but ISTA's Qwen3.8-27B card states no run counts or effort); logicbeat/qwen3.8-27B_GSQ_RCO (file rewritten, different template); aiconjured/qwen3.8-flash-next-gsq-rco-gguf-mtp (main file not the measured one: Q2_0 tensors converted to F16, bundled MTP draft). Inventory: /tmp research 2026-12-10 (124 community models checked against 83 ISTA files)."
+  "variants_note": "Third-party quantized builds shown in a separate experimental table per tier (user decision 2026-12-10): on ollama.com (any namespace), a straight quantization of a candidate (no fine-tunes, abliterated, pruned 'Coder' builds), Ollama tool support (parser/renderer or tool-handling template), the upload's weights shown identical to the quantizer's published file (layer sha256, or tensor table + sampled bytes for merged files), and the quantizer's card states task results measured on that build against a re-measured full model, with run or sample counts (reasoning effort reported when stated; user decision 2026-12-11; fidelity-only KLD/top-1 tables don't count). Not ranked against the main picks. Left out 2026-12-10: incu6us/qwen3.8-gsq:27b-iq3_s and sparksammy/ISTA-DASLab_Qwen3.8-27B-GSQ-RCO-GGUF:IQ3_XXS (exact ISTA files, but ISTA's Qwen3.8-27B card states no run counts or effort); logicbeat/qwen3.8-27B_GSQ_RCO (file rewritten, different template); aiconjured/qwen3.8-flash-next-gsq-rco-gguf-mtp (main file not the measured one: Q2_0 tensors converted to F16, bundled MTP draft). Inventory: /tmp research 2026-12-10 (124 community models checked against 83 ISTA files). 2026-12-11 (user decisions): list only variants of models that are picks somewhere in the report; per tier, top 5: variants whose quantizer measured one of the report's own benchmarks on the build and the full model first, by adjusted score (the pick's score x build/full: tb_build/tb_full), then the rest by their base model's best rank in that tier, then recovery (build/full task average, %), then speed. Unsloth Qwen4 uploads added (jetelain q4/q8, cabalbl4 q4_K_M; accuracy table at unsloth.ai/docs/models/qwen4). Not added: Unsloth Inkling (KLD/top-1 vs its full-precision UD-Q8_K_XL reference only, no task results), Flint 1.1 and Qwen3.8 27B (results in charts only; jetelain/Qwen3.8-27B:latest is an exact UD-Q4_K_XL upload with parser qwen3.5/renderer qwen3.8), Flash-Next (metalspork upload is a merged file, no match), fabricaai/qwen4-unsloth:ud-iq3_s-q8 (UD-IQ3_S with a Q8_0 n-gram table Unsloth didn't measure; Unsloth measured IQ4_NL). hf.co pulls don't count: no built-in parsers (#17636), no split GGUFs (#17743). Adjusted score implemented for TB 2.1 only (tb_build/tb_full, coding fit)."
 }

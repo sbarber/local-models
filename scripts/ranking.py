@@ -240,13 +240,42 @@ def _top(rows):
     return top
 
 
-# Third-party quantized builds (the user's call, 2026-12-10): an experimental table per tier, not
-# ranked against the picks. A build is listed where Ollama reports tool support for it, it fits
-# for General use or for coding at 64k on every Machine, and it reaches 15 tok/s on one of them.
-def variant_rows(fleet, variants, tier):
+# Third-party quantized builds (the user's calls, 2026-12-10 and 2026-12-11): an experimental table
+# per tier, not ranked against the picks. Only builds of models that are picks somewhere in the
+# report; a build is listed where it fits for General use or for coding at 64k on every Machine and
+# reaches 15 tok/s on one of them. Top 5 per tier: builds with an adjusted score (the quantizer
+# measured one of the report's own benchmarks on the build and the full model; the pick's score x
+# build/full) first, by that score; then by the base model's best rank in the tier, then by the
+# quantizer's measured recovery, then by speed.
+VARIANTS_PER_TIER = 5
+
+
+def picked_models(fleet, candidates):
+    """Base model names that are picks in any tier, with their best rank per tier."""
+    tags = {tag: model["name"] for model in candidates for tag in model["tags"]}
+    ranks = {}
+    for tier in fleet["tiers"]:
+        for use in ("general", "coding"):
+            for i, row in enumerate(rank(fleet, candidates, tier, use), 1):
+                key = (tier, tags[row["tag"]])
+                ranks[key] = min(ranks.get(key, i), i)
+    return {name for _, name in ranks}, ranks
+
+
+def adjusted_score(build, candidates):
+    base = next(model for model in candidates if model["name"] == build["base"])
+    if build.get("tb_build") is None or not base.get("tb"):
+        return None
+    return round(base["tb"] * build["tb_build"] / build["tb_full"], 1)
+
+
+def variant_rows(fleet, candidates, variants, tier):
     machines = machines_for_tier(fleet, tier)
+    picked, ranks = picked_models(fleet, candidates)
     rows = []
     for build in variants:
+        if build["base"] not in picked:
+            continue
         fits = {}
         for use in ("general", "coding"):
             result = choose_tag({"tag_tb": {}, **build}, tier, machines, use)
@@ -255,16 +284,22 @@ def variant_rows(fleet, variants, tier):
         if not fits:
             continue
         tag, data, size, speeds, maximum = fits.get("coding") or fits["general"]
+        adjusted = adjusted_score(build, candidates) if "coding" in fits else None
         rows.append({"build": build, "tag": tag, "speed_min": min(speeds), "speed_max": maximum,
-                     "uses": [u for u in ("general", "coding") if u in fits]})
-    return sorted(rows, key=lambda row: -row["speed_min"])
+                     "uses": [u for u in ("general", "coding") if u in fits], "adjusted": adjusted,
+                     "base_rank": ranks.get((tier, build["base"]))})
+    rows.sort(key=lambda row: (row["adjusted"] is None, -(row["adjusted"] or 0),
+                               row["base_rank"] is None, row["base_rank"] or 0,
+                               -row["build"].get("recovery", 0), -row["speed_min"]))
+    return rows[:VARIANTS_PER_TIER]
 
 
 def formatted_variant(row):
     build = row["build"]
     uses = " and ".join({"general": "General", "coding": "coding (64k)"}[u] for u in row["uses"])
+    adjusted = f"TB {row['adjusted']:.1f} (third-party)" if row["adjusted"] is not None else "—"
     return (f"| `{row['tag']}` | `{build['base']}`, {build['quant']} | {build['tags'][row['tag']]['size_gb']:g} GB | "
-            f"{formatted_speed(row)} | {uses} | {build['results']} |")
+            f"{formatted_speed(row)} | {uses} | {adjusted} | {build['results']} |")
 
 
 def formatted_arena(row):

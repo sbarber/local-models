@@ -120,7 +120,7 @@ def validate(source):
     for tier in fleet["tiers"]:
         key = next(key for key in headings if key.endswith(tier_id(tier)))
         text = sections_text[key]
-        expected = [ranking.formatted_variant(row) for row in ranking.variant_rows(fleet, variants, tier)]
+        expected = [ranking.formatted_variant(row) for row in ranking.variant_rows(fleet, candidates, variants, tier)]
         title = "**Third-party quantized builds (experimental)**"
         actual = []
         if title in text:

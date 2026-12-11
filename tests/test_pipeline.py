@@ -191,6 +191,20 @@ class ContextTests(unittest.TestCase):
         # Bytes read per token leave the table out: (36 - 12) x 3 / (50 - 20) = 2.4 GB.
         self.assertAlmostEqual(ranking.tag_speed(model, model["tags"]["ple:q4"], 400), 0.6 * 400 / 2.4)
 
+    def test_variants_keep_picked_models_order_by_adjusted_score_then_base_rank(self):
+        fleet = self.fleet(64)
+        base = {"name": "pick", "total": 4, "active": None, "gs": 30.0, "tb": 60.0,
+                "score_source": "AA", "tag_tb": {}, "flag": False,
+                "tags": {"pick:q4": {"format": "gguf", "size_gb": 3, "kv64k_gb": 1}}}
+        def build(name, base_name, **extra):
+            return {"name": name, "base": base_name, "quant": "q", "total": 4, "active": None,
+                    "results": "r", "tags": {name: {"format": "gguf", "size_gb": 2, "kv64k_gb": 1}}, **extra}
+        builds = [build("a:x", "pick", recovery=99.0), build("b:x", "pick", tb_build=57.0, tb_full=60.0, recovery=95.0),
+                  build("c:x", "unpicked", recovery=100.0)]
+        rows = ranking.variant_rows(fleet, [base], builds, "Mac test")
+        self.assertEqual([r["tag"] for r in rows], ["b:x", "a:x"])  # c: base model isn't a pick
+        self.assertEqual(rows[0]["adjusted"], 57.0)  # 60 x 57/60
+
     def test_looped_layers_hold_context_per_visit(self):
         import gguf_kv
         arch = "loopy"
