@@ -1,6 +1,6 @@
 # Local Models Report
 
-**Updated:** 2026-12-09 · **Stack:** OpenCode 2.5.0 [\[1\]](#ref-1) + Ollama 0.40.21 [\[2\]](#ref-2)
+**Updated:** 2026-12-10 · **Stack:** OpenCode 2.5.0 [\[1\]](#ref-1) + Ollama 0.40.21 [\[2\]](#ref-2)
 
 <nav class="toc">
 <strong>Contents</strong>
@@ -43,10 +43,11 @@
 - **`nemotron-3.5-bolt:74b-a9b-iq2` is General \#3 on the Pro Max 16 Plus with an 8-16 GB GPU** (GS 39.7). It's NVIDIA's own 2-bit release, trained for that precision, and runs on Windows only [\[8\]](#ref-8)[\[9\]](#ref-9); AA's GS is for the full-precision weights [\[10\]](#ref-10). `flint:40b-a2b-gguf-nvfp4` carries Recursive's TB 53.7 for its NVFP4 build [\[11\]](#ref-11).
 - **Three tiers rank General use on GS5, the rest on GS.** AA hasn't scored models released since 2026-11-10 on HLE or AA-LCR, the two evals behind GS [\[7\]](#ref-7), so GS can't rank them. GS5 uses two evals AA runs on every new model, HLE-Diamond and GDP.pdf, and a tier switches to it once at least 5 of its eligible models have a GS5: Mac 48-96 GB, Mac 128 GB and the Pro Max 16 Plus with a 24 GB GPU ([how to read this](#how-to-read-this)). GS5 numbers are much lower than GS numbers for the same model (between a seventh and a third of them), so don't compare them across tables.
 - **Inkling 2 Mini is General \#1 on Mac 48-96 GB and the Pro Max 16 Plus with a 24 GB GPU, and \#2 on Mac 128 GB** (GS5 15.7). It's Thinking Machines' 26B MoE that runs 12 of its 24 layers three times per token [\[12\]](#ref-12). Its LMArena rating (1367 ±15) is well below the other picks in those tables [\[13\]](#ref-13), so for writing and chat the evidence is mixed.
-- **Two MoE models rank high in the larger tiers.** Recursive's `flint-1.1` is coding \#2 on Macs with 32-96 GB and on the Pro Max 16 Plus with an 8-16 GB GPU, and \#3 on Mac 128 GB and with a 24 GB GPU, on its vendor's score (TB 64.5, Terminus 2) [\[14\]](#ref-14). Alibaba's `qwen4:35b-a3b` is General \#3 on Mac 128 GB and \#2 on the Pro Max 16 Plus with a 24 GB GPU (GS5 12.6, scored by AA at its highest effort, above Ollama's default) [\[7\]](#ref-7).
+- **Two MoE models rank high in the larger tiers.** Recursive's `flint-1.1` is coding \#2 on Macs with 32-96 GB and on the Pro Max 16 Plus with an 8-16 GB GPU, and \#3 on Mac 128 GB and with a 24 GB GPU, on its vendor's score (TB 64.5, Terminus 2) [\[14\]](#ref-14). Alibaba's `qwen4:35b-a3b` is General \#2 on Mac 48-96 GB and the Pro Max 16 Plus with a 24 GB GPU and \#3 on Mac 128 GB (GS5 12.6, scored by AA at its highest effort, above Ollama's default) [\[7\]](#ref-7), and a coding pick (\#4-5) on Macs with 32-96 GB and both Pro Max 16 Plus tiers on a third-party score (TB 61.8) [\[15\]](#ref-15).
+- **Most tiers also list third-party quantized builds, as an experiment.** These are other people's quantizations of a model here, uploaded to ollama.com, whose quantizer publishes benchmark results for that exact build. They're listed beside the two main tables, not ranked against the picks ([how to read this](#how-to-read-this)).
 - **Coding picks count the memory for 64k of context, OpenCode's minimum.** On Macs up to 36 GB they assume you raise macOS's GPU memory limit to about 80% of RAM ([section 3](#config-gpu-limit)). With that, the Ornith 35B MoE models fit the 32-36 GB coding table. A few General picks on small machines need a context below 64k ([section 2](#config-context)).
 - **Below 32 GB, local agentic coding is weak.** The best picks score near Gemini 2.5 Pro or Claude 4.5 Haiku. On base M1 Macs (8 or 16 GB), no coding candidate passes the filters, so use a cloud model for coding there.
-- **One config change matters more than model choice: context length.** Ollama defaults to 4k context below 24 GiB of GPU memory, OpenCode needs 64k or more, and Ollama's OpenAI-compatible `/v1` endpoint, which OpenCode uses, can't change it per request [\[15\]](#ref-15)[\[16\]](#ref-16)[\[17\]](#ref-17). Every pick below needs the [context fix](#config-context), MLX builds included.
+- **One config change matters more than model choice: context length.** Ollama defaults to 4k context below 24 GiB of GPU memory, OpenCode needs 64k or more, and Ollama's OpenAI-compatible `/v1` endpoint, which OpenCode uses, can't change it per request [\[16\]](#ref-16)[\[17\]](#ref-17)[\[18\]](#ref-18). Every pick below needs the [context fix](#config-context), MLX builds included.
 
 ------------------------------------------------------------------------
 
@@ -56,25 +57,27 @@
 - **Use cases**: **General use** is chat, writing and reasoning. **Agentic coding** is software development with the model in OpenCode: you give it a task, and the model reads, edits and runs code through OpenCode's tools to carry it out.
 - **Scores** come from Artificial Analysis (AA) [\[7\]](#ref-7), which tests open and paid models with one harness:
   - General use: each tier's table uses one of two scores, never both, and the table's Score column says which.
-    - **General score (GS)**, built from AA's per-eval scores: the weighted mean of **HLE 10 and AA-LCR 5**. HLE is expert-level questions across many subjects; AA-LCR is reasoning over sets of long documents (about 100k tokens). Both were non-agentic, non-coding evals in AA's Intelligence Index up to v4.3.2; Index v5.0 (October 2026) moved them to AA's legacy evaluations [\[18\]](#ref-18), and AA hasn't scored models released since 2026-11-10 on them [\[7\]](#ref-7).
-    - **GS5**: the weighted mean of **HLE-Diamond 10 and GDP.pdf 5**, AA's own weights for these two evals in Index v5.0.2 [\[18\]](#ref-18), which AA runs on new models [\[7\]](#ref-7). HLE-Diamond is a cleaned 1,000-question version of HLE; GDP.pdf is reasoning over long professional PDF documents, scored as the share of its 500 attempts (100 tasks, 5 runs each) that meet every criterion [\[18\]](#ref-18). Most models here score near the bottom of both: on HLE-Diamond every model here up to 14B parameters scores 2.8-5.1 [\[7\]](#ref-7). So a model with an HLE-Diamond score of 6.0 or less gets no GS5 (this report's threshold, not AA's).
+    - **General score (GS)**, built from AA's per-eval scores: the weighted mean of **HLE 10 and AA-LCR 5**. HLE is expert-level questions across many subjects; AA-LCR is reasoning over sets of long documents (about 100k tokens). Both were non-agentic, non-coding evals in AA's Intelligence Index up to v4.3.2; Index v5.0 (October 2026) moved them to AA's legacy evaluations [\[19\]](#ref-19), and AA hasn't scored models released since 2026-11-10 on them [\[7\]](#ref-7).
+    - **GS5**: the weighted mean of **HLE-Diamond 10 and GDP.pdf 5**, AA's own weights for these two evals in Index v5.0.2 [\[19\]](#ref-19), which AA runs on new models [\[7\]](#ref-7). HLE-Diamond is a cleaned 1,000-question version of HLE; GDP.pdf is reasoning over long professional PDF documents, scored as the share of its 500 attempts (100 tasks, 5 runs each) that meet every criterion [\[19\]](#ref-19). Most models here score near the bottom of both: on HLE-Diamond every model here up to 14B parameters scores 2.8-5.1 [\[7\]](#ref-7). So a model with an HLE-Diamond score of 6.0 or less gets no GS5 (this report's threshold, not AA's).
     - **Which one a tier uses:** GS5 once at least 5 models that pass the tier's filters have a GS5, otherwise GS (this report's threshold). For the same model, GS5 is between a seventh and a third of GS (e.g. `qwen3.5:122b-a10b` GS 42.3, GS5 6.0; `qwen3.8-flash-next` GS 51.9, GS5 16.1) [\[7\]](#ref-7), so never compare numbers across the two.
     - A model missing the tier's score isn't ranked in it. Paid equivalents use the same score.
-  - **Left out:** AA-Omniscience, because v5.0 replaced v1 with v1.1, whose scores aren't comparable [\[18\]](#ref-18), AA's data no longer holds v1 results, and only a few of the models here have a v1.1 score yet [\[7\]](#ref-7). So neither score has a factual-recall or hallucination component. CritPt (research-level physics), because most of the models here score 0 on it [\[7\]](#ref-7).
-  - Why not the full Index: v5.0 weights Knowledge Work, Coding, Science and General at 25% each, and most of it is agentic or coding evals [\[18\]](#ref-18), which the Agentic coding table already covers. GS and GS5 are on different scales from the Index, so don't compare the numbers.
+  - **Left out:** AA-Omniscience, because v5.0 replaced v1 with v1.1, whose scores aren't comparable [\[19\]](#ref-19), AA's data no longer holds v1 results, and only a few of the models here have a v1.1 score yet [\[7\]](#ref-7). So neither score has a factual-recall or hallucination component. CritPt (research-level physics), because most of the models here score 0 on it [\[7\]](#ref-7).
+  - Why not the full Index: v5.0 weights Knowledge Work, Coding, Science and General at 25% each, and most of it is agentic or coding evals [\[19\]](#ref-19), which the Agentic coding table already covers. GS and GS5 are on different scales from the Index, so don't compare the numbers.
   - **LMArena** (General tables only, not part of GS or GS5): the model's rating on LMArena's text leaderboard with style control, which discounts long or heavily formatted answers. It comes from people's votes on which of two anonymous answers they prefer, so it's the closest measure of how good a model feels to chat and write with. The ± is half the width of LMArena's confidence interval. Higher is better; two models whose ranges overlap aren't clearly different. A dash means LMArena hasn't rated the model, which is true of most small models here. LMArena serves some models as their own quantized builds, e.g. NVIDIA's NVFP4 Nemotron models [\[13\]](#ref-13).
-  - Agentic coding: **AA Terminal-Bench 2.1**, run with AA's Terminus 2 agent [\[18\]](#ref-18). Index v5.0.2 uses Terminal-Bench 4.1 instead [\[18\]](#ref-18), but of the models here only `qwen3.8-flash-next` (24.2), `qwen4:35b-a3b` (21.2), `qwen3.8:27b` and `inkling-2-mini` (5.6 each) score above 1 on it, and most score 0, so it can't separate them [\[7\]](#ref-7). AA hasn't scored models released since 2026-11-10 on Terminal-Bench 2.1 [\[7\]](#ref-7), so such models can be ranked for coding only on a vendor's Terminus 2 score.
-  - Vendor-reported scores are used only when AA has none, and are flagged **(vendor)**. A vendor's Terminal-Bench 2.1 score counts only if the vendor says it used Terminus 2, the agent AA uses; scores run with another agent, such as Claude Code or OpenCode, or with an unnamed one, aren't used. The same model can score quite differently in different agents: Liquid's runs of Qwen 3.5 4B and 9B in OpenCode came out 11-12 points below AA's [\[19\]](#ref-19)[\[7\]](#ref-7).
-  - **Effort rows:** where AA scores a model at several reasoning settings, the report uses the one Ollama runs by default: Medium for Qwen 3.8, and thinking on for Gemma 4 and the other thinking models [\[20\]](#ref-20).
-- **Equivalent paid model**: a paid model whose score on the same benchmark is close. Among paid models within 3 points (1 point for GS5), current models come before deprecated ones, then the closest score. Models AA marks deprecated are labelled **deprecated**; their provider may no longer offer them. Most Agentic coding equivalents are deprecated models: AA still publishes Terminal-Bench 2.1 scores for them, but hasn't scored many current paid models on that benchmark, including GPT-6.2 Astra and Sol [\[7\]](#ref-7). An equivalent is a benchmark comparison, not a suggestion to subscribe to that model. It's marked **low confidence** when the local model's score is vendor-reported: the paid model's score comes from AA, so the two weren't measured by the same tester, and differences in how they were run can easily exceed 3 points [\[19\]](#ref-19)[\[7\]](#ref-7).
+  - Agentic coding: **AA Terminal-Bench 2.1**, run with AA's Terminus 2 agent [\[19\]](#ref-19). Index v5.0.2 uses Terminal-Bench 4.1 instead [\[19\]](#ref-19), but of the models here only `qwen3.8-flash-next` (24.2), `qwen4:35b-a3b` (21.2), `qwen3.8:27b` and `inkling-2-mini` (5.6 each) score above 1 on it, and most score 0, so it can't separate them [\[7\]](#ref-7). AA hasn't scored models released since 2026-11-10 on Terminal-Bench 2.1 [\[7\]](#ref-7), so such models can be ranked for coding only on a vendor's or third party's Terminus 2 score.
+  - Vendor-reported scores are used only when AA has none, and are flagged **(vendor)**. A vendor's Terminal-Bench 2.1 score counts only if the vendor says it used Terminus 2, the agent AA uses; scores run with another agent, such as Claude Code or OpenCode, or with an unnamed one, aren't used. The same model can score quite differently in different agents: Liquid's runs of Qwen 3.5 4B and 9B in OpenCode came out 11-12 points below AA's [\[20\]](#ref-20)[\[7\]](#ref-7).
+  - **Third-party scores** come from a credible tester other than the vendor or AA, under the same Terminus 2 condition, and are flagged **(third-party)**. Today there's one: `qwen4:35b-a3b`'s Terminal-Bench 2.1 score of 61.8, measured by IST Austria's DASLab on the full-precision model, in a single run at Xhigh reasoning effort, above the High effort Ollama runs it at [\[15\]](#ref-15)[\[21\]](#ref-21). A single run is less certain than a vendor's average over several.
+  - **Effort rows:** where AA scores a model at several reasoning settings, the report uses the one Ollama runs by default: Medium for Qwen 3.8, and thinking on for Gemma 4 and the other thinking models [\[22\]](#ref-22).
+- **Equivalent paid model**: a paid model whose score on the same benchmark is close. Among paid models within 3 points (1 point for GS5), current models come before deprecated ones, then the closest score. Models AA marks deprecated are labelled **deprecated**; their provider may no longer offer them. Most Agentic coding equivalents are deprecated models: AA still publishes Terminal-Bench 2.1 scores for them, but hasn't scored many current paid models on that benchmark, including GPT-6.2 Astra and Sol [\[7\]](#ref-7). An equivalent is a benchmark comparison, not a suggestion to subscribe to that model. It's marked **low confidence** when the local model's score is vendor-reported or third-party: the paid model's score comes from AA, so the two weren't measured by the same tester, and differences in how they were run can easily exceed 3 points [\[20\]](#ref-20)[\[7\]](#ref-7).
+- **Third-party quantized builds (experimental)**: a third table in most tiers. A build is listed when it's on ollama.com (any user's upload), it's a plain quantization of a model here (no fine-tunes, uncensored or pruned versions), Ollama reports tool support for it, its weights match the file the quantizer published, and the quantizer's model card gives results measured on that build: benchmarks, number of runs, reasoning effort, and the full model measured the same way. Today two builds qualify, both quantized by IST Austria's DASLab [\[15\]](#ref-15)[\[23\]](#ref-23). It's listed where it fits for General use or for coding at 64k of context and reaches 15 tok/s on at least one machine, with the quantizer's own results. These builds aren't ranked against the picks: their results use different benchmarks, run by the quantizer, mostly not the ones the main tables use. They're uploaded by individuals, so check the source before relying on one.
 - **Est. tok/s**: estimated output speed, computed as 0.6 × memory bandwidth ÷ GB of weights read per token. It's a rough estimate, **never measured** (unsourced). The range runs from the slowest to the fastest machine in the tier. MLX and GGUF builds use the same formula; Ollama's reported MLX speed-up isn't added.
 - **Builds (Macs only):** each model is ranked once, as its best build for the tier. Its score belongs to the model, so the build only changes fit and speed. The build that fits and is estimated fastest is listed, but an MLX build within 10% of it is listed instead, unless that would cost the pick its 15 tok/s on any machine. Ranking uses the fastest build's speed, so the choice of build never moves a pick down. The Model reference lists the other build of each model.
 - **Ranking rules:**
   - Every pick must support tool calls in Ollama, fit on every machine in the tier, and reach about 15 tok/s on at least one of them.
-  - **Context memory:** coding picks must fit their weights plus 64k of context, OpenCode's minimum [\[16\]](#ref-16). General picks on Macs up to 36 GB and on the Dells are fit on their weights and must leave room for at least Ollama's default 4k context [\[15\]](#ref-15); where 64k won't fit, [section 2](#config-context) gives the largest context that does.
-  - Tool support means Ollama reports it: either the model has the `tools` badge, or its model file carries a chat template that handles tools, which Ollama 0.40 also counts as tool support and runs through llama.cpp's own template code [\[21\]](#ref-21)[\[22\]](#ref-22). Ornith 1.5 and Granite 4.2 qualify the second way. MLX builds get tool support from their Ollama tool-call parser, the same one as their GGUF build [\[21\]](#ref-21)[\[23\]](#ref-23).
+  - **Context memory:** coding picks must fit their weights plus 64k of context, OpenCode's minimum [\[17\]](#ref-17). General picks on Macs up to 36 GB and on the Dells are fit on their weights and must leave room for at least Ollama's default 4k context [\[16\]](#ref-16); where 64k won't fit, [section 2](#config-context) gives the largest context that does.
+  - Tool support means Ollama reports it: either the model has the `tools` badge, or its model file carries a chat template that handles tools, which Ollama 0.40 also counts as tool support and runs through llama.cpp's own template code [\[24\]](#ref-24)[\[25\]](#ref-25). Ornith 1.5 and Granite 4.2 qualify the second way. MLX builds get tool support from their Ollama tool-call parser, the same one as their GGUF build [\[24\]](#ref-24)[\[26\]](#ref-26).
   - Coding picks need TB ≥ 20.
-  - **Tool-call bugs:** a model is excluded from coding when an Ollama maintainer has confirmed a bug in its Ollama tool-call **parser** (the code that turns the model's output into tool calls) that breaks or drops tool calls in normal use: they reproduced or acknowledged it, or linked their own fix. A confirmed bug elsewhere, such as in the code that writes earlier tool calls back into the prompt, is noted as a caution instead (see Flint). Unconfirmed bug reports aren't listed. As of 2026-12-09 none is confirmed for the models here. Before adopting a coding pick, run a short OpenCode session that reads, edits and runs code, and watch for failed or missing tool calls.
+  - **Tool-call bugs:** a model is excluded from coding when an Ollama maintainer has confirmed a bug in its Ollama tool-call **parser** (the code that turns the model's output into tool calls) that breaks or drops tool calls in normal use: they reproduced or acknowledged it, or linked their own fix. A confirmed bug elsewhere, such as in the code that writes earlier tool calls back into the prompt, is noted as a caution instead (see Flint). Unconfirmed bug reports aren't listed. As of 2026-12-10 none is confirmed for the models here. Before adopting a coding pick, run a short OpenCode session that reads, edits and runs code, and watch for failed or missing tool calls.
   - When two models are within 3 points (1 point for GS5, whose scores spread about a third as wide), the one that's faster on the tier's slowest machine ranks higher.
   - Each tier keeps at least one pick that's fast on every machine in it, if one exists.
 
@@ -85,11 +88,12 @@ Each tier heading below lists the machines it covers.
 - **Macs use unified memory.** A model must fit the smallest machine in its tier.
   - **Up to 36 GB:** for General use, a model's weights should take no more than about 60% of RAM (estimate). For coding, the weights plus the memory for 64k of context must fit in 80% of RAM, which assumes you raise macOS's GPU memory limit to about that ([section 3](#config-gpu-limit)); the rest is left for macOS and apps (estimate).
   - **48 GB and up:** for both use cases, the weights plus the memory for 64k of context must fit in RAM minus 16 GB, which keeps 16 GB for macOS and apps (estimate). Context memory is computed from each model's file at Ollama's default precision; hybrid models that keep context in only some layers need much less. Models above macOS's default GPU memory cap need the cap raised ([section 3](#config-gpu-limit)).
+- **N-gram tables don't count as GPU memory.** `qwen4` and `qwen3.8-flash-next` carry a large n-gram embedding table that both of Ollama's engines leave memory-mapped from disk and read a few rows of per token: llama.cpp keeps it on the CPU, and Ollama's MLX runner maps it from the model files [\[27\]](#ref-27)[\[28\]](#ref-28). So fit and speed leave the table out (for `qwen4:35b-a3b-q4_K_M`, 23 GB of its 37 GB count), and the table needs only disk space and, ideally, spare RAM for the operating system to cache it (estimate). Exception: Ollama's MLX load check still counts the whole build and refuses to load one that doesn't fit with the table, so MLX builds are fit on their full size until a release ships the fix ([\#20177](https://github.com/ollama/ollama/issues/20177); [PR 19667](https://github.com/ollama/ollama/pull/19667) is merged in Ollama's source).
 - **18 GB and 24 GB Macs share a tier with 16 GB Macs.** A tier lists only models that fit every machine in it.
 - **Base M1 Macs (8 and 16 GB) have their own tiers.** Their bandwidth is so low that they get different picks from other Macs with the same memory.
 - **The Latitude 7350, Pro 14 Premium and Pro Max 16 have no discrete GPU, or only a 6-8 GB one.** Their RAM bandwidth is about 90-137 GB/s, versus 150-614 on Pro/Max Macs.
   - Only **MoE models** reach usable speed on them. MoE (mixture of experts) means only a few billion parameters are read for each token.
-  - Bandwidth figures: Apple specs [\[24\]](#ref-24); NVIDIA [\[25\]](#ref-25); Dell RAM speeds [\[26\]](#ref-26), with bandwidth computed as MT/s × 16 bytes, i.e. a 128-bit bus (estimate). Dell's manuals give the memory bus width as 64-bit; the report reads that as per channel, with two channels (unsourced). If the total bus is 64-bit, every Dell speed estimate that runs from system RAM halves. The base M1's ~67 GB/s isn't published by Apple; it's derived from Apple's "M2 has 50% more" (unsourced).
+  - Bandwidth figures: Apple specs [\[29\]](#ref-29); NVIDIA [\[30\]](#ref-30); Dell RAM speeds [\[31\]](#ref-31), with bandwidth computed as MT/s × 16 bytes, i.e. a 128-bit bus (estimate). Dell's manuals give the memory bus width as 64-bit; the report reads that as per channel, with two channels (unsourced). If the total bus is 64-bit, every Dell speed estimate that runs from system RAM halves. The base M1's ~67 GB/s isn't published by Apple; it's derived from Apple's "M2 has 50% more" (unsourced).
 - **The Pro Max 16 Plus tiers depend on the GPU.**
   - A model runs entirely in VRAM if it's no bigger than VRAM minus 3 GB; for coding, its 64k context must also fit in VRAM. Only the 24 GB RTX PRO 5000 can hold a 27B dense model that way.
   - **Windows and Dell RAM:** a model run from system RAM must fit in RAM minus 10 GB (estimate); for coding, that includes 64k of context.
@@ -122,8 +126,8 @@ No pick.
 - **Use a cloud model for agentic coding.** No coding candidate reaches the TB 20 floor and 15 tok/s on this chip.
 - **`qwen3:4b-thinking-2507-q4_K_M` is \#1 for General** (GS 16.6), more than 3 points ahead of `granite4.2:3b-q4_K_M` (GS 12.5). Every pick here scores low (GS 5.7-16.6).
 - **None of these picks has an LMArena rating**, except Granite 4.2 3B, which is near the bottom of the models here (1289 ±12) [\[13\]](#ref-13).
-- **`granite4.2:3b-q4_K_M` has no `tools` badge in Ollama** but carries a tool-calling chat template in its model file, so Ollama supports tools with it [\[27\]](#ref-27)[\[21\]](#ref-21).
-- **`minicpm-v4.6:q4_K_M` (General \#4)** (GS 5.7). It's a 1.6 GB model that also reads images, built on Qwen3.5-0.8B [\[28\]](#ref-28). It has no `tools` badge, but its model file's chat template handles tools, so Ollama supports tools with it [\[21\]](#ref-21).
+- **`granite4.2:3b-q4_K_M` has no `tools` badge in Ollama** but carries a tool-calling chat template in its model file, so Ollama supports tools with it [\[32\]](#ref-32)[\[24\]](#ref-24).
+- **`minicpm-v4.6:q4_K_M` (General \#4)** (GS 5.7). It's a 1.6 GB model that also reads images, built on Qwen3.5-0.8B [\[33\]](#ref-33). It has no `tools` badge, but its model file's chat template handles tools, so Ollama supports tools with it [\[24\]](#ref-24).
 
 ------------------------------------------------------------------------
 
@@ -172,6 +176,12 @@ No pick.
 
 No pick.
 
+**Third-party quantized builds (experimental)**
+
+| Build (Ollama tag) | Quantization of | Size | Est. tok/s | Fits | Quantizer's results on this build (Xhigh effort) |
+|:---|:---|:---|:---|:---|:---|
+| `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` | `inkling-2-mini`, GSQ-RCO Q2_K_XL (3.0 bits) | 9.8 GB | ~20 | coding (64k) | 98.0% of the full model's AIME25, GPQA-Diamond and LiveCodeBench average; no Terminal-Bench score |
+
 - **Use a cloud model for agentic coding.** No coding candidate reaches both the TB 20 floor and 15 tok/s on this chip. The fastest one, `qwen3.5:4b-q4_K_M`, estimates about 12 tok/s.
 - **This machine has its own tier because the base M1 is slow** (~67 GB/s, unsourced).
 - **General picks are the same as on the M1 8 GB**; with 16 GB they have room for a 64k context ([section 2](#config-context)).
@@ -202,10 +212,16 @@ No pick.
 | 4 | `qwen3.5:4b-q4_K_M` | TB 25.8 | 18-56 | Gemini 2.5 Pro, deprecated |
 | 5 | `gemma4:12b-nvfp4` | TB 27.3 | 8-24 | Gemini 2.5 Pro, deprecated |
 
+**Third-party quantized builds (experimental)**
+
+| Build (Ollama tag) | Quantization of | Size | Est. tok/s | Fits | Quantizer's results on this build (Xhigh effort) |
+|:---|:---|:---|:---|:---|:---|
+| `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` | `inkling-2-mini`, GSQ-RCO Q2_K_XL (3.0 bits) | 9.8 GB | 30-92 | coding (64k) | 98.0% of the full model's AIME25, GPQA-Diamond and LiveCodeBench average; no Terminal-Bench score |
+
 - **`gemma4:12b-nvfp4` is an MLX build**, 7.7 GB against 7.2 GB for its GGUF build `gemma4:12b-it-qat`. They're within 10%, so the MLX build is listed; the estimate is up to about 2 tok/s lower than the GGUF build's.
 - **`qwen3.5:9b-q4_K_M` is listed as its GGUF build** (6.6 GB). Its MLX build `qwen3.5:9b-nvfp4` (7.2 GB) is within 10%, but on the M6 with 24 GB it would estimate under 15 tok/s, where the GGUF build estimates just over 15. One report says `gemma4:12b-mlx` (the same weights as `12b-nvfp4`) generates more slowly than the larger `gemma4:26b-mlx` ([\#17362](https://github.com/ollama/ollama/issues/17362), unconfirmed); if Gemma 12B is slow on your Mac, use `gemma4:12b-it-qat`.
 - **`qwen3.5:9b-q4_K_M` is \#1 for General** (GS 33.3), and `gemma4:12b-nvfp4` is \#2 (GS 31.7), more than 3 points ahead of the faster `qwen3.5:4b-q4_K_M` (GS 27.6).
-- **`qwen3:4b-thinking-2507-q4_K_M` is General \#5** (GS 16.6). `granite4.2:8b-q4_K_M` (\#4) has a tool-calling chat template but no `tools` badge [\[21\]](#ref-21).
+- **`qwen3:4b-thinking-2507-q4_K_M` is General \#5** (GS 16.6). `granite4.2:8b-q4_K_M` (\#4) has a tool-calling chat template but no `tools` badge [\[24\]](#ref-24).
 - **On base M2/M3/M4 chips, the 8B, 9B and 12B models estimate 8-14 tok/s.** `qwen3.5:4b-q4_K_M` and `qwen3:4b-thinking-2507-q4_K_M` are fast on every machine in this tier.
 - **LMArena rates only Granite 4.2 8B here** (1289 ±11) [\[13\]](#ref-13).
 - **Both Ornith picks are ranked on vendor scores, not independent ones.**
@@ -234,17 +250,26 @@ No pick.
 | 2 | `flint-1.1:40b-a2b-nvfp4` | TB 64.5 (vendor) | 49-186 | GPT-5.5 (Low), deprecated, low confidence |
 | 3 | `ornith:35b-q4_K_M` | TB 64.2 (vendor) | 40-153 | GPT-5.5 (Low), deprecated, low confidence |
 | 4 | `qwen3.8:27b-nvfp4` | TB 65.2 | 4-15 | GPT-5.5 (Low), deprecated |
-| 5 | `qwen3.6:27b-q4_K_M` | TB 60.7 | 4-16 | GPT-5.4 nano (Xhigh), deprecated |
+| 5 | `qwen4:35b-a3b-q4_K_M` | TB 61.8 (third-party) | 38-144 | GPT-5.6 Terra (Low), deprecated, low confidence |
+
+**Third-party quantized builds (experimental)**
+
+| Build (Ollama tag) | Quantization of | Size | Est. tok/s | Fits | Quantizer's results on this build (Xhigh effort) |
+|:---|:---|:---|:---|:---|:---|
+| `fabricaai/qwen4-gsq:iq3_s-bf16` | `qwen4:35b-a3b`, GSQ-RCO IQ3_S (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU) | 58 GB | 51-194 | General and coding (64k) | Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average |
+| `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` | `inkling-2-mini`, GSQ-RCO Q2_K_XL (3.0 bits) | 9.8 GB | 36-138 | General and coding (64k) | 98.0% of the full model's AIME25, GPQA-Diamond and LiveCodeBench average; no Terminal-Bench score |
 
 - **`qwen3.5:9b-q4_K_M` is General \#5** (GS 33.3). It estimates 11-42 tok/s, faster than the dense 27B and 30B picks. It's listed as its GGUF build because on the M6 with 32 GB the GGUF build estimates just over 15 tok/s and the MLX build `qwen3.5:9b-nvfp4` just under.
 - **`flint-1.1:40b-a2b-nvfp4` (coding \#2) is Recursive's Flint 1.1**, the same 39.8B MoE base as Flint 1.0 with new post-training for coding and tool use [\[14\]](#ref-14). It's a MoE with about 2.5B active, so it's fast on every machine here (49-186 tok/s), unlike the dense coding picks. It ranks above `ornith:35b-q4_K_M` (TB 64.2) because they're within 3 points and Flint is faster.
 - **Flint 1.1's score is its vendor's, for the full-precision model:** TB 64.5 with Terminus 2, AA's agent [\[14\]](#ref-14). Recursive publishes no Terminal-Bench score for a 4-bit build. It reports that NVFP4 (simulated in BF16) cost 1.2 points of solve rate, averaged over six coding agents, against 3.4 points for Flint 1.0 [\[14\]](#ref-14). Its weights plus 64k of context (25.5 GB, estimate) only just fit 80% of a 32 GB Mac, so they need the raised GPU memory limit ([section 3](#config-gpu-limit)); its GGUF build `flint-1.1:40b-a2b-q4_K_M` (24 GB) plus context doesn't fit (estimate).
-- **Watch [\#19191](https://github.com/ollama/ollama/issues/19191) with Flint.** In the report, after one tool call with a whole-number argument (a timeout in milliseconds), later calls return that argument as a string, `"30000.0"`, and an agent that checks arguments against the tool's schema rejects every such call. The reporter traces it to Ollama's `flint` renderer, which writes earlier arguments back into the prompt as decimals. An Ollama collaborator has opened a fix that says it fixes this report ([PR 19252](https://github.com/ollama/ollama/pull/19252), not merged as of 2026-12-09). Flint 1.1 uses the same `flint` renderer [\[23\]](#ref-23). Until a release ships the fix, test Flint in OpenCode before relying on it.
+- **Watch [\#19191](https://github.com/ollama/ollama/issues/19191) with Flint.** In the report, after one tool call with a whole-number argument (a timeout in milliseconds), later calls return that argument as a string, `"30000.0"`, and an agent that checks arguments against the tool's schema rejects every such call. The reporter traces it to Ollama's `flint` renderer, which writes earlier arguments back into the prompt as decimals. An Ollama collaborator has opened a fix that says it fixes this report ([PR 19252](https://github.com/ollama/ollama/pull/19252), not merged as of 2026-12-10). Flint 1.1 uses the same `flint` renderer [\[26\]](#ref-26). Until a release ships the fix, test Flint in OpenCode before relying on it.
 - **General: `qwen3.5:27b-int4` is \#1** (GS 41.8). This MLX build is 16 GB, smaller than the 17-18 GB of the other dense picks, so it's slightly faster, and it ranks above `qwen3.6:27b-q4_K_M` (GS 41.2) and `muse-glimmer:30b-nvfp4` (GS 42.4), which are within 3 points.
 - **On LMArena, `gemma4:26b-nvfp4` rates as well as the top General picks** (1438 ±7; Muse 1425 ±10, close to it; `qwen3.5:27b` 1409 ±4, clearly lower), though its GS is lower [\[13\]](#ref-13). For writing and chat it's a strong choice, and it's the fast one.
 - **`qwen3.6:27b` is listed as its GGUF build here.** Its MLX build `qwen3.6:27b-nvfp4` (19 GB) would estimate under 15 tok/s on every machine in this tier.
 - **The dense 27B and 30B picks estimate 15+ tok/s only on the M5 Max, and `qwen3.5:27b-int4` also on the M4 Max.** Expect about 4-15 on the other chips.
 - **Coding picks here assume the raised GPU memory limit** ([section 3](#config-gpu-limit)): each needs its weights plus 64k of context, 21-26 GB (estimate), within 80% of RAM. With that limit, the two Ornith 35B MoE models and Flint 1.1 fit and lead coding on their vendors' scores [\[6\]](#ref-6)[\[14\]](#ref-14). They're the fast options (37-186 tok/s).
+- **`qwen4:35b-a3b-q4_K_M` is coding \#5** (TB 61.8, third-party) and fast on every machine here (38-144 tok/s). Without its n-gram table it needs 23 GB plus 64k of context, so it needs the raised GPU memory limit; the MLX build is refused by Ollama's load check on these Macs ([how the tiers are drawn](#how-the-tiers-are-drawn)). See the Mac 128 GB notes for its effort setting and cautions.
+- **The third-party `fabricaai/qwen4-gsq:iq3_s-bf16` build keeps its 41 GB n-gram table on disk**, more than these Macs' RAM, so many of the per-token table reads may go to the SSD; how much that slows it is unmeasured.
 - **Watch MLX builds on 32 GB Macs.** Two open reports, neither confirmed: [\#18131](https://github.com/ollama/ollama/issues/18131) (`qwen3.8:27b-mlx`, the same weights as `qwen3.8:27b-nvfp4`, swapping heavily during agent sessions because of MLX's prompt cache) and [\#18269](https://github.com/ollama/ollama/issues/18269) (`muse-glimmer:30b-mlx` getting stuck in "Stopping..." on a 32 GB Mac). If an MLX build swaps heavily or stalls, use the GGUF build of the same model instead: `qwen3.5:27b-q4_K_M`, `muse-glimmer:30b-q4_K_M`, `gemma4:26b-a4b-it-qat` or `qwen3.8:27b-q4_K_M`.
 - **`gemma4:26b-nvfp4` is the fast option for General use** (29-111 tok/s), a MoE with 4B active.
 
@@ -259,10 +284,10 @@ No pick.
 | \# | Model | Score | Est. tok/s | Equivalent paid model | LMArena |
 |:---|:---|:---|:---|:---|:---|
 | 1 | `inkling-2-mini:26b-a5b-nvfp4` | GS5 15.7 | 40-89 | Claude Haiku 5.5 (Medium) | 1367 ±15 |
-| 2 | `muse-glimmer:30b-nvfp4` | GS5 9.4 | 9-21 | GPT-6 Luna (Low) | 1425 ±10 |
-| 3 | `qwen3.8:27b-nvfp4` | GS5 8.7 | 9-20 | Gemini 3.1 Flash-Lite, deprecated | 1435 ±4 |
-| 4 | `qwen3.6:35b-a3b-nvfp4` | GS5 6.8 | 83-186 | GPT-6 Luna (Non-reasoning) | — |
-| 5 | `gemma4:31b-nvfp4` | GS5 6.8 | 8-19 | GPT-6 Luna (Non-reasoning) | 1452 ±7 |
+| 2 | `qwen4:35b-a3b-q4_K_M` | GS5 12.6 | 86-192 | Claude Haiku 5.5 (Low) | — |
+| 3 | `muse-glimmer:30b-nvfp4` | GS5 9.4 | 9-21 | GPT-6 Luna (Low) | 1425 ±10 |
+| 4 | `qwen3.8:27b-nvfp4` | GS5 8.7 | 9-20 | Gemini 3.1 Flash-Lite, deprecated | 1435 ±4 |
+| 5 | `qwen3.6:35b-a3b-nvfp4` | GS5 6.8 | 83-186 | GPT-6 Luna (Non-reasoning) | — |
 
 **Agentic coding**
 
@@ -272,21 +297,28 @@ No pick.
 | 2 | `flint-1.1:40b-a2b-nvfp4` | TB 64.5 (vendor) | 110-249 | GPT-5.5 (Low), deprecated, low confidence |
 | 3 | `ornith:35b-q4_K_M` | TB 64.2 (vendor) | 91-205 | GPT-5.5 (Low), deprecated, low confidence |
 | 4 | `qwen3.8:27b-nvfp4` | TB 65.2 | 9-20 | GPT-5.5 (Low), deprecated |
-| 5 | `qwen3.6:27b-nvfp4` | TB 60.7 | 9-20 | GPT-5.4 nano (Xhigh), deprecated |
+| 5 | `qwen4:35b-a3b-q4_K_M` | TB 61.8 (third-party) | 86-192 | GPT-5.6 Terra (Low), deprecated, low confidence |
 
-- **Every Inkling, Qwen, Muse, Gemma and Flint pick here is an MLX build.** The Ornith 35B models have no MLX build.
+**Third-party quantized builds (experimental)**
+
+| Build (Ollama tag) | Quantization of | Size | Est. tok/s | Fits | Quantizer's results on this build (Xhigh effort) |
+|:---|:---|:---|:---|:---|:---|
+| `fabricaai/qwen4-gsq:iq3_s-bf16` | `qwen4:35b-a3b`, GSQ-RCO IQ3_S (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU) | 58 GB | 115-259 | General and coding (64k) | Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average |
+| `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` | `inkling-2-mini`, GSQ-RCO Q2_K_XL (3.0 bits) | 9.8 GB | 82-184 | General and coding (64k) | 98.0% of the full model's AIME25, GPQA-Diamond and LiveCodeBench average; no Terminal-Bench score |
+
+- **Every pick here except `qwen4` is an MLX build where the model has one.** `qwen4:35b-a3b-q4_K_M` is listed as its GGUF build: this report fits MLX builds of `qwen4` on their full size while Ollama's MLX load check counts the n-gram table ([how the tiers are drawn](#how-the-tiers-are-drawn)), and at that size the MLX build plus 64k of context (37 GB) is over the 32 GB budget of a 48 GB Mac (estimate). The Ornith 35B models have no MLX build.
 - **`flint-1.1:40b-a2b-nvfp4` (coding \#2) is the fastest coding pick here.** Its score is the vendor's for the BF16 model; see the Mac 32-36 GB notes.
 - **Use the extra memory for a 128k context window, not a bigger quantization.** A bigger quantization like `q8_0` or `mxfp8` is slower, and AA has no scores that show what it gains.
-- **General is ranked on GS5 here** ([how to read this](#how-to-read-this)). `inkling-2-mini:26b-a5b-nvfp4` (GS5 15.7) leads by more than 6 points; the other picks score GS5 6.8-9.4. `qwen3.6:35b-a3b-nvfp4` and `gemma4:31b-nvfp4` tie at 6.8, and the Qwen MoE ranks higher because it's faster.
+- **General is ranked on GS5 here** ([how to read this](#how-to-read-this)). `inkling-2-mini:26b-a5b-nvfp4` (GS5 15.7) leads by 3.1 points; `qwen4:35b-a3b-q4_K_M` is \#2 (GS5 12.6) and the fastest General pick (86-192 tok/s); see the Mac 128 GB notes for its effort setting and cautions. The other picks score GS5 6.8-9.4.
 - **`inkling-2-mini` is Thinking Machines' 26.4B MoE with 3.4B active parameters per pass.** 12 of its 24 layers run three times per token, which Thinking Machines counts as 5.4B effective active parameters [\[12\]](#ref-12); the speed estimate uses 5.4B.
-  - Its LMArena rating (1367 ±15) is clearly below Muse Glimmer, Qwen3.8 27B and Gemma 4 31B (1425-1452), whose ranges don't overlap it [\[13\]](#ref-13). For writing and chat, `gemma4:31b-nvfp4` rates highest of any model here, but estimates only 8-19 tok/s.
+  - Its LMArena rating (1367 ±15) is clearly below Muse Glimmer and Qwen3.8 27B (1425-1435), whose ranges don't overlap it [\[13\]](#ref-13).
   - Thinking Machines warns that it sometimes gets stuck in long reasoning loops, particularly when debugging code, and recommends limits on output tokens and agent turns [\[12\]](#ref-12).
-  - The MLX build (20.2 GB) is listed because it's within 10% of the GGUF build `inkling-2-mini:26b-a5b-iq4_NL` (19 GB). One open report, unconfirmed, says the MLX build crashes on an M2 Pro ([\#19900](https://github.com/ollama/ollama/issues/19900)); if it crashes or stalls on your Mac, use the GGUF build.
-- **The dense General picks (Muse Glimmer, Qwen3.8 27B, Gemma 4 31B) estimate 15+ tok/s only on the M4 Max and M5 Max.**
-- **The MoE picks are the fast options:** `inkling-2-mini` and `qwen3.6:35b-a3b-nvfp4` for general use (40-186 tok/s), and the two Ornith 35B models and Flint 1.1 for coding (83-249).
+  - The MLX build (20.2 GB) is listed because it's within 10% of the GGUF build `inkling-2-mini:26b-a5b-iq4_NL` (19 GB). A crash of the MLX build on M1 Pro and M2 Pro Macs is fixed in Ollama's source but not yet in a stable release ([\#19900](https://github.com/ollama/ollama/issues/19900), closed by [PR 20280](https://github.com/ollama/ollama/pull/20280)); if it crashes or stalls on your Mac, use the GGUF build.
+- **The dense General picks (Muse Glimmer, Qwen3.8 27B) estimate 15+ tok/s only on the M4 Max and M5 Max.**
+- **The MoE picks are the fast options:** `inkling-2-mini`, `qwen4` and `qwen3.6:35b-a3b-nvfp4` for general use (40-192 tok/s), and the two Ornith 35B models, Flint 1.1 and `qwen4` for coding (83-249).
 - **The top three coding picks are ranked on their vendors' scores alone** [\[6\]](#ref-6)[\[14\]](#ref-14). Ornith's vendor ran its models on vLLM with an adjusted chat template, not on Ollama [\[6\]](#ref-6). `qwen3.8:27b-nvfp4` is the top pick with an independent score.
 - **`ornith:35b-q4_K_M` ranks above `qwen3.8:27b-nvfp4`** because they're within 3 points and the MoE is much faster.
-- **Two open reports concern `qwen3.6:35b-a3b` on MLX, neither confirmed:** [\#17426](https://github.com/ollama/ollama/issues/17426) (hangs while thinking on an M5 Pro, Ollama 0.32) and [\#15880](https://github.com/ollama/ollama/issues/15880) (thinking loop on an earlier build of `35b-a3b-nvfp4`; the tag has been rebuilt since, most recently on 2026-10-30, when it shrank to 23.1 GB [\[29\]](#ref-29)[\[23\]](#ref-23)). If it stalls, use `qwen3.6:35b-a3b-q4_K_M`.
+- **Two open reports concern `qwen3.6:35b-a3b` on MLX, neither confirmed:** [\#17426](https://github.com/ollama/ollama/issues/17426) (hangs while thinking on an M5 Pro, Ollama 0.32) and [\#15880](https://github.com/ollama/ollama/issues/15880) (thinking loop on an earlier build of `35b-a3b-nvfp4`; the tag has been rebuilt since, most recently on 2026-10-30, when it shrank to 23.1 GB [\[34\]](#ref-34)[\[26\]](#ref-26)). If it stalls, use `qwen3.6:35b-a3b-q4_K_M`.
 
 ------------------------------------------------------------------------
 
@@ -298,9 +330,9 @@ No pick.
 
 | \# | Model | Score | Est. tok/s | Equivalent paid model | LMArena |
 |:---|:---|:---|:---|:---|:---|
-| 1 | `qwen3.8-flash-next:125b-a6b-nvfp4` | GS5 16.1 | 67-103 | Claude Haiku 5.5 (Medium) | — |
+| 1 | `qwen3.8-flash-next:125b-a6b-nvfp4` | GS5 16.1 | 66-101 | Claude Haiku 5.5 (Medium) | — |
 | 2 | `inkling-2-mini:26b-a5b-nvfp4` | GS5 15.7 | 58-89 | Claude Haiku 5.5 (Medium) | 1367 ±15 |
-| 3 | `qwen4:35b-a3b-nvfp4` | GS5 12.6 | 126-193 | Claude Haiku 5.5 (Low) | — |
+| 3 | `qwen4:35b-a3b-nvfp4` | GS5 12.6 | 118-181 | Claude Haiku 5.5 (Low) | — |
 | 4 | `nemotron-3.5-super:120b-a12b-nvfp4` | GS5 8.5 | 30-46 | Gemini 3.1 Flash-Lite, deprecated | 1415 ±10 |
 | 5 | `muse-glimmer:30b-nvfp4` | GS5 9.4 | 14-21 | GPT-6 Luna (Low) | 1425 ±10 |
 
@@ -308,24 +340,31 @@ No pick.
 
 | \# | Model | Score | Est. tok/s | Equivalent paid model |
 |:---|:---|:---|:---|:---|
-| 1 | `qwen3.8-flash-next:125b-a6b-nvfp4` | TB 86.1 | 67-103 | Claude Opus 5 (Medium), deprecated |
+| 1 | `qwen3.8-flash-next:125b-a6b-nvfp4` | TB 86.1 | 66-101 | Claude Opus 5 (Medium), deprecated |
 | 2 | `ornith-1.5:35b` | TB 67.8 (vendor) | 122-187 | GPT-5.6 Luna (High), deprecated, low confidence |
 | 3 | `flint-1.1:40b-a2b-nvfp4` | TB 64.5 (vendor) | 162-249 | GPT-5.5 (Low), deprecated, low confidence |
 | 4 | `ornith:35b-q4_K_M` | TB 64.2 (vendor) | 133-205 | GPT-5.5 (Low), deprecated, low confidence |
 | 5 | `nemotron-3.5-super:120b-a12b-q4_K_M` | TB 66.7 (vendor) | 27-41 | GPT-5.5 (Low), deprecated, low confidence |
 
+**Third-party quantized builds (experimental)**
+
+| Build (Ollama tag) | Quantization of | Size | Est. tok/s | Fits | Quantizer's results on this build (Xhigh effort) |
+|:---|:---|:---|:---|:---|:---|
+| `fabricaai/qwen4-gsq:iq3_s-bf16` | `qwen4:35b-a3b`, GSQ-RCO IQ3_S (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU) | 58 GB | 169-259 | General and coding (64k) | Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average |
+| `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` | `inkling-2-mini`, GSQ-RCO Q2_K_XL (3.0 bits) | 9.8 GB | 120-184 | General and coding (64k) | 98.0% of the full model's AIME25, GPQA-Diamond and LiveCodeBench average; no Terminal-Bench score |
+
 - **`qwen3.8-flash-next:125b-a6b-nvfp4` is \#1 for both use cases** (GS5 16.1, TB 86.1) [\[7\]](#ref-7). LMArena hasn't rated it.
-  - At 105 GB it fits under the 16 GB-reserve rule. Ollama's MLX runner keeps the model's 26.8 GiB n-gram embedding table memory-mapped and moves only the rows each token uses onto the GPU, so about 70.8 GiB of weights are held in GPU memory [\[30\]](#ref-30). That's below the default GPU memory cap (estimate); check `ollama ps` ([section 3](#config-gpu-limit)).
-  - It's an MLX build; its GGUF tag (120 GB) doesn't fit.
+  - At 105 GB it fits under the 16 GB-reserve rule. Ollama's MLX runner keeps the model's 26.8 GiB n-gram embedding table memory-mapped and moves only the rows each token uses onto the GPU, so about 70.8 GiB of weights are held in GPU memory [\[35\]](#ref-35). That's below the default GPU memory cap (estimate); check `ollama ps` ([section 3](#config-gpu-limit)).
+  - It's an MLX build. Its GGUF build (120 GB, 85 GB without the n-gram table) also fits but estimates about 10% slower.
   - Watch [\#17778](https://github.com/ollama/ollama/issues/17778): `qwen3.8` models return HTTP 500 "no user query found in messages", mostly when the conversation overflows the context. An Ollama collaborator points to Ollama's server-side message pruning and suggests a larger context as the workaround. A fix from an outside contributor ([PR 17894](https://github.com/ollama/ollama/pull/17894)) is open, and an Ollama collaborator has opened [PR 19058](https://github.com/ollama/ollama/pull/19058) to keep the last user message when Ollama trims a long conversation; it isn't linked to the issue.
-- **General is ranked on GS5 here** ([how to read this](#how-to-read-this)). `inkling-2-mini:26b-a5b-nvfp4` is \#2 (GS5 15.7), within 1 point of `qwen3.8-flash-next` but slower (58-89 against 67-103 tok/s). See the Mac 48-96 GB notes for its LMArena rating and cautions.
-- **`qwen4:35b-a3b-nvfp4` is General \#3** (GS5 12.6) and the fastest General pick here (126-193 tok/s, estimate) [\[7\]](#ref-7).
-  - It's Alibaba's Qwen4-35B-A3B: a 35B MoE with 3B active, plus a 20B n-gram embedding table and a 2B multi-token-prediction layer [\[31\]](#ref-31). Its builds are 36-37 GB, so it fits only this tier among the Macs. The speed estimate counts the whole file, embedding table included, as for `qwen3.8-flash-next`.
-  - AA has scored it only at its Xhigh reasoning effort [\[7\]](#ref-7). Ollama runs it at High by default [\[32\]](#ref-32), so expect it to score somewhat lower as configured (unmeasured). LMArena hasn't rated it.
-  - Two open reports, neither confirmed, describe the MLX build crashing: past 2,048 tokens of context on an M2 ([\#20173](https://github.com/ollama/ollama/issues/20173)), and once, intermittently, during prompt processing ([\#20175](https://github.com/ollama/ollama/issues/20175)). A third crash, in speculative decoding during long agent sessions on a 128 GB Mac, is fixed in Ollama's source ([\#20216](https://github.com/ollama/ollama/issues/20216), closed by [PR 20261](https://github.com/ollama/ollama/pull/20261)), but no stable Ollama release includes the fix yet (the 0.40.22 release candidate does). If it crashes on your Mac, use the GGUF build `qwen4:35b-a3b-q4_K_M` (37 GB).
+- **General is ranked on GS5 here** ([how to read this](#how-to-read-this)). `inkling-2-mini:26b-a5b-nvfp4` is \#2 (GS5 15.7), within 1 point of `qwen3.8-flash-next` but slower (58-89 against 66-101 tok/s). See the Mac 48-96 GB notes for its LMArena rating and cautions.
+- **`qwen4:35b-a3b-nvfp4` is General \#3** (GS5 12.6) and the fastest General pick here (118-181 tok/s, estimate) [\[7\]](#ref-7). Its third-party coding score (TB 61.8) ranks \#6 or lower here.
+  - It's Alibaba's Qwen4-35B-A3B: a 35B MoE with 3B active, plus a 20B n-gram embedding table and a 2B multi-token-prediction layer [\[36\]](#ref-36). Fit and speed leave the n-gram table out, except that this MLX build is fit on its full 36 GB because of Ollama's MLX load check ([how the tiers are drawn](#how-the-tiers-are-drawn)).
+  - AA has scored it only at its Xhigh reasoning effort [\[7\]](#ref-7). Ollama runs it at High by default [\[21\]](#ref-21), so expect it to score somewhat lower as configured (unmeasured). LMArena hasn't rated it.
+  - One open report, unconfirmed, describes the MLX build crashing once, intermittently, during prompt processing ([\#20175](https://github.com/ollama/ollama/issues/20175)). Two other MLX crashes are fixed in Ollama's source but not yet in a stable release: past 2,048 tokens of context on an M2 ([\#20173](https://github.com/ollama/ollama/issues/20173), closed by [PR 20280](https://github.com/ollama/ollama/pull/20280)), and in speculative decoding during long agent sessions on a 128 GB Mac ([\#20216](https://github.com/ollama/ollama/issues/20216), closed by [PR 20261](https://github.com/ollama/ollama/pull/20261); in the 0.40.22 release candidate). If it crashes on your Mac, use the GGUF build `qwen4:35b-a3b-q4_K_M` (37 GB).
 - **`nemotron-3.5-super` uses a different build for each use case.**
   - General (\#4): the MLX build `120b-a12b-nvfp4` (80 GB) is smaller and faster than the GGUF build (90 GB); GS5 8.5 is AA's score for the model [\[7\]](#ref-7). It ranks above `muse-glimmer:30b-nvfp4` (GS5 9.4) because they're within 1 point and Nemotron is faster. It ships no sampling settings; see [section 2](#config-context).
-  - Coding: NVIDIA reports TB 60.8 for the NVFP4 build and 66.7 for the full BF16 model [\[33\]](#ref-33), run with Terminus 2, AA's agent [\[34\]](#ref-34). AA hasn't scored its Terminal-Bench. The 5.9-point gap is more than the 3 points that speed can make up, so coding lists `120b-a12b-q4_K_M` with NVIDIA's BF16 score. At 90 GB it's close to the default GPU memory cap ([section 3](#config-gpu-limit)).
+  - Coding: NVIDIA reports TB 60.8 for the NVFP4 build and 66.7 for the full BF16 model [\[37\]](#ref-37), run with Terminus 2, AA's agent [\[38\]](#ref-38). AA hasn't scored its Terminal-Bench. The 5.9-point gap is more than the 3 points that speed can make up, so coding lists `120b-a12b-q4_K_M` with NVIDIA's BF16 score. At 90 GB it's close to the default GPU memory cap ([section 3](#config-gpu-limit)).
 - **The two Ornith 35B models and Flint 1.1 rank high in coding on vendor scores only**; see the Mac 32-36 GB and Mac 48-96 GB notes.
 
 ------------------------------------------------------------------------
@@ -353,7 +392,7 @@ No pick.
 - **Agentic coding is weak here.** `qwen3.5:4b-q4_K_M` is the only model that passes both the TB 20 floor and the speed filter (≈ Gemini 2.5 Pro). Consider a cloud model for serious coding work.
 - **`qwen3.5:4b-q4_K_M` is \#1 for General** (GS 27.6), more than 10 points ahead of the rest. Picks 2-5 score GS 8.7-16.6.
 - **`nemotron-3-nano:4b-q4_K_M` (General \#5, GS 10.5)** is NVIDIA's 4B hybrid Mamba-2 model.
-- Ollama runs the Intel iGPU through Vulkan, which is on by default when the backend is installed [\[35\]](#ref-35). Ollama's docs don't state Intel iGPU support on Windows (unverified).
+- Ollama runs the Intel iGPU through Vulkan, which is on by default when the backend is installed [\[39\]](#ref-39). Ollama's docs don't state Intel iGPU support on Windows (unverified).
 
 ------------------------------------------------------------------------
 
@@ -379,11 +418,18 @@ No pick.
 | 2 | `north-mini-code-1.0:q4_K_M` | TB 35.6 | 28-43 | GPT-5.5 Instant (June 2026) |
 | 3 | `qwen3.5:4b-q4_K_M` | TB 25.8 | 16-70 | Gemini 2.5 Pro, deprecated |
 
+**Third-party quantized builds (experimental)**
+
+| Build (Ollama tag) | Quantization of | Size | Est. tok/s | Fits | Quantizer's results on this build (Xhigh effort) |
+|:---|:---|:---|:---|:---|:---|
+| `fabricaai/qwen4-gsq:iq3_s-bf16` | `qwen4:35b-a3b`, GSQ-RCO IQ3_S (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU) | 58 GB | 38-58 | General and coding (64k) | Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average |
+| `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` | `inkling-2-mini`, GSQ-RCO Q2_K_XL (3.0 bits) | 9.8 GB | 27-41 | General and coding (64k) | 98.0% of the full model's AIME25, GPQA-Diamond and LiveCodeBench average; no Terminal-Bench score |
+
 - **`gemma4:26b-a4b-it-qat` is \#1 for both use cases** (GS 34.8, TB 39.0), and it also rates highest of these picks on LMArena (1438 ±7) [\[13\]](#ref-13).
-- **`north-mini-code-1.0:q4_K_M` (\#4) and `gpt-oss:20b` (\#5) are the other General picks**. `gpt-oss:20b` is OpenAI's 21B MoE with 3.6B active [\[36\]](#ref-36), in 4-bit MXFP4 (14 GB) [\[23\]](#ref-23).
+- **`north-mini-code-1.0:q4_K_M` (\#4) and `gpt-oss:20b` (\#5) are the other General picks**. `gpt-oss:20b` is OpenAI's 21B MoE with 3.6B active [\[40\]](#ref-40), in 4-bit MXFP4 (14 GB) [\[26\]](#ref-26).
 - **On the Pro Max 16 and Pro Precision 5 16, only `qwen3.5:4b-q4_K_M` fits in VRAM, and only on the 8 GB cards.** Every other pick runs from system RAM.
-- **The Dell Pro Precision 5 Series 16 (PW516261) is in this tier**, with 32 GB of LPDDR5x at 8533 MT/s and integrated graphics or an RTX PRO 500, 1000 or 2000 [\[37\]](#ref-37). Its faster memory (~137 GB/s, estimate assuming a 128-bit bus) gives it the top of each speed range, like the Pro 14 Premium. Whether it is the planned MC16260 isn't confirmed by Dell.
-- **`north-mini-code-1.0:q4_K_M` is a coding MoE model trained on OpenCode and three other agent harnesses** [\[38\]](#ref-38).
+- **The Dell Pro Precision 5 Series 16 (PW516261) is in this tier**, with 32 GB of LPDDR5x at 8533 MT/s and integrated graphics or an RTX PRO 500, 1000 or 2000 [\[41\]](#ref-41). Its faster memory (~137 GB/s, estimate assuming a 128-bit bus) gives it the top of each speed range, like the Pro 14 Premium. Whether it is the planned MC16260 isn't confirmed by Dell.
+- **`north-mini-code-1.0:q4_K_M` is a coding MoE model trained on OpenCode and three other agent harnesses** [\[42\]](#ref-42).
 
 ------------------------------------------------------------------------
 
@@ -408,16 +454,24 @@ No pick.
 | 1 | `ornith-1.5:35b` | TB 67.8 (vendor) | 31-35 | GPT-5.6 Luna (High), deprecated, low confidence |
 | 2 | `flint-1.1:40b-a2b-q4_K_M` | TB 64.5 (vendor) | 41-46 | GPT-5.5 (Low), deprecated, low confidence |
 | 3 | `ornith:35b-q4_K_M` | TB 64.2 (vendor) | 34-38 | GPT-5.5 (Low), deprecated, low confidence |
-| 4 | `flint:40b-a2b-gguf-nvfp4` | TB 53.7 (vendor) | 42-48 | Gemini 3.5 Flash-Lite, low confidence |
-| 5 | `qwen3.6:35b-a3b-q4_K_M` | TB 44.9 | 30-34 | Claude 4.5 Haiku (Reasoning), deprecated |
+| 4 | `qwen4:35b-a3b-q4_K_M` | TB 61.8 (third-party) | 32-36 | GPT-5.6 Terra (Low), deprecated, low confidence |
+| 5 | `flint:40b-a2b-gguf-nvfp4` | TB 53.7 (vendor) | 42-48 | Gemini 3.5 Flash-Lite, low confidence |
+
+**Third-party quantized builds (experimental)**
+
+| Build (Ollama tag) | Quantization of | Size | Est. tok/s | Fits | Quantizer's results on this build (Xhigh effort) |
+|:---|:---|:---|:---|:---|:---|
+| `fabricaai/qwen4-gsq:iq3_s-bf16` | `qwen4:35b-a3b`, GSQ-RCO IQ3_S (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU) | 58 GB | 43-48 | General and coding (64k) | Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average |
+| `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` | `inkling-2-mini`, GSQ-RCO Q2_K_XL (3.0 bits) | 9.8 GB | 31-268 | General and coding (64k) | 98.0% of the full model's AIME25, GPQA-Diamond and LiveCodeBench average; no Terminal-Bench score |
 
 - **General: `qwen3.5:35b-a3b-q4_K_M` is \#1** (GS 38.0), ahead of `qwen3.6:35b-a3b-q4_K_M` (GS 38.7) because they're within 3 points and it's slightly faster.
 - **`nemotron-3.5-bolt:74b-a9b-iq2` is General \#3.** It scores highest for General here (GS 39.7), but both Qwen 35B models are within 3 points and faster. Its GS is AA's score for the full-precision weights ([summary](#summary)). At 25 GB it runs split between the GPU and system RAM on every GPU here; with 9B active it's the slowest pick (estimate).
 - **The 35B, 74B and 26B General picks run split between the GPU and system RAM**, so RAM bandwidth sets their speeds.
 - **`qwen3.5:9b-q4_K_M` is General \#5** (GS 33.3). It fits in VRAM on the 12 and 16 GB GPUs, where it's the fastest pick (up to 81 tok/s, estimate), but runs from RAM on the 8 GB GPUs (about 9 tok/s).
 - **`flint-1.1:40b-a2b-q4_K_M` is coding \#2** (TB 64.5, vendor), above `ornith:35b-q4_K_M` (TB 64.2) because they're within 3 points and Flint is faster. It runs split between the GPU and system RAM on every GPU in this tier; as a MoE with about 2.5B active it still estimates 41-46 tok/s. See the Mac 32-36 GB notes for its score and [\#19191](https://github.com/ollama/ollama/issues/19191).
-- **`flint:40b-a2b-gguf-nvfp4` (Flint 1.0) is coding \#4** (TB 53.7, vendor, for that NVFP4 build [\[11\]](#ref-11)) and the fastest coding pick here (42-48 tok/s), just ahead of Flint 1.1.
-- **Four of the five coding picks are ranked on vendor scores** (the two Ornith models and both Flint versions), all run with Terminus 2, AA's agent [\[6\]](#ref-6)[\[11\]](#ref-11)[\[14\]](#ref-14). `qwen3.6:35b-a3b-q4_K_M` is the only one with an independent score.
+- **`flint:40b-a2b-gguf-nvfp4` (Flint 1.0) is coding \#5** (TB 53.7, vendor, for that NVFP4 build [\[11\]](#ref-11)) and the fastest coding pick here (42-48 tok/s).
+- **`qwen4:35b-a3b-q4_K_M` is coding \#4** (TB 61.8, third-party), above Flint 1.0 because they're more than 3 points apart. It runs split between the GPU and system RAM on every GPU here. See the Mac 128 GB notes for its effort setting and cautions.
+- **None of the five coding picks has an AA score.** Four are ranked on vendor scores (the two Ornith models and both Flint versions), all run with Terminus 2, AA's agent [\[6\]](#ref-6)[\[11\]](#ref-11)[\[14\]](#ref-14), and `qwen4` on a third-party score [\[15\]](#ref-15). Treat the coding ranks here as rough.
 
 ------------------------------------------------------------------------
 
@@ -430,7 +484,7 @@ No pick.
 | \# | Model | Score | Est. tok/s | Equivalent paid model | LMArena |
 |:---|:---|:---|:---|:---|:---|
 | 1 | `inkling-2-mini:26b-a5b-iq4_NL` | GS5 15.7 | ~138 | Claude Haiku 5.5 (Medium) | 1367 ±15 |
-| 2 | `qwen4:35b-a3b-q4_K_M` | GS5 12.6 | 31-35 | Claude Haiku 5.5 (Low) | — |
+| 2 | `qwen4:35b-a3b-q4_K_M` | GS5 12.6 | 32-36 | Claude Haiku 5.5 (Low) | — |
 | 3 | `muse-glimmer:30b-q4_K_M` | GS5 9.4 | ~30 | GPT-6 Luna (Low) | 1425 ±10 |
 | 4 | `qwen3.8:27b-q4_K_M` | GS5 8.7 | ~30 | Gemini 3.1 Flash-Lite, deprecated | 1435 ±4 |
 | 5 | `qwen3.6:35b-a3b-q4_K_M` | GS5 6.8 | 30-34 | GPT-6 Luna (Non-reasoning) | — |
@@ -443,75 +497,84 @@ No pick.
 | 2 | `ornith:35b-q4_K_M` | TB 64.2 (vendor) | ~299 | GPT-5.5 (Low), deprecated, low confidence |
 | 3 | `flint-1.1:40b-a2b-q4_K_M` | TB 64.5 (vendor) | 41-46 | GPT-5.5 (Low), deprecated, low confidence |
 | 4 | `qwen3.8:27b-q4_K_M` | TB 65.2 | ~30 | GPT-5.5 (Low), deprecated |
-| 5 | `qwen3.6:27b-q4_K_M` | TB 60.7 | ~32 | GPT-5.4 nano (Xhigh), deprecated |
+| 5 | `qwen4:35b-a3b-q4_K_M` | TB 61.8 (third-party) | 32-36 | GPT-5.6 Terra (Low), deprecated, low confidence |
 
-- **This is the best Windows machine for local models.** Five of the nine models picked here fit in the 24 GB of VRAM, which runs at 896 GB/s [\[25\]](#ref-25). `qwen4:35b-a3b-q4_K_M` (37 GB), `qwen3.6:35b-a3b-q4_K_M` (24 GB), `ornith-1.5:35b` (23 GB) and `flint-1.1:40b-a2b-q4_K_M` (24 GB) are over the VRAM-minus-3 GB limit, so they run split and are estimated from system RAM.
+**Third-party quantized builds (experimental)**
+
+| Build (Ollama tag) | Quantization of | Size | Est. tok/s | Fits | Quantizer's results on this build (Xhigh effort) |
+|:---|:---|:---|:---|:---|:---|
+| `fabricaai/qwen4-gsq:iq3_s-bf16` | `qwen4:35b-a3b`, GSQ-RCO IQ3_S (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU) | 58 GB | ~378 | General and coding (64k) | Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average |
+| `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` | `inkling-2-mini`, GSQ-RCO Q2_K_XL (3.0 bits) | 9.8 GB | ~268 | General and coding (64k) | 98.0% of the full model's AIME25, GPQA-Diamond and LiveCodeBench average; no Terminal-Bench score |
+
+- **This is the best Windows machine for local models.** Four of the eight models picked here fit in the 24 GB of VRAM, which runs at 896 GB/s [\[30\]](#ref-30). `qwen4:35b-a3b-q4_K_M` (23 GB without its n-gram table), `qwen3.6:35b-a3b-q4_K_M` (24 GB), `ornith-1.5:35b` (23 GB) and `flint-1.1:40b-a2b-q4_K_M` (24 GB) are over the VRAM-minus-3 GB limit, so they run split and are estimated from system RAM.
 - **`flint-1.1:40b-a2b-q4_K_M` is coding \#3**, above `qwen3.8:27b-q4_K_M` (TB 65.2). The two are within 3 points, and Flint is faster even running split. See the Mac 32-36 GB notes for its score.
-- **General is ranked on GS5 here** ([how to read this](#how-to-read-this)). `inkling-2-mini:26b-a5b-iq4_NL` is \#1 (GS5 15.7); at 19 GB it fits in VRAM, so it's also the fastest General pick (~138 tok/s, estimate). See the Mac 48-96 GB notes for its LMArena rating and cautions. `qwen4:35b-a3b-q4_K_M` is \#2 (GS5 12.6); it runs split at 31-35 tok/s. See the Mac 128 GB notes for its effort setting and cautions.
-- **The top three coding picks are ranked on vendor scores alone**; see the Mac 48-96 GB notes. `ornith:35b-q4_K_M` (21 GB) fits in VRAM here, hence ~299 tok/s. `qwen3.8:27b-q4_K_M` is the top pick with an independent score.
+- **General is ranked on GS5 here** ([how to read this](#how-to-read-this)). `inkling-2-mini:26b-a5b-iq4_NL` is \#1 (GS5 15.7); at 19 GB it fits in VRAM, so it's also the fastest General pick (~138 tok/s, estimate). See the Mac 48-96 GB notes for its LMArena rating and cautions. `qwen4:35b-a3b-q4_K_M` is \#2 (GS5 12.6); it runs split at 32-36 tok/s. See the Mac 128 GB notes for its effort setting and cautions.
+- **The top three coding picks are ranked on vendor scores alone**, and `qwen4:35b-a3b-q4_K_M` (\#5) on a third-party score; see the Mac 48-96 and Mac 128 GB notes. `ornith:35b-q4_K_M` (21 GB) fits in VRAM here, hence ~299 tok/s. `qwen3.8:27b-q4_K_M` is the only pick with an AA score.
+- **The third-party `fabricaai/qwen4-gsq:iq3_s-bf16` build fits in VRAM** (17 GB without its n-gram table), hence its ~378 tok/s estimate.
 
 ------------------------------------------------------------------------
 
 ## Model reference
 
-GGUF tag sizes are from each model's tags page [\[29\]](#ref-29). MLX tag sizes are the sum of the layer sizes in the registry manifest, to one decimal [\[23\]](#ref-23); the tags page rounds them. MLX builds are marked (MLX); the tier tables show which build each tier uses. Issues marked "MLX" affect only the MLX build; every MLX build also shares the open MLX reports in [Watched issues](#watched-issues). Licenses are from the Hugging Face model cards [\[39\]](#ref-39) unless noted.
+GGUF tag sizes are from each model's tags page [\[34\]](#ref-34). MLX tag sizes are the sum of the layer sizes in the registry manifest, to one decimal [\[26\]](#ref-26); the tags page rounds them. MLX builds are marked (MLX); the tier tables show which build each tier uses. Issues marked "MLX" affect only the MLX build; every MLX build also shares the open MLX reports in [Watched issues](#watched-issues). Licenses are from the Hugging Face model cards [\[43\]](#ref-43) unless noted.
 
 | Model (tags) | Params | Size | License · origin | Known Ollama issues |
 |:---|:---|:---|:---|:---|
-| `qwen3.8:27b-nvfp4` (MLX) · `qwen3.8:27b-q4_K_M` | 27B dense | 18.2 GB · 18 GB | Apache-2.0 · Alibaba [\[40\]](#ref-40) | [\#17778](https://github.com/ollama/ollama/issues/17778) (HTTP 500 "no user query found", mostly when the conversation overflows context); MLX: [\#18131](https://github.com/ollama/ollama/issues/18131) (heavy swap on a 32 GB Mac in agent sessions) |
+| `qwen3.8:27b-nvfp4` (MLX) · `qwen3.8:27b-q4_K_M` | 27B dense | 18.2 GB · 18 GB | Apache-2.0 · Alibaba [\[44\]](#ref-44) | [\#17778](https://github.com/ollama/ollama/issues/17778) (HTTP 500 "no user query found", mostly when the conversation overflows context); MLX: [\#18131](https://github.com/ollama/ollama/issues/18131) (heavy swap on a 32 GB Mac in agent sessions) |
 | `qwen3.6:27b-nvfp4` (MLX) · `qwen3.6:27b-q4_K_M` | 27B dense | 18.8 GB · 17 GB | Apache-2.0 · Alibaba | — |
-| `qwen3.6:35b-a3b-nvfp4` (MLX) · `qwen3.6:35b-a3b-q4_K_M` | 35B MoE, 3B active | 23.1 GB · 24 GB | Apache-2.0 · Alibaba | [\#17197](https://github.com/ollama/ollama/issues/17197) (default `presence_penalty` suits general use, not coding; see config); MLX: [\#17426](https://github.com/ollama/ollama/issues/17426) (hangs while thinking, M5 Pro, Ollama 0.32), [\#15880](https://github.com/ollama/ollama/issues/15880) (thinking loop on an earlier build). None confirmed |
+| `qwen3.6:35b-a3b-nvfp4` (MLX) · `qwen3.6:35b-a3b-q4_K_M` | 35B MoE, 3B active | 23.1 GB · 24 GB | Apache-2.0 · Alibaba | [\#17197](https://github.com/ollama/ollama/issues/17197) (default `presence_penalty` suits general use, not coding); MLX: [\#17426](https://github.com/ollama/ollama/issues/17426) (hangs while thinking, M5 Pro, Ollama 0.32), [\#15880](https://github.com/ollama/ollama/issues/15880) (thinking loop on an earlier build). None confirmed |
 | `qwen3.5:27b-int4` (MLX) · `qwen3.5:27b-q4_K_M` | 27B dense | 16.1 GB · 17 GB | Apache-2.0 · Alibaba | — |
 | `qwen3.5:35b-a3b-nvfp4` (MLX) · `qwen3.5:35b-a3b-q4_K_M` | 35B MoE, 3B active | 21.9 GB · 22 GB | Apache-2.0 · Alibaba | — |
 | `qwen3.5:9b-q4_K_M` · `qwen3.5:9b-nvfp4` (MLX) | 9B dense | 6.6 GB · 7.2 GB | Apache-2.0 · Alibaba | — |
 | `qwen3.5:4b-q4_K_M` · `qwen3.5:4b-nvfp4` (MLX) | 4B dense | 3.3 GB · 4.0 GB | Apache-2.0 · Alibaba | — |
 | `qwen3.5:2b-q4_K_M` · `qwen3.5:2b-nvfp4` (MLX) | 2B dense | 1.9 GB · 2.5 GB | Apache-2.0 · Alibaba | — |
-| `muse-glimmer:30b-nvfp4` (MLX) · `muse-glimmer:30b-q4_K_M` | 30B dense [\[6\]](#ref-6) | 17.3 GB · 18 GB | Apache-2.0 · Meta (license from the Ollama page) | [\#17656](https://github.com/ollama/ollama/issues/17656) (wrong weights), [\#18269](https://github.com/ollama/ollama/issues/18269) (stuck "Stopping..." on a 32 GB Mac) are reported on the `30b-mlx` tag (19.1 GB), which holds the `30b-nvfp4` weights plus a draft model [\[23\]](#ref-23); whether they affect `30b-nvfp4` isn't reported. |
-| `gemma4:26b-nvfp4` (MLX) · `gemma4:26b-a4b-it-qat` | 26B MoE, 4B active (25.2B total, 3.8B active on the same page) [\[41\]](#ref-41) | 16.1 GB · 16 GB | Apache-2.0 · Google | MLX: [\#19268](https://github.com/ollama/ollama/issues/19268) (`stop` sequences ignored on `26b-nvfp4`; not tool calls) |
+| `muse-glimmer:30b-nvfp4` (MLX) · `muse-glimmer:30b-q4_K_M` | 30B dense [\[6\]](#ref-6) | 17.3 GB · 18 GB | Apache-2.0 · Meta (license from the Ollama page) | [\#17656](https://github.com/ollama/ollama/issues/17656) (wrong weights), [\#18269](https://github.com/ollama/ollama/issues/18269) (stuck "Stopping..." on a 32 GB Mac) are reported on the `30b-mlx` tag (19.1 GB), which holds the `30b-nvfp4` weights plus a draft model [\[26\]](#ref-26); whether they affect `30b-nvfp4` isn't reported. |
+| `gemma4:26b-nvfp4` (MLX) · `gemma4:26b-a4b-it-qat` | 26B MoE, 4B active (25.2B total, 3.8B active on the same page) [\[45\]](#ref-45) | 16.1 GB · 16 GB | Apache-2.0 · Google | MLX: [\#19268](https://github.com/ollama/ollama/issues/19268) (`stop` sequences ignored on `26b-nvfp4`; not tool calls) |
 | `gemma4:12b-nvfp4` (MLX) · `gemma4:12b-it-qat` | 12B dense | 7.7 GB · 7.2 GB | Apache-2.0 · Google | [\#16562](https://github.com/ollama/ollama/issues/16562) (reported "basically unusable" on Apple silicon); MLX: [\#17362](https://github.com/ollama/ollama/issues/17362) (`12b-mlx`, the same weights, slower than `26b-mlx`; unconfirmed) |
-| `north-mini-code-1.0:q4_K_M` · `north-mini-code-1.0:mlx-nvfp4` (MLX) | 30B MoE, 3B active | 19 GB · 19.7 GB | Apache-2.0 + Cohere use policy · Cohere [\[38\]](#ref-38) | — |
+| `north-mini-code-1.0:q4_K_M` · `north-mini-code-1.0:mlx-nvfp4` (MLX) | 30B MoE, 3B active | 19 GB · 19.7 GB | Apache-2.0 + Cohere use policy · Cohere [\[42\]](#ref-42) | — |
 | `qwen3:4b-thinking-2507-q4_K_M` | 4B dense | 2.5 GB | Apache-2.0 · Alibaba (license from the Ollama page) | [\#12561](https://github.com/ollama/ollama/issues/12561) (earlier thinking text left out of the prompt; not tool calls) |
-| `ornith:9b-q4_K_M` | 9B dense | 5.6 GB | MIT · DeepReinforce [\[42\]](#ref-42) | — |
-| `ornith:35b-q4_K_M` | 35B MoE, 3B active [\[6\]](#ref-6) | 21 GB | MIT (license file in the Ollama tag [\[23\]](#ref-23)) · DeepReinforce | — |
-| `ornith-1.5:35b` | 35B MoE, 3B active; reads images [\[43\]](#ref-43) | 23 GB | License unsourced · Ornith Team [\[6\]](#ref-6) | No Ollama parser; tool calls go through its chat template |
-| `ornith-1.5:9b` | 9B dense; reads images [\[43\]](#ref-43) | 6.6 GB | License unsourced · Ornith Team [\[6\]](#ref-6) | No Ollama parser; tool calls go through its chat template |
-| `flint-1.1:40b-a2b-nvfp4` (MLX) · `flint-1.1:40b-a2b-q4_K_M` | 39.8B MoE, about 2.5B active [\[14\]](#ref-14) | 23.6 GB · 24 GB | Apache-2.0 · Recursive [\[14\]](#ref-14) | Uses Ollama's `flint` parser and renderer [\[23\]](#ref-23), so [\#19191](https://github.com/ollama/ollama/issues/19191) (see the Flint 1.0 row) applies. Vendor TB 64.5 is for the BF16 model [\[14\]](#ref-14) |
-| `qwen4:35b-a3b-nvfp4` (MLX) · `qwen4:35b-a3b-q4_K_M` | 35B MoE, 3B active, plus a 20B n-gram embedding table and a 2B multi-token-prediction layer; speed is estimated over all 56.4B in the file; reads images [\[31\]](#ref-31)[\[23\]](#ref-23) | 35.9 GB · 37 GB | Apache-2.0 · Alibaba [\[31\]](#ref-31) | Uses Ollama's `qwen4` parser [\[23\]](#ref-23). The GGUF tag runs its multi-token-prediction layer for speculative decoding; the speed estimate can't model its gain. MLX: [\#20173](https://github.com/ollama/ollama/issues/20173) (crashes past 2,048 tokens of context on an M2), [\#20175](https://github.com/ollama/ollama/issues/20175) (intermittent crash during prompt processing) (neither confirmed); [\#20216](https://github.com/ollama/ollama/issues/20216) (crash in speculative decoding during long agent sessions; closed, fix in [PR 20261](https://github.com/ollama/ollama/pull/20261), not yet in a release) |
-| `flint:40b-a2b-qat-int4` (MLX) · `flint:40b-a2b-gguf-nvfp4` · `flint:40b-a2b-q4_1` | 39.8B MoE, about 2.5B active [\[11\]](#ref-11) | 22.6 GB · 23 GB · 26 GB | Apache-2.0 · Recursive [\[11\]](#ref-11) | Uses Ollama's `flint` parser. [\#19191](https://github.com/ollama/ollama/issues/19191) (integer tool-call arguments from earlier turns come back as strings such as `"30000.0"`, so clients that check arguments against the tool schema reject the call; reported on `/v1/chat/completions` with the MLX tag on 0.40.8; an Ollama collaborator's fix, [PR 19252](https://github.com/ollama/ollama/pull/19252), is open; in the `flint` renderer, which the GGUF tags also use [\[23\]](#ref-23), not the parser). Vendor TB 53.7 applies to `gguf-nvfp4` only [\[11\]](#ref-11), which Recursive made for NVIDIA GPUs [\[44\]](#ref-44); llama.cpp's Metal backend also runs it [\[45\]](#ref-45) |
-| `granite4.2:3b-q4_K_M` | 3B dense | 2.2 GB | Apache-2.0 · IBM (license from the model file) [\[27\]](#ref-27) | [\#16505](https://github.com/ollama/ollama/issues/16505) (Granite speed regression since Ollama 0.30; not tool calls) |
-| `qwen3.8-flash-next:125b-a6b-nvfp4` (MLX) · `125b-a6b-q4_K_M` | 125B MoE, 6B active, plus a 51B n-gram embedding table; speed is estimated over all 176B [\[46\]](#ref-46) | 104.9 GB · 120 GB | Qwen Community License 1.0 per the Ollama page [\[46\]](#ref-46); the `-nvfp4` tag's license file is Apache 2.0 and the `-q4_K_M` tag's is the Qwen Community License 1.0 [\[23\]](#ref-23) · Alibaba | [\#17778](https://github.com/ollama/ollama/issues/17778) (HTTP 500 "no user query found", mostly when the conversation overflows context) |
-| `granite4.2:8b-q4_K_M` | 8B dense | 5.3 GB | Apache-2.0 · IBM (license from the model file) [\[27\]](#ref-27) | [\#16505](https://github.com/ollama/ollama/issues/16505) (Granite speed regression since Ollama 0.30; not tool calls) |
-| `minicpm-v4.6:q4_K_M` | About 1.2B: SigLIP2-400M vision encoder plus Qwen3.5-0.8B [\[28\]](#ref-28) | 1.6 GB | Apache-2.0 · OpenBMB [\[28\]](#ref-28) | No Ollama parser; tool calls go through its chat template [\[23\]](#ref-23) |
-| `granite4:1b-h-q8_0` | 1B (from the tag name) | 1.6 GB | Apache-2.0 · IBM [\[47\]](#ref-47) | [\#12692](https://github.com/ollama/ollama/issues/12692) (wrong memory estimate for Granite 4 hybrid models), [\#16505](https://github.com/ollama/ollama/issues/16505) (Granite speed regression); neither is about tool calls |
-| `nemotron-3-nano:4b-nvfp4` (MLX) · `nemotron-3-nano:4b-q4_K_M` | 4B; hybrid Mamba-2/Transformer (model config) [\[23\]](#ref-23) | 2.9 GB · 2.8 GB | NVIDIA Open Model License · NVIDIA (license from the model file) [\[23\]](#ref-23) | Uses the `nemotron-3-nano` parser |
-| `gpt-oss:20b` | 21B MoE, 3.6B active [\[36\]](#ref-36); MXFP4 [\[23\]](#ref-23) | 14 GB | Apache-2.0 · OpenAI [\[36\]](#ref-36) | — |
+| `ornith:9b-q4_K_M` | 9B dense | 5.6 GB | MIT · DeepReinforce [\[46\]](#ref-46) | — |
+| `ornith:35b-q4_K_M` | 35B MoE, 3B active [\[6\]](#ref-6) | 21 GB | MIT (license file in the Ollama tag [\[26\]](#ref-26)) · DeepReinforce | — |
+| `ornith-1.5:35b` | 35B MoE, 3B active; reads images [\[47\]](#ref-47) | 23 GB | License unsourced · Ornith Team [\[6\]](#ref-6) | No Ollama parser; tool calls go through its chat template |
+| `ornith-1.5:9b` | 9B dense; reads images [\[47\]](#ref-47) | 6.6 GB | License unsourced · Ornith Team [\[6\]](#ref-6) | No Ollama parser; tool calls go through its chat template |
+| `flint-1.1:40b-a2b-nvfp4` (MLX) · `flint-1.1:40b-a2b-q4_K_M` | 39.8B MoE, about 2.5B active [\[14\]](#ref-14) | 23.6 GB · 24 GB | Apache-2.0 · Recursive [\[14\]](#ref-14) | Uses Ollama's `flint` parser and renderer [\[26\]](#ref-26), so [\#19191](https://github.com/ollama/ollama/issues/19191) (see the Flint 1.0 row) applies. Vendor TB 64.5 is for the BF16 model [\[14\]](#ref-14) |
+| `qwen4:35b-a3b-nvfp4` (MLX) · `qwen4:35b-a3b-q4_K_M` | 35B MoE, 3B active, plus a 20B n-gram embedding table and a 2B multi-token-prediction layer; the table stays off the GPU, so speed leaves it out, and so does fit for the GGUF build (14.1 GB of it); the MLX build (11.5 GB of table) is fit on its full size until Ollama's load-check fix ships [\[28\]](#ref-28)[\[27\]](#ref-27); reads images [\[36\]](#ref-36)[\[26\]](#ref-26) | 35.9 GB · 37 GB | Apache-2.0 · Alibaba [\[36\]](#ref-36) | Third-party TB 61.8 (full model, Xhigh, one run) [\[15\]](#ref-15). Uses Ollama's `qwen4` parser [\[26\]](#ref-26). The GGUF tag runs its multi-token-prediction layer for speculative decoding; the speed estimate can't model its gain. MLX: [\#20175](https://github.com/ollama/ollama/issues/20175) (intermittent crash during prompt processing; unconfirmed); [\#20173](https://github.com/ollama/ollama/issues/20173) (crash past 2,048 tokens of context on an M2) and [\#20216](https://github.com/ollama/ollama/issues/20216) (crash in speculative decoding during long agent sessions), both closed with fixes not yet in a release; [\#20177](https://github.com/ollama/ollama/issues/20177) (the MLX load check counts the n-gram table, so the MLX build is refused on 32-48 GB Macs; fixed in source by [PR 19667](https://github.com/ollama/ollama/pull/19667), not yet in a release) |
+| `flint:40b-a2b-qat-int4` (MLX) · `flint:40b-a2b-gguf-nvfp4` · `flint:40b-a2b-q4_1` | 39.8B MoE, about 2.5B active [\[11\]](#ref-11) | 22.6 GB · 23 GB · 26 GB | Apache-2.0 · Recursive [\[11\]](#ref-11) | Uses Ollama's `flint` parser. [\#19191](https://github.com/ollama/ollama/issues/19191) (integer tool-call arguments from earlier turns come back as strings such as `"30000.0"`, so clients that check arguments against the tool schema reject the call; reported on `/v1/chat/completions` with the MLX tag on 0.40.8; an Ollama collaborator's fix, [PR 19252](https://github.com/ollama/ollama/pull/19252), is open; in the `flint` renderer, which the GGUF tags also use [\[26\]](#ref-26), not the parser). Vendor TB 53.7 applies to `gguf-nvfp4` only [\[11\]](#ref-11), which Recursive made for NVIDIA GPUs [\[48\]](#ref-48); llama.cpp's Metal backend also runs it [\[49\]](#ref-49) |
+| `granite4.2:3b-q4_K_M` | 3B dense | 2.2 GB | Apache-2.0 · IBM (license from the model file) [\[32\]](#ref-32) | [\#16505](https://github.com/ollama/ollama/issues/16505) (Granite speed regression since Ollama 0.30; not tool calls) |
+| `qwen3.8-flash-next:125b-a6b-nvfp4` (MLX) · `125b-a6b-q4_K_M` | 125B MoE, 6B active, plus a 51B n-gram embedding table, which stays off the GPU, so speed leaves it out [\[28\]](#ref-28) [\[50\]](#ref-50) | 104.9 GB · 120 GB | Qwen Community License 1.0 per the Ollama page [\[50\]](#ref-50); the `-nvfp4` tag's license file is Apache 2.0 and the `-q4_K_M` tag's is the Qwen Community License 1.0 [\[26\]](#ref-26) · Alibaba | [\#17778](https://github.com/ollama/ollama/issues/17778) (HTTP 500 "no user query found", mostly when the conversation overflows context) |
+| `granite4.2:8b-q4_K_M` | 8B dense | 5.3 GB | Apache-2.0 · IBM (license from the model file) [\[32\]](#ref-32) | [\#16505](https://github.com/ollama/ollama/issues/16505) (Granite speed regression since Ollama 0.30; not tool calls) |
+| `minicpm-v4.6:q4_K_M` | About 1.2B: SigLIP2-400M vision encoder plus Qwen3.5-0.8B [\[33\]](#ref-33) | 1.6 GB | Apache-2.0 · OpenBMB [\[33\]](#ref-33) | No Ollama parser; tool calls go through its chat template [\[26\]](#ref-26) |
+| `granite4:1b-h-q8_0` | 1B (from the tag name) | 1.6 GB | Apache-2.0 · IBM [\[51\]](#ref-51) | [\#12692](https://github.com/ollama/ollama/issues/12692) (wrong memory estimate for Granite 4 hybrid models), [\#16505](https://github.com/ollama/ollama/issues/16505) (Granite speed regression); neither is about tool calls |
+| `nemotron-3-nano:4b-nvfp4` (MLX) · `nemotron-3-nano:4b-q4_K_M` | 4B; hybrid Mamba-2/Transformer (model config) [\[26\]](#ref-26) | 2.9 GB · 2.8 GB | NVIDIA Open Model License · NVIDIA (license from the model file) [\[26\]](#ref-26) | Uses the `nemotron-3-nano` parser |
+| `gpt-oss:20b` | 21B MoE, 3.6B active [\[40\]](#ref-40); MXFP4 [\[26\]](#ref-26) | 14 GB | Apache-2.0 · OpenAI [\[40\]](#ref-40) | — |
 | `qwen3:30b-a3b-thinking-2507-q4_K_M` | 30B MoE, 3B active (from the tag name) | 19 GB | Apache-2.0 · Alibaba (license from the model file) | — |
-| `inkling-2-mini:26b-a5b-nvfp4` (MLX) · `inkling-2-mini:26b-a5b-iq4_NL` | 26.4B MoE, 3.4B active per pass, 5.4B effective with 12 of 24 layers run three times; reads images [\[12\]](#ref-12) | 20.2 GB · 19 GB | Apache-2.0 · Thinking Machines [\[12\]](#ref-12) | Uses Ollama's `inkling2` parser [\[23\]](#ref-23). MLX: [\#19900](https://github.com/ollama/ollama/issues/19900) (crash on an M2 Pro), [\#20209](https://github.com/ollama/ollama/issues/20209) (prompt cache never reused between turns, so each turn re-reads the conversation); neither confirmed. Both tags carry a speculative-decoding draft model; the speed estimate can't model its gain [\[23\]](#ref-23) |
+| `inkling-2-mini:26b-a5b-nvfp4` (MLX) · `inkling-2-mini:26b-a5b-iq4_NL` | 26.4B MoE, 3.4B active per pass, 5.4B effective with 12 of 24 layers run three times; reads images [\[12\]](#ref-12) | 20.2 GB · 19 GB | Apache-2.0 · Thinking Machines [\[12\]](#ref-12) | Uses Ollama's `inkling2` parser [\[26\]](#ref-26). MLX: [\#20209](https://github.com/ollama/ollama/issues/20209) (prompt cache never reused between turns, so each turn re-reads the conversation; unconfirmed); [\#19900](https://github.com/ollama/ollama/issues/19900) (crash on M1 Pro and M2 Pro; closed, fix in [PR 20280](https://github.com/ollama/ollama/pull/20280) not yet in a release). Both tags carry a speculative-decoding draft model; the speed estimate can't model its gain [\[26\]](#ref-26) |
 | `gemma4:31b-nvfp4` (MLX) · `gemma4:31b-it-qat` | 31B dense | 19.4 GB · 19 GB | Apache-2.0 · Google | — |
-| `nemotron-3.5-bolt:74b-a9b-iq2` (Windows only) | 74B MoE, 9B active; hybrid Mamba-2/Transformer; reads images [\[9\]](#ref-9) | 25 GB | OpenMDW 1.1 · NVIDIA [\[8\]](#ref-8) | Uses the `nemotron-3-nano` parser, like `nemotron-3.5-super` [\[23\]](#ref-23). Not supported on Apple silicon [\[9\]](#ref-9); an open Ollama PR would add MLX support for it ([PR 19229](https://github.com/ollama/ollama/pull/19229)). The tag also carries a speculative-decoding draft model; the speed estimate can't model its gain [\[23\]](#ref-23). `74b-a9b` and `latest` are the same build |
-| `nemotron-3.5-super:120b-a12b-nvfp4` (MLX, General) · `120b-a12b-q4_K_M` (coding) | 120B MoE, 12B active; hybrid Mamba-2/Transformer; reads images [\[48\]](#ref-48) | 79.6 GB · 90 GB | OpenMDW 1.1 · NVIDIA [\[48\]](#ref-48) | Uses the `nemotron-3-nano` parser |
+| `nemotron-3.5-bolt:74b-a9b-iq2` (Windows only) | 74B MoE, 9B active; hybrid Mamba-2/Transformer; reads images [\[9\]](#ref-9) | 25 GB | OpenMDW 1.1 · NVIDIA [\[8\]](#ref-8) | Uses the `nemotron-3-nano` parser, like `nemotron-3.5-super` [\[26\]](#ref-26). Not supported on Apple silicon [\[9\]](#ref-9); an open Ollama PR would add MLX support for it ([PR 19229](https://github.com/ollama/ollama/pull/19229)). The tag also carries a speculative-decoding draft model; the speed estimate can't model its gain [\[26\]](#ref-26). `74b-a9b` and `latest` are the same build |
+| `nemotron-3.5-super:120b-a12b-nvfp4` (MLX, General) · `120b-a12b-q4_K_M` (coding) | 120B MoE, 12B active; hybrid Mamba-2/Transformer; reads images [\[52\]](#ref-52) | 79.6 GB · 90 GB | OpenMDW 1.1 · NVIDIA [\[52\]](#ref-52) | Uses the `nemotron-3-nano` parser |
 
 **Considered and left out:**
 
 | Model | Reason |
 |:---|:---|
 | `qwen3` (except `4b-thinking-2507`, `4b-instruct-2507` and `30b-a3b-thinking-2507`), `qwen3-vl`, `qwen3.5:0.8b`, `granite4` (except `1b-h`), `granite4.1`, `granite4.2:30b`, `glm-4.7-flash`, `qwen3-coder-next`, `devstral-small-2`, `ministral-3`, `olmo-3`, `olmo-3.1`, `nemotron-3-nano` (except `4b`), `nemotron-cascade-2`, `nemotron-3.5-lightning`, `lfm2.5:8b` | Evaluated; outranked in every tier |
-| `lfm2`, `qwen3:0.6b`, `qwen3:1.7b`, `granite4:350m`, `gemma3n` | Context window below 64k (32k or 40k on their tags pages) [\[29\]](#ref-29) |
-| `lfm2.5-thinking` | Sources conflict on context: its tags page lists 125k, but the model description on the same page says 32,768 tokens [\[49\]](#ref-49). Left out to be safe; it would rank \#6 or lower anyway |
+| `lfm2`, `qwen3:0.6b`, `qwen3:1.7b`, `granite4:350m`, `gemma3n` | Context window below 64k (32k or 40k on their tags pages) [\[34\]](#ref-34) |
+| `lfm2.5-thinking` | Sources conflict on context: its tags page lists 125k, but the model description on the same page says 32,768 tokens [\[53\]](#ref-53). Left out to be safe; it would rank \#6 or lower anyway |
 | `laguna-xs.2`, `rnj-1` | No AA score; can't be ranked |
-| `lfm3` (1.7B) | AA scores it on its Intelligence Index but not on HLE or AA-LCR, so it has no General score [\[7\]](#ref-7). Liquid's Terminal-Bench 2.1 score is 12.9, run in OpenCode rather than Terminus 2 and below the TB 20 coding floor, and Liquid doesn't recommend it for agentic coding [\[19\]](#ref-19)[\[50\]](#ref-50). With a 1.1 GB 4-bit build and a 256k context window it may still suit simple tool-calling agents on 8 GB machines (untested) |
+| `lfm3` (1.7B) | AA scores it on its Intelligence Index but not on HLE or AA-LCR, so it has no General score [\[7\]](#ref-7). Liquid's Terminal-Bench 2.1 score is 12.9, run in OpenCode rather than Terminus 2 and below the TB 20 coding floor, and Liquid doesn't recommend it for agentic coding [\[20\]](#ref-20)[\[54\]](#ref-54). With a 1.1 GB 4-bit build and a 256k context window it may still suit simple tool-calling agents on 8 GB machines (untested) |
 | `lfm3-vl`, `lfm3-audio`, `lfm3-omni` (2B) | Image, speech and image-plus-audio versions of LFM3; no General score (AA scores `lfm3-vl` on its Intelligence Index only) and no vendor Terminal-Bench score [\[7\]](#ref-7). |
 | `nemotron3:33b` | Nemotron 3 Nano Omni (TB 6.7); outranked |
 | `gpt-oss-safeguard`, `granite4.1-guardian`, `functiongemma`, `glm-ocr`, `embeddinggemma-2`, `phonon` (speech) | Not general chat or coding models |
 | `gemma3`, `medgemma`, `medgemma1.5`, `translategemma`, `deepseek-ocr` | No tool support in Ollama: no `tools` badge, and no tool handling in the model's chat template |
 | `minicpm-v4.5` | Context window below 64k (40k in its model file) |
-| `molmo3` | No tool support in Ollama (no `tools` badge), and a 16k context window [\[29\]](#ref-29) |
+| `molmo3` | No tool support in Ollama (no `tools` badge), and a 16k context window [\[34\]](#ref-34) |
 | `medgemma2` | A health-specific model (Google's MedGemma 2), not a general chat or coding model; AA has no score for it [\[7\]](#ref-7) |
-| `qwen4:35b-a3b` (coding; and General outside Mac 128 GB and the Pro Max 16 Plus with a 24 GB GPU) | Coding: Qwen reports no Terminal-Bench 2.1 score and AA hasn't run Terminal-Bench 2.1 on it [\[31\]](#ref-31)[\[7\]](#ref-7). General: its builds (36-37 GB) don't fit the other tiers, and the Pro Max 16 Plus with an 8-16 GB GPU ranks General use on GS, which it has none of [\[7\]](#ref-7) |
-| `-mxfp8`, `-int8` and `-mlx-bf16` tags | 8-bit and 16-bit MLX builds. Every model here with an MLX build also has a 4-bit one, which is smaller and faster [\[23\]](#ref-23) |
-| `-mlx` tags | Mostly the same weights as the `-nvfp4` tag. Where they differ, the `-mlx` build is bigger, so slower: 8-bit for `qwen3.5:0.8b-mlx` and `2b-mlx`; bigger 4-bit builds for `qwen3.5:9b-mlx` and `gemma4:26b-mlx` (both `gemma4:26b` tags carry a speculative-decoding draft model; the `-mlx` one is larger); and `muse-glimmer:30b-mlx` is the `30b-nvfp4` weights plus a draft model [\[23\]](#ref-23) |
+| `qwen4:35b-a3b` outside the tiers it's listed in | Its builds need 23 GB or more of GPU-side memory even without the n-gram table, beyond the 16-24 GB Macs, the Latitude and Windows 32 GB. Mac 32-36 GB ranks General on GS, which it has none of, and so does the Pro Max 16 Plus with an 8-16 GB GPU [\[7\]](#ref-7). On Mac 128 GB its coding score ranks \#6 |
+| Other GSQ-RCO uploads on ollama.com: `incu6us/qwen3.8-gsq:27b-iq3_s`, `sparksammy/ISTA-DASLab_Qwen3.8-27B-GSQ-RCO-GGUF:IQ3_XXS`, `logicbeat/qwen3.8-27B_GSQ_RCO`, `aiconjured/qwen3.8-flash-next-gsq-rco-gguf-mtp` | The first two are byte-identical to IST Austria DASLab's files, but its Qwen3.8-27B card doesn't state how many runs each result averages or the reasoning effort. The other two aren't the files DASLab measured (rewritten with another chat template; tensors converted and a draft model added). DASLab's pruned "Coder" builds and uncensored or abliterated repacks aren't plain quantizations |
+| `-mxfp8`, `-int8` and `-mlx-bf16` tags | 8-bit and 16-bit MLX builds. Every model here with an MLX build also has a 4-bit one, which is smaller and faster [\[26\]](#ref-26) |
+| `-mlx` tags | Mostly the same weights as the `-nvfp4` tag. Where they differ, the `-mlx` build is bigger, so slower: 8-bit for `qwen3.5:0.8b-mlx` and `2b-mlx`; bigger 4-bit builds for `qwen3.5:9b-mlx` and `gemma4:26b-mlx` (both `gemma4:26b` tags carry a speculative-decoding draft model; the `-mlx` one is larger); and `muse-glimmer:30b-mlx` is the `30b-nvfp4` weights plus a draft model [\[26\]](#ref-26) |
 | `-coding-` tags (Qwen 3.5, 3.6) | Builds with sampling settings tuned for coding [\[3\]](#ref-3). Not ranked separately; [section 2](#config-context) gives coding sampling settings for the plain tags |
-| `-mtp-` tags (Qwen 3.5, 3.6, 3.8, Gemma 4) and `-dflash` tags (Muse Glimmer; `qwen3.8:27b-dflash2-nvfp4`; `inkling-2-mini:26b-a5b-dflash2-nvfp4`) | Speculative-decoding builds. The speed estimate can't model their gain, so they're ranked as the plain tags [\[29\]](#ref-29) |
+| `-mtp-` tags (Qwen 3.5, 3.6, 3.8, Gemma 4) and `-dflash` tags (Muse Glimmer; `qwen3.8:27b-dflash2-nvfp4`; `inkling-2-mini:26b-a5b-dflash2-nvfp4`) | Speculative-decoding builds. The speed estimate can't model their gain, so they're ranked as the plain tags [\[34\]](#ref-34) |
 | `inkling-2-mini` on Mac 32-36 GB, the Pro Max 16 Plus with an 8-16 GB GPU, and Windows 32 GB | These tiers rank General use on GS, and AA has no HLE or AA-LCR score for it [\[7\]](#ref-7). Its Terminal-Bench 2.1 score from Thinking Machines (71.6) was run in the pi agent, not Terminus 2, so it isn't ranked for coding in any tier [\[12\]](#ref-12) |
 | `qwen3.5:27b`, `qwen3.6:27b`, `qwen3.5:35b-a3b` (General on Mac 48-96 GB, Mac 128 GB and the Pro Max 16 Plus with a 24 GB GPU) | These tiers rank General use on GS5, and AA has no HLE-Diamond score for these models [\[7\]](#ref-7) |
 | `gemma4:e2b-it-qat`, `gemma4:e4b-it-qat` | Ranked lower once speed is applied |
@@ -522,20 +585,20 @@ GGUF tag sizes are from each model's tags page [\[29\]](#ref-29). MLX tag sizes 
 | On Mac 128 GB: `qwen3.6:35b-a3b-nvfp4`, `gemma4:31b-nvfp4`, `qwen3.5:122b-a10b-q4_K_M` (General, GS5 6.0-6.8), `qwen3.8:27b-nvfp4` (both use cases); `qwen3.6:27b-nvfp4`, `flint`, `gpt-oss:120b`, `qwen3.5:122b-a10b` (coding) | Fit but rank \#6 or lower |
 | `nemotron-3.5-bolt:74b-a9b-iq2` (coding; all Macs) | Coding: NVIDIA's Terminal-Bench 2.1 score (51.0) doesn't name the agent it was run with [\[8\]](#ref-8), and AA has no Terminal-Bench score for it. Macs: Ollama says the 74B doesn't run on Apple silicon [\[9\]](#ref-9). It's a General pick on the Pro Max 16 Plus |
 | `laguna-s-2.1`, `laguna-xs-2.1` | No AA score; can't be ranked |
-| `mimo-v2.6:9b` (Xiaomi, fine-tuned from Qwen3.5-9B; `9b-q4_K_M` 6.6 GB, `9b-nvfp4` 8.7 GB) | No AA score, so no General score. Xiaomi reports Terminal-Bench 2.1 37.1 but doesn't name the agent it was run with, so it doesn't count [\[51\]](#ref-51)[\[52\]](#ref-52) |
-| `ripple-preview:65b` (Ricursive, 65B dense; `65b-q4_K_M` 39 GB, `65b-nvfp4` 45.8 GB) | Ricursive reports Terminal-Bench 2.1 80.5 with Terminus 2, for the BF16 weights [\[53\]](#ref-53), but it's dense: it fits only Mac 128 GB and the Pro Max 16 Plus (split), where it estimates about 2-9 tok/s, under the 15 tok/s filter. No AA score, so no General score |
+| `mimo-v2.6:9b` (Xiaomi, fine-tuned from Qwen3.5-9B; `9b-q4_K_M` 6.6 GB, `9b-nvfp4` 8.7 GB) | No AA score, so no General score. Xiaomi reports Terminal-Bench 2.1 37.1 but doesn't name the agent it was run with, so it doesn't count [\[55\]](#ref-55)[\[56\]](#ref-56) |
+| `ripple-preview:65b` (Ricursive, 65B dense; `65b-q4_K_M` 39 GB, `65b-nvfp4` 45.8 GB) | Ricursive reports Terminal-Bench 2.1 80.5 with Terminus 2, for the BF16 weights [\[57\]](#ref-57), but it's dense: it fits only Mac 128 GB and the Pro Max 16 Plus (split), where it estimates about 2-9 tok/s, under the 15 tok/s filter. No AA score, so no General score |
 | `gpt-oss:20b` (coding) / `:120b` | 20b: TB 13.9, below the TB 20 floor for coding; it's a General pick on Windows 32 GB. 120b: TB 26.2, outranked on Mac 128 GB, the only tier it fits. |
 | `nemotron-3-super` | Fits only Mac 128 GB; outranked there by its successor `nemotron-3.5-super` |
-| `ornith-1.5:122b` (`122b-nvfp4`, `122b-q4_K_M`) | No AA score, and its vendor's Terminal-Bench 2.1 score (81.2) was run with Claude Code, not Terminus 2, AA's agent, so it doesn't count [\[54\]](#ref-54). It would fit Mac 128 GB. Its General use isn't ranked either: no AA HLE or AA-LCR score |
+| `ornith-1.5:122b` (`122b-nvfp4`, `122b-q4_K_M`) | No AA score, and its vendor's Terminal-Bench 2.1 score (81.2) was run with Claude Code, not Terminus 2, AA's agent, so it doesn't count [\[58\]](#ref-58). It would fit Mac 128 GB. Its General use isn't ranked either: no AA HLE or AA-LCR score |
 | `qwen3:4b-instruct-2507`, `qwen3-next:80b-a3b-thinking` | Evaluated; outranked in every tier |
-| `bonsai-2` | Only 2-bit ternary builds (`q2_0`) and no AA score; can't be ranked [\[29\]](#ref-29) |
-| `nemotron-3.5-bolt:e4b` (8B, 4B effective, based on Gemma 4 E4B) | No AA score yet and no NVIDIA Terminal-Bench, HLE, AA-Omniscience or AA-LCR score; can't be ranked [\[9\]](#ref-9)[\[55\]](#ref-55). |
-| Kolibri 1 (Aleph Alpha, 78B MoE, 3.5B active) | Not in the Ollama library; only a community upload exists (`robit/kolibri-1`, 65 GB at 4-bit). No AA score; its vendor's Terminal-Bench 2.1 score (27.7) would be outranked on Mac 128 GB, the only tier it fits [\[56\]](#ref-56) |
+| `bonsai-2` | Only 2-bit ternary builds (`q2_0`) and no AA score; can't be ranked [\[34\]](#ref-34) |
+| `nemotron-3.5-bolt:e4b` (8B, 4B effective, based on Gemma 4 E4B) | No AA score yet and no NVIDIA Terminal-Bench, HLE, AA-Omniscience or AA-LCR score; can't be ranked [\[9\]](#ref-9)[\[59\]](#ref-59). |
+| Kolibri 1 (Aleph Alpha, 78B MoE, 3.5B active) | Not in the Ollama library; only a community upload exists (`robit/kolibri-1`, 65 GB at 4-bit). No AA score; its vendor's Terminal-Bench 2.1 score (27.7) would be outranked on Mac 128 GB, the only tier it fits [\[60\]](#ref-60) |
 | `lfm2.5:24b` | No AA score and no vendor Terminal-Bench score; can't be ranked |
 | `mistral-medium-3.5`, `devstral-2` | Fit only Mac 128 GB, where they estimate about 3-5 tok/s; fail the speed filter |
 | `ornith-1.5:397b`, `cogito-2.1` | Don't fit any tier |
 | `glm-5.3`, `glm-5.3-flash`, `glm-5.2`, `kimi-k3`, `kimi-k2.6`, `kimi-k2.7-code`, `deepseek-v4-pro`, `deepseek-v4.1-flash`, `minimax-m3`, `minimax-m2.7`, `mistral-large-3`, `mistral-large-4`, `nemotron-3-ultra`, `muse-spark-open`, `beam`, `minimax-m3.1-flash`, `kimi-k3.1-pro`, `inkling-2-small`, `hy4` | Cloud-only in Ollama |
-| `nimble`, `nimble-v3`, `tev1`, `clef`, `clef-flash`, `laya`, `kev`, `strands-decider`, `pplx-decider`, `pplx-decider-flash`, `autotrust-jev`, `d1`, `d1-omni`, `d3` | Decision models: they turn a state and typed questions into decisions (classification, routing, scoring). Not general chat or coding models [\[57\]](#ref-57) |
+| `nimble`, `nimble-v3`, `tev1`, `clef`, `clef-flash`, `laya`, `kev`, `strands-decider`, `pplx-decider`, `pplx-decider-flash`, `autotrust-jev`, `d1`, `d1-omni`, `d3` | Decision models: they turn a state and typed questions into decisions (classification, routing, scoring). Not general chat or coding models [\[61\]](#ref-61) |
 
 ------------------------------------------------------------------------
 
@@ -545,32 +608,32 @@ GGUF tag sizes are from each model's tags page [\[29\]](#ref-29). MLX tag sizes 
 
 | Variable | Value | Why |
 |:---|:---|:---|
-| `OLLAMA_CONTEXT_LENGTH` | `65536` | Fallback for any model without a Modelfile. Default is 4k below 24 GiB of GPU memory [\[15\]](#ref-15). |
-| `OLLAMA_FLASH_ATTENTION` | `1` | Already automatic on supported backends; setting it removes doubt [\[58\]](#ref-58) |
-| `OLLAMA_KEEP_ALIVE` | `30m` | Default 5m unloads the model during pauses in an agent session [\[58\]](#ref-58) |
-| `OLLAMA_NUM_PARALLEL` | `1` | Each parallel request needs its own context memory. Unset, MLX on Macs picks a default from available memory, and other backends use 1 [\[58\]](#ref-58); the fit estimates here assume one request at a time |
-| `OLLAMA_KV_CACHE_TYPE` | unset (`f16`), or `q8_0` if memory is tight | `q8_0` roughly halves context memory; per the FAQ, "this usually has no noticeable impact" [\[58\]](#ref-58). |
+| `OLLAMA_CONTEXT_LENGTH` | `65536` | Fallback for any model without a Modelfile. Default is 4k below 24 GiB of GPU memory [\[16\]](#ref-16). |
+| `OLLAMA_FLASH_ATTENTION` | `1` | Already automatic on supported backends; setting it removes doubt [\[62\]](#ref-62) |
+| `OLLAMA_KEEP_ALIVE` | `30m` | Default 5m unloads the model during pauses in an agent session [\[62\]](#ref-62) |
+| `OLLAMA_NUM_PARALLEL` | `1` | Each parallel request needs its own context memory. Unset, MLX on Macs picks a default from available memory, and other backends use 1 [\[62\]](#ref-62); the fit estimates here assume one request at a time |
+| `OLLAMA_KV_CACHE_TYPE` | unset (`f16`), or `q8_0` if memory is tight | `q8_0` roughly halves context memory; per the FAQ, "this usually has no noticeable impact" [\[62\]](#ref-62). |
 
 **macOS install: use the app from ollama.com, not Homebrew.** Since the rebuilt 0.40.19_1 Homebrew package, its bundled `llama-server` lacks Ollama's llama.cpp compatibility code, so GGUF builds from the Ollama library that need it, such as `qwen3.5` and `gpt-oss`, fail to load; the reporters say the ollama.com download works ([Homebrew issue 329058](https://github.com/Homebrew/homebrew-core/issues/329058), [\#20232](https://github.com/ollama/ollama/issues/20232)). MLX builds aren't affected.
 
 How to set these variables:
 
-- **macOS:** run `launchctl setenv OLLAMA_CONTEXT_LENGTH 65536` (and likewise for the others), then restart the Ollama app [\[58\]](#ref-58). Also set the context length with the app's Settings slider [\[15\]](#ref-15).
+- **macOS:** run `launchctl setenv OLLAMA_CONTEXT_LENGTH 65536` (and likewise for the others), then restart the Ollama app [\[62\]](#ref-62). Also set the context length with the app's Settings slider [\[16\]](#ref-16).
 - **Windows:**
   1.  Quit Ollama by clicking its icon in the taskbar.
   2.  Open Settings → "Edit environment variables for your account" and add the variables.
-  3.  Start Ollama again [\[58\]](#ref-58).
+  3.  Start Ollama again [\[62\]](#ref-62).
 - **Windows GPU extras:**
-  - NVIDIA driver must be **551.61 or newer** [\[59\]](#ref-59).
-  - If the Intel iGPU causes instability on a Pro Max, keep Vulkan on and set `GGML_VK_VISIBLE_DEVICES` to the NVIDIA GPU's index. `OLLAMA_VULKAN=0` turns Vulkan off completely and is the general fallback [\[35\]](#ref-35).
+  - NVIDIA driver must be **551.61 or newer** [\[63\]](#ref-63).
+  - If the Intel iGPU causes instability on a Pro Max, keep Vulkan on and set `GGML_VK_VISIBLE_DEVICES` to the NVIDIA GPU's index. `OLLAMA_VULKAN=0` turns Vulkan off completely and is the general fallback [\[39\]](#ref-39).
 
 ### 2. Per-model context fix (required) {#config-context}
 
-OpenCode talks to Ollama's `/v1` endpoint, which can't set the context size per request. So bake the context size into a model of your own [\[17\]](#ref-17):
+OpenCode talks to Ollama's `/v1` endpoint, which can't set the context size per request. So bake the context size into a model of your own [\[18\]](#ref-18):
 
 | Machines | `num_ctx` |
 |:---|:---|
-| Macs up to 36 GB; all Dells | `65536`, the minimum Ollama recommends for OpenCode [\[16\]](#ref-16). On the 24 GB GPU, the 27B models' context at 128k (about 8.6 GB, estimate) wouldn't fit in VRAM beside their weights |
+| Macs up to 36 GB; all Dells | `65536`, the minimum Ollama recommends for OpenCode [\[17\]](#ref-17). On the 24 GB GPU, the 27B models' context at 128k (about 8.6 GB, estimate) wouldn't fit in VRAM beside their weights |
 | Macs 48 GB+ | `131072` |
 
 **General picks with less room.** These General picks fit by their weights, but 64k of context wouldn't fit beside them (estimate, with the Mac GPU limit raised as in [section 3](#config-gpu-limit)). Use the largest context that fits:
@@ -582,7 +645,7 @@ OpenCode talks to Ollama's `/v1` endpoint, which can't set the context size per 
 | `granite4.2:8b-q4_K_M` | Mac 16-24 GB | `32768` |
 | `qwen3:30b-a3b-thinking-2507-q4_K_M` | Windows 32 GB | `16384` |
 
-These are too small for OpenCode, which needs 64k [\[16\]](#ref-16); none of these models is a coding pick in those tiers.
+These are too small for OpenCode, which needs 64k [\[17\]](#ref-17); none of these models is a coding pick in those tiers.
 
     # Modelfile (example: Mac 48-96 GB)
     FROM qwen3.8:27b-nvfp4
@@ -593,47 +656,41 @@ These are too small for OpenCode, which needs 64k [\[16\]](#ref-16); none of the
 
 **Use the full tag from the tables in `FROM`.** On a Mac, a short tag such as `FROM qwen3.8:27b` resolves to the MLX build, and on Windows to the GGUF build; the full tag tells you which one you get ([tag choice](#config-tags)).
 
-**MLX builds take the same fix.** Ollama passes `num_ctx` to the MLX runner, which reports it as the model's context length [\[60\]](#ref-60). `qwen3.8-flash-next:125b-a6b-nvfp4` ships `num_ctx 262144` [\[23\]](#ref-23); the Modelfile value replaces it, and OpenCode's `limit.context` must match whichever applies ([section 5](#config-opencode)).
+**MLX builds take the same fix.** Ollama passes `num_ctx` to the MLX runner, which reports it as the model's context length [\[64\]](#ref-64). `qwen3.8-flash-next:125b-a6b-nvfp4` ships `num_ctx 262144` [\[26\]](#ref-26); the Modelfile value replaces it, and OpenCode's `limit.context` must match whichever applies ([section 5](#config-opencode)).
 
-**Sampling settings:** most Ollama tags already carry the vendor's recommended values. For example, `qwen3.8` ships with temperature 1, top_p 0.95 and top_k 20, matching its model card [\[40\]](#ref-40).
-
-**`qwen3.6:35b-a3b` for coding.** Both its builds (`-nvfp4` and `-q4_K_M`) ship `presence_penalty 1.5` [\[23\]](#ref-23), Qwen's value for general tasks in thinking mode, which it runs by default. For precise coding Qwen gives `presence_penalty 0.0` [\[61\]](#ref-61) ([\#17197](https://github.com/ollama/ollama/issues/17197)). Both `qwen3.6:27b` builds already ship `0`. Add this to the 35B's coding Modelfile:
-
-    PARAMETER presence_penalty 0
+**Sampling settings:** most Ollama tags already carry the vendor's recommended values. For example, `qwen3.8` ships with temperature 1, top_p 0.95 and top_k 20, matching its model card [\[44\]](#ref-44).
 
 **Ornith 1.5 9B and 35B ship no sampling settings,** so Ollama's defaults apply. The vendor ran most of its benchmarks at temperature 1.0 and top_p 0.95-1.0 (ClawEval at temperature 0.6), and Terminal-Bench at temperature 1.0 and top_p 1.0 [\[6\]](#ref-6); add those to the Modelfile to match.
 
 
-**Flint (`flint-1.1` and `flint` tags) ships temperature 1, top_k 20 and top_p 0.95,** the values Recursive used for its scores [\[23\]](#ref-23)[\[14\]](#ref-14)[\[11\]](#ref-11). It needs only the `num_ctx` line. For Flint 1.0 Recursive suggests an output budget of at least 32,768 tokens for hard problems, reasoning included [\[11\]](#ref-11).
+**Flint (`flint-1.1` and `flint` tags) ships temperature 1, top_k 20 and top_p 0.95,** the values Recursive used for its scores [\[26\]](#ref-26)[\[14\]](#ref-14)[\[11\]](#ref-11). It needs only the `num_ctx` line. For Flint 1.0 Recursive suggests an output budget of at least 32,768 tokens for hard problems, reasoning included [\[11\]](#ref-11).
 
-**`qwen4:35b-a3b` ships temperature 1, top_p 0.95, top_k 20 and presence_penalty 0,** Qwen's thinking-mode values [\[23\]](#ref-23)[\[31\]](#ref-31). Ollama runs it at High reasoning effort unless a request asks for another level [\[32\]](#ref-32); AA's score is for Xhigh [\[7\]](#ref-7).
+**`qwen4:35b-a3b` ships temperature 1, top_p 0.95, top_k 20 and presence_penalty 0,** Qwen's thinking-mode values [\[26\]](#ref-26)[\[36\]](#ref-36). Ollama runs it at High reasoning effort unless a request asks for another level [\[21\]](#ref-21); AA's score is for Xhigh [\[7\]](#ref-7).
 
-**Ornith 1.0 tags (`ornith:9b-q4_K_M`, `ornith:35b-q4_K_M`) ship temperature 0.6, top_k 20 and top_p 0.95** [\[23\]](#ref-23), but the Terminal-Bench scores in the tables were run at temperature 1.0 and top_p 1.0 [\[6\]](#ref-6). To match them, add `PARAMETER temperature 1` and `PARAMETER top_p 1` to the Modelfile.
+**Ornith 1.0 tags (`ornith:9b-q4_K_M`, `ornith:35b-q4_K_M`) ship temperature 0.6, top_k 20 and top_p 0.95** [\[26\]](#ref-26), but the Terminal-Bench scores in the tables were run at temperature 1.0 and top_p 1.0 [\[6\]](#ref-6). To match them, add `PARAMETER temperature 1` and `PARAMETER top_p 1` to the Modelfile.
 
-**`nemotron-3.5-super:120b-a12b-nvfp4` ships no sampling settings either,** while its GGUF build ships temperature 1 and top_p 0.95 [\[23\]](#ref-23). Add the same two lines to the MLX build's Modelfile:
+**`nemotron-3.5-super:120b-a12b-nvfp4` ships no sampling settings either,** while its GGUF build ships temperature 1 and top_p 0.95 [\[26\]](#ref-26). Add the same two lines to the MLX build's Modelfile:
 
     PARAMETER temperature 1
     PARAMETER top_p 0.95
 
-For coding with either Qwen 3.6 pick, Qwen's thinking-mode value for precise coding is `PARAMETER temperature 0.6` [\[62\]](#ref-62).
+**`inkling-2-mini:26b-a5b-iq4_NL` ships no sampling settings,** so Ollama's defaults apply, while its MLX build ships temperature 1 from Thinking Machines' generation config [\[26\]](#ref-26). Add `PARAMETER temperature 1` to the GGUF build's Modelfile to match.
 
-**`inkling-2-mini:26b-a5b-iq4_NL` ships no sampling settings,** so Ollama's defaults apply, while its MLX build ships temperature 1 from Thinking Machines' generation config [\[23\]](#ref-23). Add `PARAMETER temperature 1` to the GGUF build's Modelfile to match.
-
-**Qwen 3.5 coding picks** (`qwen3.5:4b-q4_K_M`, `qwen3.5:9b-q4_K_M`) ship `temperature 1` and `presence_penalty 1.5`. Qwen's card gives `temperature 0.6` and `presence_penalty 0` for precise coding in thinking mode [\[63\]](#ref-63), so add both to their Modelfiles when used for coding.
+**Qwen 3.5 coding picks** (`qwen3.5:4b-q4_K_M`, `qwen3.5:9b-q4_K_M`) ship `temperature 1` and `presence_penalty 1.5`. Qwen's card gives `temperature 0.6` and `presence_penalty 0` for precise coding in thinking mode [\[65\]](#ref-65), so add both to their Modelfiles when used for coding.
 
 ### 3. Mac GPU memory limit {#config-gpu-limit}
 
-macOS caps how much unified memory the GPU can use. The default cap isn't published by Apple; it's commonly reported as about 2/3 of RAM on Macs up to 36 GB and about 3/4 above that (unsourced). A model that doesn't fit under the cap still runs, but part of it runs on the CPU (unsourced). `ollama ps` shows that split [\[58\]](#ref-58), and Ollama advises avoiding CPU offload for best performance [\[15\]](#ref-15).
+macOS caps how much unified memory the GPU can use. The default cap isn't published by Apple; it's commonly reported as about 2/3 of RAM on Macs up to 36 GB and about 3/4 above that (unsourced). A model that doesn't fit under the cap still runs, but part of it runs on the CPU (unsourced). `ollama ps` shows that split [\[62\]](#ref-62), and Ollama advises avoiding CPU offload for best performance [\[16\]](#ref-16).
 
-**Check first.** Load the model, then run `ollama ps`. If PROCESSOR reads **100% GPU**, the model is entirely on the GPU, so leave the cap alone. A split such as `48%/52% CPU/GPU` means part of it spilled [\[58\]](#ref-58).
+**Check first.** Load the model, then run `ollama ps`. If PROCESSOR reads **100% GPU**, the model is entirely on the GPU, so leave the cap alone. A split such as `48%/52% CPU/GPU` means part of it spilled [\[62\]](#ref-62).
 
 | Tier | When to raise the cap | Example value |
 |:---|:---|:---|
 | Macs up to 36 GB | When a coding pick's weights plus 64k of context exceed the default cap: the coding fit estimates, and the General context sizes in [section 2](#config-context), allow up to about 80% of RAM | `6500` on 8 GB · `13000` on 16 GB · `14700` on 18 GB · `19600` on 24 GB · `26000` on 32 GB · `29000` on 36 GB |
-| Mac 128 GB | Check `ollama ps` with `qwen3.8-flash-next`, the \#1 pick (105 GB on disk, about 70.8 GiB held in GPU memory [\[30\]](#ref-30)), and with the coding build `nemotron-3.5-super:120b-a12b-q4_K_M` (90 GB, close to the default cap); the General build `120b-a12b-nvfp4` (80 GB) fits under it (estimate) | `114000` |
+| Mac 128 GB | Check `ollama ps` with `qwen3.8-flash-next`, the \#1 pick (105 GB on disk, about 70.8 GiB held in GPU memory [\[35\]](#ref-35)), and with the coding build `nemotron-3.5-super:120b-a12b-q4_K_M` (90 GB, close to the default cap); the General build `120b-a12b-nvfp4` (80 GB) fits under it (estimate) | `114000` |
 | Mac 48-96 GB | Not needed for the picks in this report | — |
 
-The value is in MB. It must be larger than the model and smaller than total RAM [\[64\]](#ref-64). The example values leave about 1.6-17 GB for macOS (estimate). On 8 and 16 GB Macs that's tight: close other apps while a model is loaded, and watch for swapping.
+The value is in MB. It must be larger than the model and smaller than total RAM [\[66\]](#ref-66). The example values leave about 1.6-17 GB for macOS (estimate). On 8 and 16 GB Macs that's tight: close other apps while a model is loaded, and watch for swapping.
 
 **Until the next reboot:**
 
@@ -651,18 +708,20 @@ The value is in MB. It must be larger than the model and smaller than total RAM 
 - **Ollama 0.40 runs supported models on MLX by default on Apple silicon**, starting with Qwen 3.8, Qwen 3.6, Qwen 3.5 and Gemma 4 [\[4\]](#ref-4). MLX is Apple's machine-learning framework [\[3\]](#ref-3). MLX builds run only on Apple silicon; Windows uses GGUF.
 - **How the Mac tables pick a build:** of the builds that fit the tier and pass the speed filter, the one with the highest estimate. An MLX build within 10% of that is listed instead, unless it would lose 15 tok/s on a machine where the faster build has it. Among MLX builds, `-nvfp4` comes first: Ollama says NVFP4 keeps model accuracy while cutting memory use [\[3\]](#ref-3). `-int4` is listed only when it's more than 10% faster, as for `qwen3.5:27b-int4`.
 - **Why near-ties go to MLX:** Ollama reports NVFP4 generating about 20% faster than `q4_K_M` [\[5\]](#ref-5), and MLX is Ollama's default on Macs [\[4\]](#ref-4). The speed estimates don't include that gain, because it isn't measured on these machines.
-- **Many short tags hold two builds.** For example, `qwen3.8:27b`, `qwen3.6:27b`, `qwen3.6:35b-a3b`, `qwen3.5:9b`, `gemma4:12b`, `gemma4:26b` and `nemotron-3.5-super:120b-a12b` each list an MLX build and a GGUF build [\[23\]](#ref-23). On Apple silicon Ollama picks MLX first; elsewhere it picks GGUF first [\[65\]](#ref-65). The tables always give the full tag.
-- **`flint-1.1` and `qwen4` hold an MLX and a GGUF build too:** `flint-1.1:40b-a2b-nvfp4` and `-q4_K_M`, `qwen4:35b-a3b-nvfp4` and `-q4_K_M` [\[23\]](#ref-23). The Flint 1.0 GGUF build `flint:40b-a2b-gguf-nvfp4`, a Windows pick here, is NVFP4, made for NVIDIA GPUs [\[44\]](#ref-44), which llama.cpp's Metal backend also runs [\[45\]](#ref-45).
-- **To check which engine loaded,** run `ollama ps`: its RUNNER column reads `mlx` for the MLX build [\[66\]](#ref-66).
-- **If an MLX build misbehaves, switch to the GGUF build of the same model** (listed beside it in the [Model reference](#model-reference)). It has the same score; the estimates differ by 10% or less, except for `nemotron-3.5-super` (the MLX build is 12% smaller) and `qwen3.8-flash-next` (no GGUF build fits). For `flint-1.1` on 32-36 GB Macs, the GGUF build doesn't fit with 64k of context (estimate). Open MLX reports, none confirmed by Ollama:
+- **Many short tags hold two builds.** For example, `qwen3.8:27b`, `qwen3.6:27b`, `qwen3.6:35b-a3b`, `qwen3.5:9b`, `gemma4:12b`, `gemma4:26b` and `nemotron-3.5-super:120b-a12b` each list an MLX build and a GGUF build [\[26\]](#ref-26). On Apple silicon Ollama picks MLX first; elsewhere it picks GGUF first [\[67\]](#ref-67). The tables always give the full tag.
+- **`flint-1.1` and `qwen4` hold an MLX and a GGUF build too:** `flint-1.1:40b-a2b-nvfp4` and `-q4_K_M`, `qwen4:35b-a3b-nvfp4` and `-q4_K_M` [\[26\]](#ref-26). The Flint 1.0 GGUF build `flint:40b-a2b-gguf-nvfp4`, a Windows pick here, is NVFP4, made for NVIDIA GPUs [\[48\]](#ref-48), which llama.cpp's Metal backend also runs [\[49\]](#ref-49).
+- **`qwen4:35b-a3b-nvfp4` (MLX) is refused on a 32 GB Mac** with Ollama 0.40.21: its load check counts the n-gram table that the runner keeps on disk ([\#20177](https://github.com/ollama/ollama/issues/20177)). Until a release includes the fix, the Mac tables fit `qwen4`'s MLX build on its full size and list `qwen4:35b-a3b-q4_K_M` where only that fits.
+- **Third-party builds** pull like any other tag, with the user's name in front, e.g. `ollama pull fabricaai/qwen4-gsq:iq3_s-bf16`. Use the same `num_ctx` Modelfile ([section 2](#config-context)); `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL` ships `num_ctx 28672`, which the Modelfile replaces [\[26\]](#ref-26).
+- **To check which engine loaded,** run `ollama ps`: its RUNNER column reads `mlx` for the MLX build [\[68\]](#ref-68).
+- **If an MLX build misbehaves, switch to the GGUF build of the same model** (listed beside it in the [Model reference](#model-reference)). It has the same score; the estimates differ by 10% or less, except for `nemotron-3.5-super` (the MLX build is 12% smaller) and `qwen3.8-flash-next` (the GGUF build is about 10% slower). For `flint-1.1` on 32-36 GB Macs, the GGUF build doesn't fit with 64k of context (estimate). Open MLX reports, none confirmed by Ollama:
   - [\#18754](https://github.com/ollama/ollama/issues/18754): the GPU only 50-70% busy on an M4 Pro (0.40). If MLX isn't faster on your Mac, use GGUF.
   - [\#18131](https://github.com/ollama/ollama/issues/18131): MLX's prompt cache pushing a 32 GB Mac into heavy swap during agent sessions, reported against a fixed 8 GiB cache budget. Ollama's MLX runner sizes the cache by memory pressure ([PR 19678](https://github.com/ollama/ollama/pull/19678)); [\#19886](https://github.com/ollama/ollama/issues/19886) reports the cache growing past RAM on a 64 GB Mac once macOS starts swapping (0.40.17).
 
 ### 5. OpenCode 2.x (`~/.config/opencode/opencode.jsonc`) {#config-opencode}
 
-**Ollama is discovered automatically.** OpenCode 2 probes `http://127.0.0.1:11434`, lists every Ollama model that can chat, and reads context, vision and tool-use capabilities from Ollama, with no provider config needed [\[67\]](#ref-67). Select a model as `ollama/<tag>`.
+**Ollama is discovered automatically.** OpenCode 2 probes `http://127.0.0.1:11434`, lists every Ollama model that can chat, and reads context, vision and tool-use capabilities from Ollama, with no provider config needed [\[69\]](#ref-69). Select a model as `ollama/<tag>`.
 
-**Still override the context limit.** Discovery reads each model's maximum context from Ollama, not your `num_ctx` [\[68\]](#ref-68), and requests go through Ollama's `/v1` endpoint, which has no way to set the context size [\[69\]](#ref-69)[\[17\]](#ref-17). So keep the Modelfile fix from section 2, and tell OpenCode the same limit. A `limit` set in config overrides the discovered value [\[70\]](#ref-70). Example for a Mac with 48-96 GB, matching the Modelfile above [\[69\]](#ref-69)[\[67\]](#ref-67):
+**Still override the context limit.** Discovery reads each model's maximum context from Ollama, not your `num_ctx` [\[70\]](#ref-70), and requests go through Ollama's `/v1` endpoint, which has no way to set the context size [\[71\]](#ref-71)[\[18\]](#ref-18). So keep the Modelfile fix from section 2, and tell OpenCode the same limit. A `limit` set in config overrides the discovered value [\[72\]](#ref-72). Example for a Mac with 48-96 GB, matching the Modelfile above [\[71\]](#ref-71)[\[69\]](#ref-69):
 
     {
       "$schema": "https://opencode.ai/config.json",
@@ -681,14 +740,14 @@ The value is in MB. It must be larger than the model and smaller than total RAM 
       "compaction": { "auto": true },
     }
 
-- **`limit.context` must equal the model's `num_ctx`.** It tells OpenCode when to compact; it doesn't change Ollama. Automatic compaction is on by default and keeps 15% of the limit free, at least 16k tokens [\[71\]](#ref-71)[\[72\]](#ref-72). Below a limit of about 107k the 16k minimum applies, so at 64k it keeps 16k free; at 128k about 19.7k is kept free. `compaction.buffer` takes a percentage, such as `"20%"`, as well as a token count [\[1\]](#ref-1).
-- **Background compaction is optional.** OpenCode writes a summary ahead of time by default, while the session keeps going; an unused summary still costs tokens [\[71\]](#ref-71)[\[1\]](#ref-1). With `OLLAMA_NUM_PARALLEL=1` ([section 1](#config-server)) Ollama serves one request per model at a time [\[58\]](#ref-58), so summary generation could contend with the next step if both reach Ollama together (estimate). The example keeps OpenCode's default; if you observe contention or want to avoid unused summaries, set `"compaction": { "background": false }` to write the summary only when compaction is due [\[71\]](#ref-71). Preparing it during idle time can instead make compaction less disruptive.
-- **Malformed tool calls fail visibly.** OpenCode doesn't repair bad tool-call JSON; it sends the model a tool error so it can retry [\[73\]](#ref-73). So a model that sometimes emits malformed tool calls shows as the odd retried call rather than a silent fix.
-- **Key names changed from 1.x:** 2.x uses `providers`, `package`, `settings` and `capabilities.tools` [\[69\]](#ref-69)[\[67\]](#ref-67), where 1.x used `provider`, `npm`, `options` and `tool_call` [\[74\]](#ref-74). `small_model` isn't in the 2.x docs; title and summary work is done by hidden built-in agents [\[75\]](#ref-75).
-- **The config schema describes 2.x.** The schema at `opencode.ai/config.json` has the `providers` key and marks 1.x keys such as `provider` and `small_model` as deprecated [\[74\]](#ref-74).
-- **Remote Ollama:** set `providers.ollama.settings.baseURL` to its `/v1` URL [\[67\]](#ref-67).
-- **Keep MCP servers to a minimum.** MCP tools consume model context [\[76\]](#ref-76), on top of OpenCode's own system prompt and tools.
-- **Prefer the config above to `ollama launch opencode`.** Ollama's OpenCode page shows only 1.x setup (the Windows install is the 1.x package `opencode-ai`; the manual config uses `provider` and `npm`) [\[16\]](#ref-16). Also, with `ollama launch opencode` an agent's own model setting in OpenCode 2 can override the model it picks [\[77\]](#ref-77).
+- **`limit.context` must equal the model's `num_ctx`.** It tells OpenCode when to compact; it doesn't change Ollama. Automatic compaction is on by default and keeps 15% of the limit free, at least 16k tokens [\[73\]](#ref-73)[\[74\]](#ref-74). Below a limit of about 107k the 16k minimum applies, so at 64k it keeps 16k free; at 128k about 19.7k is kept free. `compaction.buffer` takes a percentage, such as `"20%"`, as well as a token count [\[1\]](#ref-1).
+- **Background compaction is optional.** OpenCode writes a summary ahead of time by default, while the session keeps going; an unused summary still costs tokens [\[73\]](#ref-73)[\[1\]](#ref-1). With `OLLAMA_NUM_PARALLEL=1` ([section 1](#config-server)) Ollama serves one request per model at a time [\[62\]](#ref-62), so summary generation could contend with the next step if both reach Ollama together (estimate). The example keeps OpenCode's default; if you observe contention or want to avoid unused summaries, set `"compaction": { "background": false }` to write the summary only when compaction is due [\[73\]](#ref-73). Preparing it during idle time can instead make compaction less disruptive.
+- **Malformed tool calls fail visibly.** OpenCode doesn't repair bad tool-call JSON; it sends the model a tool error so it can retry [\[75\]](#ref-75). So a model that sometimes emits malformed tool calls shows as the odd retried call rather than a silent fix.
+- **Key names changed from 1.x:** 2.x uses `providers`, `package`, `settings` and `capabilities.tools` [\[71\]](#ref-71)[\[69\]](#ref-69), where 1.x used `provider`, `npm`, `options` and `tool_call` [\[76\]](#ref-76). `small_model` isn't in the 2.x docs; title and summary work is done by hidden built-in agents [\[77\]](#ref-77).
+- **The config schema describes 2.x.** The schema at `opencode.ai/config.json` has the `providers` key and marks 1.x keys such as `provider` and `small_model` as deprecated [\[76\]](#ref-76).
+- **Remote Ollama:** set `providers.ollama.settings.baseURL` to its `/v1` URL [\[69\]](#ref-69).
+- **Keep MCP servers to a minimum.** MCP tools consume model context [\[78\]](#ref-78), on top of OpenCode's own system prompt and tools.
+- **Prefer the config above to `ollama launch opencode`.** Ollama's OpenCode page shows only 1.x setup (the Windows install is the 1.x package `opencode-ai`; the manual config uses `provider` and `npm`) [\[17\]](#ref-17). Also, with `ollama launch opencode` an agent's own model setting in OpenCode 2 can override the model it picks [\[79\]](#ref-79).
 
 ------------------------------------------------------------------------
 
@@ -704,11 +763,11 @@ When one of these closes, the caution it affects can be dropped.
 | [\#17362](https://github.com/ollama/ollama/issues/17362) `gemma4:12b` MLX slower than expected | `gemma4:12b-nvfp4` | Removes the caution |
 | [\#17778](https://github.com/ollama/ollama/issues/17778) `qwen3.8` HTTP 500 "no user query found" | `qwen3.8:27b`, `qwen3.8-flash-next` | Removes the Mac 128 GB warning |
 | [\#19268](https://github.com/ollama/ollama/issues/19268) MLX ignores `stop` | Mac MLX builds (reported on `gemma4:26b-nvfp4`) | Removes the caution |
-| [\#17197](https://github.com/ollama/ollama/issues/17197) `qwen3.6` default presence_penalty | `qwen3.6` | Re-check the coding Modelfile override |
 | [\#19191](https://github.com/ollama/ollama/issues/19191) Flint re-sends integer tool arguments as strings | `flint`, `flint-1.1` (all builds use the `flint` renderer) | Removes the caution |
+| [\#20177](https://github.com/ollama/ollama/issues/20177) MLX load check counts Qwen4's n-gram table | `qwen4:35b-a3b-nvfp4` on Macs with up to 48 GB | MLX builds of `qwen4` and `qwen3.8-flash-next` can be fit without the table |
 | [\#20232](https://github.com/ollama/ollama/issues/20232) Homebrew's macOS package fails to load Ollama library GGUF builds | Macs where Ollama was installed with Homebrew | Removes the install caution (also check [Homebrew issue 329058](https://github.com/Homebrew/homebrew-core/issues/329058)) |
-| [\#20173](https://github.com/ollama/ollama/issues/20173), [\#20175](https://github.com/ollama/ollama/issues/20175) `qwen4` MLX build crashes; [\#20216](https://github.com/ollama/ollama/issues/20216) closed, fix not yet released | `qwen4:35b-a3b-nvfp4` | Removes the caution |
-| [\#19900](https://github.com/ollama/ollama/issues/19900) `inkling-2-mini` MLX build crashes on an M2 Pro; [\#20209](https://github.com/ollama/ollama/issues/20209) its MLX prompt cache isn't reused | `inkling-2-mini:26b-a5b-nvfp4` | Removes the caution |
+| [\#20175](https://github.com/ollama/ollama/issues/20175) `qwen4` MLX build crashes; [\#20173](https://github.com/ollama/ollama/issues/20173) and [\#20216](https://github.com/ollama/ollama/issues/20216) closed, fixes not yet released | `qwen4:35b-a3b-nvfp4` | Removes the caution |
+| [\#19900](https://github.com/ollama/ollama/issues/19900) `inkling-2-mini` MLX build crashes on M1/M2 Pro (closed, fix not yet released); [\#20209](https://github.com/ollama/ollama/issues/20209) its MLX prompt cache isn't reused | `inkling-2-mini:26b-a5b-nvfp4` | Removes the caution |
 | [\#17656](https://github.com/ollama/ollama/issues/17656), [\#18269](https://github.com/ollama/ollama/issues/18269) Muse Glimmer `30b-mlx` tag | `muse-glimmer:30b-mlx`, which holds the `30b-nvfp4` weights | Removes the caution on `30b-nvfp4` |
 
 ------------------------------------------------------------------------
@@ -722,7 +781,7 @@ When one of these closes, the caution it affects can be dropped.
 <li id="ref-4">Ollama v0.40.0 release notes, &ldquo;Models run on MLX on Apple Silicon by default&rdquo;: <a href="https://github.com/ollama/ollama/releases/tag/v0.40.0">https://github.com/ollama/ollama/releases/tag/v0.40.0</a></li>
 <li id="ref-5">Ollama blog, MLX performance: <a href="https://ollama.com/blog/mlx-performance">https://ollama.com/blog/mlx-performance</a></li>
 <li id="ref-6">Ornith Team, Ornith-1.5 announcement and benchmark tables: <a href="https://ornith.ai/ornith_1_5.html">https://ornith.ai/ornith_1_5.html</a></li>
-<li id="ref-7">Artificial Analysis leaderboard (per-eval scores (HLE, AA-LCR, HLE-Diamond, GDP.pdf, AA-Omniscience v1.1) and Terminal-Bench 2.1 and 4.1, read 2026-12-09; deprecated models&rsquo; scores from the same data on each deprecated model&rsquo;s own AA page, e.g. <a href="https://artificialanalysis.ai/models/qwen3-5-27b">https://artificialanalysis.ai/models/qwen3-5-27b</a>): <a href="https://artificialanalysis.ai/leaderboards/models">https://artificialanalysis.ai/leaderboards/models</a></li>
+<li id="ref-7">Artificial Analysis leaderboard (per-eval scores (HLE, AA-LCR, HLE-Diamond, GDP.pdf, AA-Omniscience v1.1) and Terminal-Bench 2.1 and 4.1, read 2026-12-10; deprecated models&rsquo; scores from the same data on each deprecated model&rsquo;s own AA page, e.g. <a href="https://artificialanalysis.ai/models/qwen3-5-27b">https://artificialanalysis.ai/models/qwen3-5-27b</a>): <a href="https://artificialanalysis.ai/leaderboards/models">https://artificialanalysis.ai/leaderboards/models</a></li>
 <li id="ref-8">NVIDIA, Nemotron 3.5 Bolt 74B-A9B 24GB GGUF model card (74B total, 9B active; Terminal-Bench 2.1 50.98 for the IQ2 build; OpenMDW 1.1): <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF">https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF</a></li>
 <li id="ref-9">Ollama library, nemotron-3.5-bolt (IQ2_XXS expert weights by quantization-aware distillation; &ldquo;Apple Silicon / Metal is not currently supported for 74B-A9B&rdquo;): <a href="https://ollama.com/library/nemotron-3.5-bolt">https://ollama.com/library/nemotron-3.5-bolt</a></li>
 <li id="ref-10">Artificial Analysis, Nemotron 3.5 Bolt 74B-A9B model page (weights source: the BF16 release): <a href="https://artificialanalysis.ai/models/nemotron-3-5-bolt-74b-a9b">https://artificialanalysis.ai/models/nemotron-3-5-bolt-74b-a9b</a></li>
@@ -730,75 +789,77 @@ When one of these closes, the caution it affects can be dropped.
 <li id="ref-12">Thinking Machines, Inkling 2 Mini model card (26.4B total, 3.4B active, 5.4B effective active with three passes through the looped layers; known limitations; Terminal-Bench 2.1 run in pi; Apache 2.0): <a href="https://thinkingmachines.ai/model-card/inkling-2-mini/">https://thinkingmachines.ai/model-card/inkling-2-mini/</a></li>
 <li id="ref-13">LMArena text leaderboard with style control, overall category, published 2026-11-22 (dataset config <code>text_style_control</code>, split <code>latest</code>; ratings with lower and upper bounds): <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset">https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset</a>; leaderboard: <a href="https://lmarena.ai/leaderboard/text">https://lmarena.ai/leaderboard/text</a></li>
 <li id="ref-14">Recursive, Flint 1.1 model card (39.8B total, ~2.5B active; Terminal-Bench 2.1 64.5 with Terminus 2, BF16, mean pass@1 over 5 attempts; NVFP4 simulated in BF16 costs 1.2 points of solve rate across six agents; temperature 1.0, top-p 0.95, top-k 20; Apache 2.0): <a href="https://huggingface.co/RecursiveSI/flint-v1.1">https://huggingface.co/RecursiveSI/flint-v1.1</a></li>
-<li id="ref-15">Ollama docs, Context length: <a href="https://docs.ollama.com/context-length">https://docs.ollama.com/context-length</a></li>
-<li id="ref-16">Ollama docs, OpenCode integration: <a href="https://docs.ollama.com/integrations/opencode">https://docs.ollama.com/integrations/opencode</a></li>
-<li id="ref-17">Ollama docs, OpenAI compatibility: <a href="https://docs.ollama.com/api/openai-compatibility">https://docs.ollama.com/api/openai-compatibility</a></li>
-<li id="ref-18">Artificial Analysis, Intelligence Index methodology (v5.0 evals and weights; legacy evaluations: HLE, AA-LCR and CritPt removed or replaced in v5.0; AA-Omniscience v1.1 &ldquo;not directly comparable with v1&rdquo;; version history): <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">https://artificialanalysis.ai/methodology/intelligence-benchmarking</a></li>
-<li id="ref-19">Liquid AI, LFM3-1.7B model card (benchmark table: Terminal-Bench 2.1 (OpenCode) 12.92; LFM Open License v1.0): <a href="https://huggingface.co/LiquidAI/LFM3-1.7B">https://huggingface.co/LiquidAI/LFM3-1.7B</a></li>
-<li id="ref-20">Ollama v0.40.5 source, default thinking per model (local models default thinking on; Qwen 3.8 defaults to "medium"), applied to chat requests that don't set it: <a href="https://github.com/ollama/ollama/blob/v0.40.5/server/model_thinking.go">https://github.com/ollama/ollama/blob/v0.40.5/server/model_thinking.go</a> · <a href="https://github.com/ollama/ollama/blob/v0.40.5/model/renderers/thinking.go">https://github.com/ollama/ollama/blob/v0.40.5/model/renderers/thinking.go</a></li>
-<li id="ref-21">Ollama source, tool support read from the model's chat template (<code>chatTemplateHasToolSupport</code>, v0.40.1) or from its built-in tool-call parser (<code>parserCapabilities</code>, v0.40.5): <a href="https://github.com/ollama/ollama/blob/v0.40.1/server/images.go">https://github.com/ollama/ollama/blob/v0.40.1/server/images.go</a> · <a href="https://github.com/ollama/ollama/blob/v0.40.5/server/images.go">https://github.com/ollama/ollama/blob/v0.40.5/server/images.go</a></li>
-<li id="ref-22">Ollama v0.40.5 source, llama.cpp's Jinja chat template used unless Ollama renders the chat itself (<code>DisableJinja: usesOllamaRenderedChat(m)</code>): <a href="https://github.com/ollama/ollama/blob/v0.40.5/server/routes.go">https://github.com/ollama/ollama/blob/v0.40.5/server/routes.go</a></li>
-<li id="ref-23">Ollama registry manifests and config blobs (<code>runner</code>, <code>format</code> and <code>parser</code> fields), e.g. <a href="https://registry.ollama.ai/v2/library/qwen3.5/manifests/9b">https://registry.ollama.ai/v2/library/qwen3.5/manifests/9b</a></li>
-<li id="ref-24">Apple MacBook Pro tech specs: <a href="https://support.apple.com/en-us/111893">111893</a> · <a href="https://support.apple.com/en-us/111902">111902</a> · <a href="https://support.apple.com/en-us/111901">111901</a> · <a href="https://support.apple.com/en-us/111869">111869</a> · <a href="https://support.apple.com/en-us/111340">111340</a> · <a href="https://support.apple.com/en-us/111838">111838</a> · <a href="https://support.apple.com/en-us/117735">117735</a> · <a href="https://support.apple.com/en-us/117736">117736</a> · <a href="https://support.apple.com/en-us/117737">117737</a> · <a href="https://support.apple.com/en-us/121552">121552</a> · <a href="https://support.apple.com/en-us/121553">121553</a> · <a href="https://support.apple.com/en-us/121554">121554</a> · <a href="https://support.apple.com/en-us/125405">125405</a> · <a href="https://support.apple.com/en-us/126318">126318</a> · <a href="https://support.apple.com/en-us/126319">126319</a> · <a href="https://support.apple.com/en-us/148301">148301</a> · <a href="https://support.apple.com/en-us/148302">148302</a> · <a href="https://support.apple.com/en-us/148300">148300</a></li>
-<li id="ref-25">NVIDIA professional laptop GPU comparison: <a href="https://www.nvidia.com/en-us/products/workstations/professional-laptops/compare/">https://www.nvidia.com/en-us/products/workstations/professional-laptops/compare/</a></li>
-<li id="ref-26">Dell specs: Latitude 7350 <a href="https://dl.dell.com/content/manual34075453-latitude-7350-owner-s-manual.pdf">owner's manual</a> · Pro 14 Premium PA14250 <a href="https://dl.dell.com/content/manual2592419-dell-pro-14-premium-pa14250-owner-s-manual.pdf">owner's manual</a> · PA14260 <a href="https://dl.dell.com/content/manual19413430-dell-pro-14-premium-pa14260-setup-and-specifications.pdf">setup and specifications</a> · Pro Max 16 <a href="https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/dell-pro-max-16-laptop-spec-sheet.pdf">spec sheet</a> · Pro Max 16 Plus <a href="https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/dell-pro-max-16-plus-laptop-spec-sheet.pdf">spec sheet</a></li>
-<li id="ref-27">Ollama library, granite4.2: <a href="https://ollama.com/library/granite4.2">https://ollama.com/library/granite4.2</a></li>
-<li id="ref-28">OpenBMB, MiniCPM-V 4.6 model card (built on SigLIP2-400M and Qwen3.5-0.8B; Apache 2.0): <a href="https://huggingface.co/openbmb/MiniCPM-V-4.6">https://huggingface.co/openbmb/MiniCPM-V-4.6</a></li>
-<li id="ref-29">Ollama library tags pages, e.g. <a href="https://ollama.com/library/qwen3.5/tags">https://ollama.com/library/qwen3.5/tags</a></li>
-<li id="ref-30">Ollama PR 18078, &ldquo;MLX: make Qwen3.8 Flash Next memory efficient&rdquo; (memory-maps the 26.8 GiB NVFP4 PLE table; &ldquo;reduces wired model memory from 97.6 to 70.8 GiB&rdquo;), merged 2026-11-06, in v0.40.16: <a href="https://github.com/ollama/ollama/pull/18078">https://github.com/ollama/ollama/pull/18078</a></li>
-<li id="ref-31">Qwen4-35B-A3B model card (35B with 3B activated, plus 20B n-gram embedding and 2B MTP; sampling parameters; Apache 2.0): <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">https://huggingface.co/Qwen/Qwen4-35B-A3B</a></li>
-<li id="ref-32">Ollama v0.40.21 source, Qwen4 renderer (default reasoning effort &ldquo;high&rdquo;): <a href="https://github.com/ollama/ollama/blob/v0.40.21/model/renderers/qwen4.go">https://github.com/ollama/ollama/blob/v0.40.21/model/renderers/qwen4.go</a></li>
-<li id="ref-33">NVIDIA, Nemotron 3.5 Super VL 120B-A12B model card (API catalog copy; BF16 and NVFP4 benchmark table): <a href="https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b.md">https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b.md</a></li>
-<li id="ref-34">NVIDIA NeMo Gym, Nemotron 3.5 Super Terminal-Bench 2.1 recipe (&ldquo;The Terminus-2 agent works in a tmux session inside each task&rsquo;s container&rdquo;): <a href="https://github.com/NVIDIA-NeMo/Gym/blob/main/nemotron_recipes/super-3.5/terminal-bench-2.1.yaml">https://github.com/NVIDIA-NeMo/Gym/blob/main/nemotron_recipes/super-3.5/terminal-bench-2.1.yaml</a></li>
-<li id="ref-35">Ollama docs, Hardware support (GPU, Vulkan): <a href="https://docs.ollama.com/gpu">https://docs.ollama.com/gpu</a></li>
-<li id="ref-36">OpenAI, gpt-oss-20b model card (21B parameters, 3.6B active; Apache 2.0): <a href="https://huggingface.co/openai/gpt-oss-20b">https://huggingface.co/openai/gpt-oss-20b</a></li>
-<li id="ref-37">Dell, Dell Pro Precision 5 Series 16 (PW516261) brochure: <a href="https://www.delltechnologies.com/asset/en-us/products/workstations/briefs-summaries/dell-pro-precision-5-series-16-laptop-pw516261-brochure.pdf">https://www.delltechnologies.com/asset/en-us/products/workstations/briefs-summaries/dell-pro-precision-5-series-16-laptop-pw516261-brochure.pdf</a>; Dell support page: <a href="https://www.dell.com/support/product-details/en-us/product/dell-pro-precision-pw516261-laptop/overview">https://www.dell.com/support/product-details/en-us/product/dell-pro-precision-pw516261-laptop/overview</a></li>
-<li id="ref-38">Ollama library, north-mini-code-1.0: <a href="https://ollama.com/library/north-mini-code-1.0">https://ollama.com/library/north-mini-code-1.0</a></li>
-<li id="ref-39">Hugging Face model cards: <a href="https://huggingface.co/Qwen">Qwen</a> · <a href="https://huggingface.co/google/gemma-4-12B-it">Gemma 4 12B</a></li>
-<li id="ref-40">Qwen3.8-27B model card: <a href="https://huggingface.co/Qwen/Qwen3.8-27B">https://huggingface.co/Qwen/Qwen3.8-27B</a></li>
-<li id="ref-41">Ollama library, gemma4 (26B A4B: total and active parameters): <a href="https://ollama.com/library/gemma4">https://ollama.com/library/gemma4</a></li>
-<li id="ref-42">Ornith-1.0-9B model card: <a href="https://huggingface.co/ornith-ai/Ornith-1.0-9B-GGUF">https://huggingface.co/ornith-ai/Ornith-1.0-9B-GGUF</a></li>
-<li id="ref-43">Ollama library, ornith-1.5: <a href="https://ollama.com/library/ornith-1.5">https://ollama.com/library/ornith-1.5</a></li>
-<li id="ref-44">Recursive, Flint NVFP4 GGUF model card (&ldquo;primarily intended for NVIDIA GPUs using llama.cpp with CUDA&rdquo;): <a href="https://huggingface.co/RecursiveSI/flint-nvfp4-gguf">https://huggingface.co/RecursiveSI/flint-nvfp4-gguf</a></li>
-<li id="ref-45">llama.cpp PR 32825, &ldquo;metal : add NVFP4 support&rdquo; (merged 2026-11-23): <a href="https://github.com/ggml-org/llama.cpp/pull/32825">https://github.com/ggml-org/llama.cpp/pull/32825</a>; included in b12734 (<a href="https://github.com/ggml-org/llama.cpp/blob/b12734/ggml/src/ggml-metal/ggml-metal-device.m">ggml-metal-device.m</a>), the version Ollama 0.40.19 pins: <a href="https://github.com/ollama/ollama/blob/v0.40.19/LLAMA_CPP_VERSION">LLAMA_CPP_VERSION</a></li>
-<li id="ref-46">Ollama library, qwen3.8-flash-next (parameters and license): <a href="https://ollama.com/library/qwen3.8-flash-next">https://ollama.com/library/qwen3.8-flash-next</a></li>
-<li id="ref-47">Ollama library, granite4 (sizes and license): <a href="https://ollama.com/library/granite4">https://ollama.com/library/granite4</a></li>
-<li id="ref-48">Ollama library, nemotron-3.5-super: <a href="https://ollama.com/library/nemotron-3.5-super">https://ollama.com/library/nemotron-3.5-super</a></li>
-<li id="ref-49">Ollama library, lfm2.5-thinking: <a href="https://ollama.com/library/lfm2.5-thinking">https://ollama.com/library/lfm2.5-thinking</a></li>
-<li id="ref-50">Ollama library, lfm3 (&ldquo;not recommended for agentic coding or complex multi-step reasoning due to its small size&rdquo;; 256K context): <a href="https://ollama.com/library/lfm3">https://ollama.com/library/lfm3</a></li>
-<li id="ref-51">Xiaomi MiMo, MiMo-V2.6-Distill-Qwen-9B model card (SFT of Qwen3.5-9B; Terminal Bench 2.1 avg@1 37.1; MIT): <a href="https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B">https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B</a></li>
-<li id="ref-52">Xiaomi MiMo, MiMo-V2.6 technical report (evaluation setup; no Terminal-Bench agent named): <a href="https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/main/MiMo_V2_6_technical_report.pdf">https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/main/MiMo_V2_6_technical_report.pdf</a></li>
-<li id="ref-53">Ricursive Intelligence, Ripple-65B Preview model card (65B dense; &ldquo;Terminal-Bench 2.1 (Terminus 2)&rdquo; 80.5 at BF16; Apache 2.0): <a href="https://huggingface.co/ricursiveAI/Ripple-65B-Preview">https://huggingface.co/ricursiveAI/Ripple-65B-Preview</a></li>
-<li id="ref-54">Ornith Team, Ornith-1.5-122B model card (Terminal-Bench 2.1 81.2; evaluation settings; sampling settings; MIT license; config): <a href="https://huggingface.co/ornith-ai/Ornith-1.5-122B">https://huggingface.co/ornith-ai/Ornith-1.5-122B</a></li>
-<li id="ref-55">NVIDIA, Nemotron 3.5 Bolt E4B 4GB model card (benchmark table): <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB">https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB</a></li>
-<li id="ref-56">Aleph Alpha, Kolibri-1 model card (78B total, 3.46B active; TerminalBench 2.1 27.7; Apache 2.0): <a href="https://huggingface.co/Aleph-Alpha/Kolibri-1">https://huggingface.co/Aleph-Alpha/Kolibri-1</a>; community upload: <a href="https://ollama.com/robit/kolibri-1/tags">https://ollama.com/robit/kolibri-1/tags</a></li>
-<li id="ref-57">Ollama model library: <a href="https://ollama.com/library?sort=popular">https://ollama.com/library?sort=popular</a></li>
-<li id="ref-58">Ollama docs, FAQ: <a href="https://docs.ollama.com/faq">https://docs.ollama.com/faq</a></li>
-<li id="ref-59">Ollama docs, Windows: <a href="https://docs.ollama.com/windows">https://docs.ollama.com/windows</a></li>
-<li id="ref-60">Ollama v0.40.5 source, <code>num_ctx</code> passed to the MLX runner (<code>mlxrunner.NewClient</code>) and reported as its context length: <a href="https://github.com/ollama/ollama/blob/v0.40.5/server/sched.go">https://github.com/ollama/ollama/blob/v0.40.5/server/sched.go</a> · <a href="https://github.com/ollama/ollama/blob/v0.40.5/mlxrunner/client.go">https://github.com/ollama/ollama/blob/v0.40.5/mlxrunner/client.go</a></li>
-<li id="ref-61">Qwen3.6-35B-A3B model card (sampling parameters): <a href="https://huggingface.co/Qwen/Qwen3.6-35B-A3B">https://huggingface.co/Qwen/Qwen3.6-35B-A3B</a></li>
-<li id="ref-62">Qwen3.6-27B model card: <a href="https://huggingface.co/Qwen/Qwen3.6-27B">https://huggingface.co/Qwen/Qwen3.6-27B</a></li>
-<li id="ref-63">Qwen3.5-9B model card: <a href="https://huggingface.co/Qwen/Qwen3.5-9B">https://huggingface.co/Qwen/Qwen3.5-9B</a></li>
-<li id="ref-64">mlx-lm README (<code>iogpu.wired_limit_mb</code>): <a href="https://github.com/ml-explore/mlx-lm">https://github.com/ml-explore/mlx-lm</a></li>
-<li id="ref-65">Ollama v0.40.1 source, runner preference for manifest lists (<code>runnerPreferences</code>): <a href="https://github.com/ollama/ollama/blob/v0.40.1/manifest/manifest.go">https://github.com/ollama/ollama/blob/v0.40.1/manifest/manifest.go</a></li>
-<li id="ref-66">Ollama v0.40.1 source, <code>ollama ps</code> columns: <a href="https://github.com/ollama/ollama/blob/v0.40.1/cmd/cmd.go">https://github.com/ollama/ollama/blob/v0.40.1/cmd/cmd.go</a></li>
-<li id="ref-67">OpenCode 2 docs, Models: <a href="https://opencode.ai/v2/docs/models">https://opencode.ai/v2/docs/models</a></li>
-<li id="ref-68">OpenCode PR #53438, shared local provider discovery (in 2.0.24+): <a href="https://github.com/anomalyco/opencode/pull/53438">https://github.com/anomalyco/opencode/pull/53438</a></li>
-<li id="ref-69">OpenCode 2 docs, Providers: <a href="https://opencode.ai/v2/docs/providers">https://opencode.ai/v2/docs/providers</a></li>
-<li id="ref-70">OpenCode source, config model overrides applied after provider discovery (<code>packages/core/src/config/plugin/provider.ts</code>, production branch), and PR #55778 (in 2.0.31), configured limits seeded before model transforms: <a href="https://github.com/anomalyco/opencode/blob/production/packages/core/src/config/plugin/provider.ts">https://github.com/anomalyco/opencode/blob/production/packages/core/src/config/plugin/provider.ts</a> · <a href="https://github.com/anomalyco/opencode/pull/55778">https://github.com/anomalyco/opencode/pull/55778</a></li>
-<li id="ref-71">OpenCode 2 docs, Compaction: <a href="https://opencode.ai/v2/docs/compaction">https://opencode.ai/v2/docs/compaction</a></li>
-<li id="ref-72">OpenCode PR #57091, summarize the whole conversation during compaction (in 2.1.0; reserve 15%, at least 16k): <a href="https://github.com/anomalyco/opencode/pull/57091">https://github.com/anomalyco/opencode/pull/57091</a></li>
-<li id="ref-73">OpenCode PR #53685, reject malformed tool arguments (in 2.0.25): <a href="https://github.com/anomalyco/opencode/pull/53685">https://github.com/anomalyco/opencode/pull/53685</a></li>
-<li id="ref-74">OpenCode config schema: <a href="https://opencode.ai/config.json">https://opencode.ai/config.json</a></li>
-<li id="ref-75">OpenCode 2 docs, Agents: <a href="https://opencode.ai/v2/docs/agents">https://opencode.ai/v2/docs/agents</a></li>
-<li id="ref-76">OpenCode 2 docs, MCP servers: <a href="https://opencode.ai/v2/docs/mcp-servers">https://opencode.ai/v2/docs/mcp-servers</a></li>
-<li id="ref-77">Ollama PR 19310, &ldquo;cmd/launch: fix OpenCode v2 launch and config parsing&rdquo; (&ldquo;OpenCode v2 rejects <code>--model</code> on the bare command&rdquo;), in v0.40.12: <a href="https://github.com/ollama/ollama/pull/19310">https://github.com/ollama/ollama/pull/19310</a></li>
+<li id="ref-15">IST Austria DASLab, Qwen4-35B-A3B GSQ-RCO GGUF model card (results table: full BF16 model and each build on AIME25, GPQA-Diamond, LiveCodeBench v6, Terminal-Bench 2.1 with Terminus-2 and DeepSWE 1.1, one seed for the agentic benchmarks, all at reasoning effort xhigh; n-gram table kept off the GPU in llama.cpp): <a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF">https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF</a></li>
+<li id="ref-16">Ollama docs, Context length: <a href="https://docs.ollama.com/context-length">https://docs.ollama.com/context-length</a></li>
+<li id="ref-17">Ollama docs, OpenCode integration: <a href="https://docs.ollama.com/integrations/opencode">https://docs.ollama.com/integrations/opencode</a></li>
+<li id="ref-18">Ollama docs, OpenAI compatibility: <a href="https://docs.ollama.com/api/openai-compatibility">https://docs.ollama.com/api/openai-compatibility</a></li>
+<li id="ref-19">Artificial Analysis, Intelligence Index methodology (v5.0 evals and weights; legacy evaluations: HLE, AA-LCR and CritPt removed or replaced in v5.0; AA-Omniscience v1.1 &ldquo;not directly comparable with v1&rdquo;; version history): <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">https://artificialanalysis.ai/methodology/intelligence-benchmarking</a></li>
+<li id="ref-20">Liquid AI, LFM3-1.7B model card (benchmark table: Terminal-Bench 2.1 (OpenCode) 12.92; LFM Open License v1.0): <a href="https://huggingface.co/LiquidAI/LFM3-1.7B">https://huggingface.co/LiquidAI/LFM3-1.7B</a></li>
+<li id="ref-21">Ollama v0.40.21 source, Qwen4 renderer (default reasoning effort &ldquo;high&rdquo;): <a href="https://github.com/ollama/ollama/blob/v0.40.21/model/renderers/qwen4.go">https://github.com/ollama/ollama/blob/v0.40.21/model/renderers/qwen4.go</a></li>
+<li id="ref-22">Ollama v0.40.5 source, default thinking per model (local models default thinking on; Qwen 3.8 defaults to "medium"), applied to chat requests that don't set it: <a href="https://github.com/ollama/ollama/blob/v0.40.5/server/model_thinking.go">https://github.com/ollama/ollama/blob/v0.40.5/server/model_thinking.go</a> · <a href="https://github.com/ollama/ollama/blob/v0.40.5/model/renderers/thinking.go">https://github.com/ollama/ollama/blob/v0.40.5/model/renderers/thinking.go</a></li>
+<li id="ref-23">IST Austria DASLab, Inkling 2 Mini GSQ-RCO GGUF model card (AIME25 over 10 runs, GPQA-Diamond and LiveCodeBench v6 over 3 runs each, at reasoning effort xhigh, against the released model): <a href="https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF">https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF</a></li>
+<li id="ref-24">Ollama source, tool support read from the model's chat template (<code>chatTemplateHasToolSupport</code>, v0.40.1) or from its built-in tool-call parser (<code>parserCapabilities</code>, v0.40.5): <a href="https://github.com/ollama/ollama/blob/v0.40.1/server/images.go">https://github.com/ollama/ollama/blob/v0.40.1/server/images.go</a> · <a href="https://github.com/ollama/ollama/blob/v0.40.5/server/images.go">https://github.com/ollama/ollama/blob/v0.40.5/server/images.go</a></li>
+<li id="ref-25">Ollama v0.40.5 source, llama.cpp's Jinja chat template used unless Ollama renders the chat itself (<code>DisableJinja: usesOllamaRenderedChat(m)</code>): <a href="https://github.com/ollama/ollama/blob/v0.40.5/server/routes.go">https://github.com/ollama/ollama/blob/v0.40.5/server/routes.go</a></li>
+<li id="ref-26">Ollama registry manifests and config blobs (<code>runner</code>, <code>format</code> and <code>parser</code> fields), e.g. <a href="https://registry.ollama.ai/v2/library/qwen3.5/manifests/9b">https://registry.ollama.ai/v2/library/qwen3.5/manifests/9b</a></li>
+<li id="ref-27">llama.cpp b12973 (the build Ollama 0.40.21 pins), Qwen4 model: the per-layer n-gram embedding is read lazily from the memory-mapped file on the CPU: <a href="https://github.com/ggml-org/llama.cpp/blob/b12973/src/models/qwen4exp.cpp">qwen4exp.cpp</a></li>
+<li id="ref-28">Ollama v0.40.21 source, MLX runner maps Qwen4's n-gram tables from disk and keeps them out of the GPU load (<code>openHostPLETables</code>, <code>SkippedTensorNames</code>): <a href="https://github.com/ollama/ollama/blob/v0.40.21/mlxrunner/model/qwen4_exp/ple_host.go">ple_host.go</a>; the load check that still counts them: <a href="https://github.com/ollama/ollama/blob/v0.40.21/mlxrunner/client.go">client.go</a></li>
+<li id="ref-29">Apple MacBook Pro tech specs: <a href="https://support.apple.com/en-us/111893">111893</a> · <a href="https://support.apple.com/en-us/111902">111902</a> · <a href="https://support.apple.com/en-us/111901">111901</a> · <a href="https://support.apple.com/en-us/111869">111869</a> · <a href="https://support.apple.com/en-us/111340">111340</a> · <a href="https://support.apple.com/en-us/111838">111838</a> · <a href="https://support.apple.com/en-us/117735">117735</a> · <a href="https://support.apple.com/en-us/117736">117736</a> · <a href="https://support.apple.com/en-us/117737">117737</a> · <a href="https://support.apple.com/en-us/121552">121552</a> · <a href="https://support.apple.com/en-us/121553">121553</a> · <a href="https://support.apple.com/en-us/121554">121554</a> · <a href="https://support.apple.com/en-us/125405">125405</a> · <a href="https://support.apple.com/en-us/126318">126318</a> · <a href="https://support.apple.com/en-us/126319">126319</a> · <a href="https://support.apple.com/en-us/148301">148301</a> · <a href="https://support.apple.com/en-us/148302">148302</a> · <a href="https://support.apple.com/en-us/148300">148300</a></li>
+<li id="ref-30">NVIDIA professional laptop GPU comparison: <a href="https://www.nvidia.com/en-us/products/workstations/professional-laptops/compare/">https://www.nvidia.com/en-us/products/workstations/professional-laptops/compare/</a></li>
+<li id="ref-31">Dell specs: Latitude 7350 <a href="https://dl.dell.com/content/manual34075453-latitude-7350-owner-s-manual.pdf">owner's manual</a> · Pro 14 Premium PA14250 <a href="https://dl.dell.com/content/manual2592419-dell-pro-14-premium-pa14250-owner-s-manual.pdf">owner's manual</a> · PA14260 <a href="https://dl.dell.com/content/manual19413430-dell-pro-14-premium-pa14260-setup-and-specifications.pdf">setup and specifications</a> · Pro Max 16 <a href="https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/dell-pro-max-16-laptop-spec-sheet.pdf">spec sheet</a> · Pro Max 16 Plus <a href="https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/dell-pro-max-16-plus-laptop-spec-sheet.pdf">spec sheet</a></li>
+<li id="ref-32">Ollama library, granite4.2: <a href="https://ollama.com/library/granite4.2">https://ollama.com/library/granite4.2</a></li>
+<li id="ref-33">OpenBMB, MiniCPM-V 4.6 model card (built on SigLIP2-400M and Qwen3.5-0.8B; Apache 2.0): <a href="https://huggingface.co/openbmb/MiniCPM-V-4.6">https://huggingface.co/openbmb/MiniCPM-V-4.6</a></li>
+<li id="ref-34">Ollama library tags pages, e.g. <a href="https://ollama.com/library/qwen3.5/tags">https://ollama.com/library/qwen3.5/tags</a></li>
+<li id="ref-35">Ollama PR 18078, &ldquo;MLX: make Qwen3.8 Flash Next memory efficient&rdquo; (memory-maps the 26.8 GiB NVFP4 PLE table; &ldquo;reduces wired model memory from 97.6 to 70.8 GiB&rdquo;), merged 2026-11-06, in v0.40.16: <a href="https://github.com/ollama/ollama/pull/18078">https://github.com/ollama/ollama/pull/18078</a></li>
+<li id="ref-36">Qwen4-35B-A3B model card (35B with 3B activated, plus 20B n-gram embedding and 2B MTP; sampling parameters; Apache 2.0): <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">https://huggingface.co/Qwen/Qwen4-35B-A3B</a></li>
+<li id="ref-37">NVIDIA, Nemotron 3.5 Super VL 120B-A12B model card (API catalog copy; BF16 and NVFP4 benchmark table): <a href="https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b.md">https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b.md</a></li>
+<li id="ref-38">NVIDIA NeMo Gym, Nemotron 3.5 Super Terminal-Bench 2.1 recipe (&ldquo;The Terminus-2 agent works in a tmux session inside each task&rsquo;s container&rdquo;): <a href="https://github.com/NVIDIA-NeMo/Gym/blob/main/nemotron_recipes/super-3.5/terminal-bench-2.1.yaml">https://github.com/NVIDIA-NeMo/Gym/blob/main/nemotron_recipes/super-3.5/terminal-bench-2.1.yaml</a></li>
+<li id="ref-39">Ollama docs, Hardware support (GPU, Vulkan): <a href="https://docs.ollama.com/gpu">https://docs.ollama.com/gpu</a></li>
+<li id="ref-40">OpenAI, gpt-oss-20b model card (21B parameters, 3.6B active; Apache 2.0): <a href="https://huggingface.co/openai/gpt-oss-20b">https://huggingface.co/openai/gpt-oss-20b</a></li>
+<li id="ref-41">Dell, Dell Pro Precision 5 Series 16 (PW516261) brochure: <a href="https://www.delltechnologies.com/asset/en-us/products/workstations/briefs-summaries/dell-pro-precision-5-series-16-laptop-pw516261-brochure.pdf">https://www.delltechnologies.com/asset/en-us/products/workstations/briefs-summaries/dell-pro-precision-5-series-16-laptop-pw516261-brochure.pdf</a>; Dell support page: <a href="https://www.dell.com/support/product-details/en-us/product/dell-pro-precision-pw516261-laptop/overview">https://www.dell.com/support/product-details/en-us/product/dell-pro-precision-pw516261-laptop/overview</a></li>
+<li id="ref-42">Ollama library, north-mini-code-1.0: <a href="https://ollama.com/library/north-mini-code-1.0">https://ollama.com/library/north-mini-code-1.0</a></li>
+<li id="ref-43">Hugging Face model cards: <a href="https://huggingface.co/Qwen">Qwen</a> · <a href="https://huggingface.co/google/gemma-4-12B-it">Gemma 4 12B</a></li>
+<li id="ref-44">Qwen3.8-27B model card: <a href="https://huggingface.co/Qwen/Qwen3.8-27B">https://huggingface.co/Qwen/Qwen3.8-27B</a></li>
+<li id="ref-45">Ollama library, gemma4 (26B A4B: total and active parameters): <a href="https://ollama.com/library/gemma4">https://ollama.com/library/gemma4</a></li>
+<li id="ref-46">Ornith-1.0-9B model card: <a href="https://huggingface.co/ornith-ai/Ornith-1.0-9B-GGUF">https://huggingface.co/ornith-ai/Ornith-1.0-9B-GGUF</a></li>
+<li id="ref-47">Ollama library, ornith-1.5: <a href="https://ollama.com/library/ornith-1.5">https://ollama.com/library/ornith-1.5</a></li>
+<li id="ref-48">Recursive, Flint NVFP4 GGUF model card (&ldquo;primarily intended for NVIDIA GPUs using llama.cpp with CUDA&rdquo;): <a href="https://huggingface.co/RecursiveSI/flint-nvfp4-gguf">https://huggingface.co/RecursiveSI/flint-nvfp4-gguf</a></li>
+<li id="ref-49">llama.cpp PR 32825, &ldquo;metal : add NVFP4 support&rdquo; (merged 2026-11-23): <a href="https://github.com/ggml-org/llama.cpp/pull/32825">https://github.com/ggml-org/llama.cpp/pull/32825</a>; included in b12734 (<a href="https://github.com/ggml-org/llama.cpp/blob/b12734/ggml/src/ggml-metal/ggml-metal-device.m">ggml-metal-device.m</a>), the version Ollama 0.40.19 pins: <a href="https://github.com/ollama/ollama/blob/v0.40.19/LLAMA_CPP_VERSION">LLAMA_CPP_VERSION</a></li>
+<li id="ref-50">Ollama library, qwen3.8-flash-next (parameters and license): <a href="https://ollama.com/library/qwen3.8-flash-next">https://ollama.com/library/qwen3.8-flash-next</a></li>
+<li id="ref-51">Ollama library, granite4 (sizes and license): <a href="https://ollama.com/library/granite4">https://ollama.com/library/granite4</a></li>
+<li id="ref-52">Ollama library, nemotron-3.5-super: <a href="https://ollama.com/library/nemotron-3.5-super">https://ollama.com/library/nemotron-3.5-super</a></li>
+<li id="ref-53">Ollama library, lfm2.5-thinking: <a href="https://ollama.com/library/lfm2.5-thinking">https://ollama.com/library/lfm2.5-thinking</a></li>
+<li id="ref-54">Ollama library, lfm3 (&ldquo;not recommended for agentic coding or complex multi-step reasoning due to its small size&rdquo;; 256K context): <a href="https://ollama.com/library/lfm3">https://ollama.com/library/lfm3</a></li>
+<li id="ref-55">Xiaomi MiMo, MiMo-V2.6-Distill-Qwen-9B model card (SFT of Qwen3.5-9B; Terminal Bench 2.1 avg@1 37.1; MIT): <a href="https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B">https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B</a></li>
+<li id="ref-56">Xiaomi MiMo, MiMo-V2.6 technical report (evaluation setup; no Terminal-Bench agent named): <a href="https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/main/MiMo_V2_6_technical_report.pdf">https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/main/MiMo_V2_6_technical_report.pdf</a></li>
+<li id="ref-57">Ricursive Intelligence, Ripple-65B Preview model card (65B dense; &ldquo;Terminal-Bench 2.1 (Terminus 2)&rdquo; 80.5 at BF16; Apache 2.0): <a href="https://huggingface.co/ricursiveAI/Ripple-65B-Preview">https://huggingface.co/ricursiveAI/Ripple-65B-Preview</a></li>
+<li id="ref-58">Ornith Team, Ornith-1.5-122B model card (Terminal-Bench 2.1 81.2; evaluation settings; sampling settings; MIT license; config): <a href="https://huggingface.co/ornith-ai/Ornith-1.5-122B">https://huggingface.co/ornith-ai/Ornith-1.5-122B</a></li>
+<li id="ref-59">NVIDIA, Nemotron 3.5 Bolt E4B 4GB model card (benchmark table): <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB">https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB</a></li>
+<li id="ref-60">Aleph Alpha, Kolibri-1 model card (78B total, 3.46B active; TerminalBench 2.1 27.7; Apache 2.0): <a href="https://huggingface.co/Aleph-Alpha/Kolibri-1">https://huggingface.co/Aleph-Alpha/Kolibri-1</a>; community upload: <a href="https://ollama.com/robit/kolibri-1/tags">https://ollama.com/robit/kolibri-1/tags</a></li>
+<li id="ref-61">Ollama model library: <a href="https://ollama.com/library?sort=popular">https://ollama.com/library?sort=popular</a></li>
+<li id="ref-62">Ollama docs, FAQ: <a href="https://docs.ollama.com/faq">https://docs.ollama.com/faq</a></li>
+<li id="ref-63">Ollama docs, Windows: <a href="https://docs.ollama.com/windows">https://docs.ollama.com/windows</a></li>
+<li id="ref-64">Ollama v0.40.5 source, <code>num_ctx</code> passed to the MLX runner (<code>mlxrunner.NewClient</code>) and reported as its context length: <a href="https://github.com/ollama/ollama/blob/v0.40.5/server/sched.go">https://github.com/ollama/ollama/blob/v0.40.5/server/sched.go</a> · <a href="https://github.com/ollama/ollama/blob/v0.40.5/mlxrunner/client.go">https://github.com/ollama/ollama/blob/v0.40.5/mlxrunner/client.go</a></li>
+<li id="ref-65">Qwen3.5-9B model card: <a href="https://huggingface.co/Qwen/Qwen3.5-9B">https://huggingface.co/Qwen/Qwen3.5-9B</a></li>
+<li id="ref-66">mlx-lm README (<code>iogpu.wired_limit_mb</code>): <a href="https://github.com/ml-explore/mlx-lm">https://github.com/ml-explore/mlx-lm</a></li>
+<li id="ref-67">Ollama v0.40.1 source, runner preference for manifest lists (<code>runnerPreferences</code>): <a href="https://github.com/ollama/ollama/blob/v0.40.1/manifest/manifest.go">https://github.com/ollama/ollama/blob/v0.40.1/manifest/manifest.go</a></li>
+<li id="ref-68">Ollama v0.40.1 source, <code>ollama ps</code> columns: <a href="https://github.com/ollama/ollama/blob/v0.40.1/cmd/cmd.go">https://github.com/ollama/ollama/blob/v0.40.1/cmd/cmd.go</a></li>
+<li id="ref-69">OpenCode 2 docs, Models: <a href="https://opencode.ai/v2/docs/models">https://opencode.ai/v2/docs/models</a></li>
+<li id="ref-70">OpenCode PR #53438, shared local provider discovery (in 2.0.24+): <a href="https://github.com/anomalyco/opencode/pull/53438">https://github.com/anomalyco/opencode/pull/53438</a></li>
+<li id="ref-71">OpenCode 2 docs, Providers: <a href="https://opencode.ai/v2/docs/providers">https://opencode.ai/v2/docs/providers</a></li>
+<li id="ref-72">OpenCode source, config model overrides applied after provider discovery (<code>packages/core/src/config/plugin/provider.ts</code>, production branch), and PR #55778 (in 2.0.31), configured limits seeded before model transforms: <a href="https://github.com/anomalyco/opencode/blob/production/packages/core/src/config/plugin/provider.ts">https://github.com/anomalyco/opencode/blob/production/packages/core/src/config/plugin/provider.ts</a> · <a href="https://github.com/anomalyco/opencode/pull/55778">https://github.com/anomalyco/opencode/pull/55778</a></li>
+<li id="ref-73">OpenCode 2 docs, Compaction: <a href="https://opencode.ai/v2/docs/compaction">https://opencode.ai/v2/docs/compaction</a></li>
+<li id="ref-74">OpenCode PR #57091, summarize the whole conversation during compaction (in 2.1.0; reserve 15%, at least 16k): <a href="https://github.com/anomalyco/opencode/pull/57091">https://github.com/anomalyco/opencode/pull/57091</a></li>
+<li id="ref-75">OpenCode PR #53685, reject malformed tool arguments (in 2.0.25): <a href="https://github.com/anomalyco/opencode/pull/53685">https://github.com/anomalyco/opencode/pull/53685</a></li>
+<li id="ref-76">OpenCode config schema: <a href="https://opencode.ai/config.json">https://opencode.ai/config.json</a></li>
+<li id="ref-77">OpenCode 2 docs, Agents: <a href="https://opencode.ai/v2/docs/agents">https://opencode.ai/v2/docs/agents</a></li>
+<li id="ref-78">OpenCode 2 docs, MCP servers: <a href="https://opencode.ai/v2/docs/mcp-servers">https://opencode.ai/v2/docs/mcp-servers</a></li>
+<li id="ref-79">Ollama PR 19310, &ldquo;cmd/launch: fix OpenCode v2 launch and config parsing&rdquo; (&ldquo;OpenCode v2 rejects <code>--model</code> on the bare command&rdquo;), in v0.40.12: <a href="https://github.com/ollama/ollama/pull/19310">https://github.com/ollama/ollama/pull/19310</a></li>
 </ol>
 
 <!-- STATE (read by the update process; not shown on the page)
-refreshed: 2026-12-09
+refreshed: 2026-12-10
 [source versions]
-library_checked: 2026-12-09 15:12 UTC
+library_checked: 2026-12-11 03:56 UTC
 opencode_stable: v2.5.0
 ollama_stable: v0.40.21
 aa_index_version: 5.0.2
@@ -821,11 +882,13 @@ new_models_2026-11-19: inkling-2-small cloud-only (AA GS 57.2, TB 81.3); K2 Hori
 new_models_2026-12-04: qwen4:35b-a3b (AA GS5 12.6 at Xhigh only, Ollama default effort high; no TB 2.1 anywhere; 56.4B file incl. 20B n-gram table, 3B active); flint-1.1; medgemma2 health-specific (no AA, no TB); molmo3 no tools, 16k
 new_models_2026-11-27: inkling-2-mini (AA GS5 15.7, no GS; vendor TB 2.1 71.6 in pi, not counted; looped layers counted 3x for KV and 5.4B effective active for speed); hy4 cloud-only
 lfm3: lfm3 (vendor TB 12.9) and lfm3-vl/-audio/-omni have no GS (AA lists LFM3-1.7B and LFM3-VL-2B with Index only); lfm3 and lfm3-vl AA rows and local tags recorded in candidates.json, not ranked
-open_watched_issues: 20232,20319,20209,20230,20169,20173,20175,20022,19900,19886,19866,19792,19829,19854,19947,19439,19273,19268,19191,18754,16279,18131,17426,15880,17362,18840,17778,18649,18390,18354,16383,18053,18530,17882,17562,11991,12203,17197,16992,17957,13820,17602,17638,17656,18269,18275,15445,15315,18468,15670,17568,18861,15573,15719,16686,12751,18421,18658,18659,17765,19057,17347,14986,19549,19529,19493,19694,19650
+open_watched_issues: 20177,20232,20319,20209,20230,20169,20175,20022,19886,19866,19792,19829,19854,19947,19439,19273,19268,19191,18754,16279,18131,17426,15880,17362,18840,17778,18649,18390,18354,16383,18053,18530,17882,17562,11991,12203,17197,16992,17957,13820,17602,17638,17656,18269,18275,15445,15315,18468,15670,17568,18861,15573,15719,16686,12751,18421,18658,18659,17765,19057,17347,14986,19549,19529,19493,19694,19650
 homebrew_watch: also re-check github.com/Homebrew/homebrew-core/issues/329058 (Homebrew 0.40.19_1+ bottles lack llama_ollama_compat)
+third_party_rules: (user decisions 2026-12-10) third-party Terminus 2 TB 2.1 counts, flagged (third-party) (tb_source in candidates.json; qwen4 61.8 from ISTA-DASLab); experimental third-party quantized builds table per tier (candidates.json variants, variants_note); host-backed n-gram tables left out of fit and speed except MLX load_check_full until Ollama ships PR 19667 (#20177)
+fixed_unreleased: 20216 (PR 20261), 20173 and 19900 (PR 20280), 20177 (PR 19667): drop cautions once the Stack's Ollama release includes them
 watched_note: open_watched_issues includes unverified tool-call reports tracked for confirmation only (not shown in the report; see candidates.json tool_call_note)
 fleet_sha256: 3204c373cf09e4896f6290db09d8ac30a3ac95797f3ed910db649f1a7d860088
-candidates_sha256: a32c8519f62aab715a842b9bec44a719b8b8c37e2497e3014a63a70b3c2a04f0
+candidates_sha256: ddea83c1782f99c0a0e0dfbbc3fe5ff0678f37ec8d882a7917359cfc3bfda3fc
 [picks]
 Mac M1 8 GB | general | 1 | qwen3:4b-thinking-2507-q4_K_M | GS 16.6
 Mac M1 8 GB | general | 2 | granite4.2:3b-q4_K_M | GS 12.5
@@ -862,17 +925,17 @@ Mac 32-36 GB | coding | 1 | ornith-1.5:35b | TB 67.8 vendor
 Mac 32-36 GB | coding | 2 | flint-1.1:40b-a2b-nvfp4 | TB 64.5 vendor
 Mac 32-36 GB | coding | 3 | ornith:35b-q4_K_M | TB 64.2 vendor
 Mac 32-36 GB | coding | 4 | qwen3.8:27b-nvfp4 | TB 65.2
-Mac 32-36 GB | coding | 5 | qwen3.6:27b-q4_K_M | TB 60.7
+Mac 32-36 GB | coding | 5 | qwen4:35b-a3b-q4_K_M | TB 61.8 third-party
 Mac 48-96 GB | general | 1 | inkling-2-mini:26b-a5b-nvfp4 | GS5 15.7
-Mac 48-96 GB | general | 2 | muse-glimmer:30b-nvfp4 | GS5 9.4
-Mac 48-96 GB | general | 3 | qwen3.8:27b-nvfp4 | GS5 8.7
-Mac 48-96 GB | general | 4 | qwen3.6:35b-a3b-nvfp4 | GS5 6.8
-Mac 48-96 GB | general | 5 | gemma4:31b-nvfp4 | GS5 6.8
+Mac 48-96 GB | general | 2 | qwen4:35b-a3b-q4_K_M | GS5 12.6
+Mac 48-96 GB | general | 3 | muse-glimmer:30b-nvfp4 | GS5 9.4
+Mac 48-96 GB | general | 4 | qwen3.8:27b-nvfp4 | GS5 8.7
+Mac 48-96 GB | general | 5 | qwen3.6:35b-a3b-nvfp4 | GS5 6.8
 Mac 48-96 GB | coding | 1 | ornith-1.5:35b | TB 67.8 vendor
 Mac 48-96 GB | coding | 2 | flint-1.1:40b-a2b-nvfp4 | TB 64.5 vendor
 Mac 48-96 GB | coding | 3 | ornith:35b-q4_K_M | TB 64.2 vendor
 Mac 48-96 GB | coding | 4 | qwen3.8:27b-nvfp4 | TB 65.2
-Mac 48-96 GB | coding | 5 | qwen3.6:27b-nvfp4 | TB 60.7
+Mac 48-96 GB | coding | 5 | qwen4:35b-a3b-q4_K_M | TB 61.8 third-party
 Mac 128 GB | general | 1 | qwen3.8-flash-next:125b-a6b-nvfp4 | GS5 16.1
 Mac 128 GB | general | 2 | inkling-2-mini:26b-a5b-nvfp4 | GS5 15.7
 Mac 128 GB | general | 3 | qwen4:35b-a3b-nvfp4 | GS5 12.6
@@ -905,8 +968,8 @@ Pro Max 16 Plus, 8-16 GB GPU | general | 5 | qwen3.5:9b-q4_K_M | GS 33.3
 Pro Max 16 Plus, 8-16 GB GPU | coding | 1 | ornith-1.5:35b | TB 67.8 vendor
 Pro Max 16 Plus, 8-16 GB GPU | coding | 2 | flint-1.1:40b-a2b-q4_K_M | TB 64.5 vendor
 Pro Max 16 Plus, 8-16 GB GPU | coding | 3 | ornith:35b-q4_K_M | TB 64.2 vendor
-Pro Max 16 Plus, 8-16 GB GPU | coding | 4 | flint:40b-a2b-gguf-nvfp4 | TB 53.7 vendor
-Pro Max 16 Plus, 8-16 GB GPU | coding | 5 | qwen3.6:35b-a3b-q4_K_M | TB 44.9
+Pro Max 16 Plus, 8-16 GB GPU | coding | 4 | qwen4:35b-a3b-q4_K_M | TB 61.8 third-party
+Pro Max 16 Plus, 8-16 GB GPU | coding | 5 | flint:40b-a2b-gguf-nvfp4 | TB 53.7 vendor
 Pro Max 16 Plus, 24 GB GPU | general | 1 | inkling-2-mini:26b-a5b-iq4_NL | GS5 15.7
 Pro Max 16 Plus, 24 GB GPU | general | 2 | qwen4:35b-a3b-q4_K_M | GS5 12.6
 Pro Max 16 Plus, 24 GB GPU | general | 3 | muse-glimmer:30b-q4_K_M | GS5 9.4
@@ -916,5 +979,5 @@ Pro Max 16 Plus, 24 GB GPU | coding | 1 | ornith-1.5:35b | TB 67.8 vendor
 Pro Max 16 Plus, 24 GB GPU | coding | 2 | ornith:35b-q4_K_M | TB 64.2 vendor
 Pro Max 16 Plus, 24 GB GPU | coding | 3 | flint-1.1:40b-a2b-q4_K_M | TB 64.5 vendor
 Pro Max 16 Plus, 24 GB GPU | coding | 4 | qwen3.8:27b-q4_K_M | TB 65.2
-Pro Max 16 Plus, 24 GB GPU | coding | 5 | qwen3.6:27b-q4_K_M | TB 60.7
+Pro Max 16 Plus, 24 GB GPU | coding | 5 | qwen4:35b-a3b-q4_K_M | TB 61.8 third-party
 END STATE -->

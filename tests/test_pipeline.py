@@ -122,6 +122,17 @@ class RankingTests(unittest.TestCase):
         # 1-point tolerance: 21.0 and 20.5 swap for speed (m4 is smaller than m5); 16.0 stays below.
         self.assertEqual([row["tag"] for row in rows][:2], ["m4:q4", "m5:q4"])
 
+    def test_third_party_score_needs_aa_harness_and_is_flagged(self):
+        m = {"name": "tp", "total": 4, "active": None, "gs": None, "gs5": 12.0, "tb": 50.0,
+             "score_source": "AA (2026-12-10)", "tb_source": "third-party", "tb_harness": "terminus-2",
+             "tag_tb": {}, "flag": False, "tags": {"tp:q4": {"format": "gguf", "size_gb": 2, "kv64k_gb": 0}}}
+        fleet = {"tiers": {"Mac 16 GB": {}},
+                 "machines": [{"name": "mac", "memory_gb": [16], "bandwidth_gbs": 400, "tiers": {16: "Mac 16 GB"}}]}
+        row = ranking.rank(fleet, [m], "Mac 16 GB", "coding")[0]
+        self.assertTrue(row["third_party"])
+        self.assertFalse(row["vendor"])
+        self.assertFalse(ranking.rank(fleet, [{**m, "tb_harness": "unstated"}], "Mac 16 GB", "coding"))
+
     def test_coding_floor_and_fast_fallback(self):
         machines = [{"name": "low", "memory_gb": [16], "bandwidth_gbs": 100,
                      "tiers": {16: "Mac 16 GB"}}]
@@ -166,6 +177,19 @@ class ContextTests(unittest.TestCase):
         tag = {"kv64k_gb": 8}
         self.assertEqual(ranking.bandwidth(machine, 17, tag, "general"), 896)
         self.assertEqual(ranking.bandwidth(machine, 17, tag, "coding"), 100)
+
+    def test_host_backed_table_is_not_gpu_memory_unless_load_check_counts_it(self):
+        model = {"name": "ple", "total": 50, "active": 3, "table_params": 20, "gs": 20.0, "tb": None,
+                 "score_source": "AA", "tag_tb": {}, "flag": False,
+                 "tags": {"ple:q4": {"format": "gguf", "size_gb": 36, "kv64k_gb": 1, "host_table_gb": 12}}}
+        # 36 GB file, 24 GB without the table: fits 48 GB - 16 GB only when the table is left out.
+        fleet = self.fleet(48)
+        self.assertTrue(ranking.rank(fleet, [model], "Mac test", "general"))
+        mlx = {**model, "tags": {"ple:nvfp4": {"format": "mlx", "size_gb": 36, "kv64k_gb": 1,
+                                               "host_table_gb": 12, "load_check_full": True}}}
+        self.assertFalse(ranking.rank(fleet, [mlx], "Mac test", "general"))
+        # Bytes read per token leave the table out: (36 - 12) x 3 / (50 - 20) = 2.4 GB.
+        self.assertAlmostEqual(ranking.tag_speed(model, model["tags"]["ple:q4"], 400), 0.6 * 400 / 2.4)
 
     def test_looped_layers_hold_context_per_visit(self):
         import gguf_kv

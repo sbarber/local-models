@@ -278,17 +278,21 @@
         "qwen3.8-flash-next:125b-a6b-q4_K_M": {
           "size_gb": 120.0,
           "format": "gguf",
-          "kv64k_gb": 1.61
+          "kv64k_gb": 1.61,
+          "host_table_gb": 35.2
         },
         "qwen3.8-flash-next:125b-a6b-nvfp4": {
           "size_gb": 104.852,
           "format": "mlx",
-          "kv64k_gb": 1.61
+          "kv64k_gb": 1.61,
+          "host_table_gb": 28.8,
+          "load_check_full": true
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Qwen3.8-Flash-Next"
+      "aa_name": "Qwen3.8-Flash-Next",
+      "table_params": 51
     },
     {
       "name": "gemma4:e2b",
@@ -1469,23 +1473,30 @@
       "active": 3,
       "gs": null,
       "gs5": 12.6,
-      "tb": null,
+      "tb": 61.8,
       "flag": false,
       "tags": {
         "qwen4:35b-a3b-q4_K_M": {
           "size_gb": 37.0,
           "format": "gguf",
-          "kv64k_gb": 1.34
+          "kv64k_gb": 1.34,
+          "host_table_gb": 14.08
         },
         "qwen4:35b-a3b-nvfp4": {
           "size_gb": 35.89,
           "format": "mlx",
-          "kv64k_gb": 1.34
+          "kv64k_gb": 1.34,
+          "host_table_gb": 11.52,
+          "load_check_full": true
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-12-04)",
-      "aa_name": "Qwen4 35B A3B (Xhigh)"
+      "aa_name": "Qwen4 35B A3B (Xhigh)",
+      "tb_source": "third-party",
+      "tb_harness": "terminus-2",
+      "tb_ref": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "table_params": 20.48
     },
     {
       "name": "flint-1.1:40b",
@@ -1514,11 +1525,57 @@
     }
   ],
   "kv_note": "kv64k_gb: f16 K+V at 65536 tokens from the GGUF header of the model's GGUF tag (attention layers only; sliding layers hold the window). MLX tags use the same value. glm-4.7-flash uses MLA, so its figure overstates. qwen3-next has no full_attention_interval key; llama.cpp defaults it to 4 (src/models/qwen3next.cpp), so 12 of 48 layers hold context. inkling-2-mini: layers 6-17 run three times per token (GGUF loop.start/end/count) and Ollama keeps a separate cache for each layer visit (v0.40.19 mlxrunner/model/inkling2/model.go, NewCaches), so gguf_kv.py counts those layers three times: 8 global-attention visits at 64k plus 40 sliding visits (window 1024). qwen4:35b-a3b: 10 of 40 layers are Qwen Sparse Attention (full_attention_interval 4; the 41st block is the MTP layer); GGUF attention.compress_ratios 4 on those layers may shrink the cache further, not counted (overstates).",
-  "params_note": "qwen3.8-flash-next: 125B MoE parameters plus a 51B n-gram embedding table (Ollama library page); total counts all 176B in the file, 6B active. flint: 39.8B total, ~2.5B active incl. output head (Hugging Face card). ornith-1.5:122b: 10B active is inferred from its config (same layout as Qwen3.5-122B-A10B: 48 layers, 256 experts, 8 routed); the card gives no active count. nemotron-3-nano:30b and nemotron3:33b: from the tag/AA names. nemotron-3.5-bolt:74b: 74B total, 9B active (NVIDIA card and Ollama page). minicpm-v4.6: SigLIP2-400M vision encoder plus Qwen3.5-0.8B LLM (OpenBMB card); tool support from its GGUF chat template (no renderer or parser in the registry config). mimo-v2.6:9b: fine-tune of Qwen3.5-9B (Xiaomi card), MIT; parser qwen3.5, renderer mimo-v2.6. ripple-preview:65b: 65B dense (Ricursive card), Apache 2.0; parser and renderer ripple; MLX tag ships num_ctx 16384. inkling-2-mini: 26.4B total, 3.4B active per pass; 12 of 24 layers run three times, which the Thinking Machines card counts as 5.4B effective active (also the Ollama page's figure), used here as the per-token read. qwen4:35b-a3b: 35B MoE with 3B active plus a 20B n-gram embedding table and a 2B MTP layer (Qwen card); total = 56.4B, the GGUF model_type, so speed counts the whole file like qwen3.8-flash-next. flint-1.1: same base as flint (39.8B, ~2.5B active incl. output head; Recursive card).",
+  "params_note": "qwen3.8-flash-next: 125B MoE parameters plus a 51B n-gram embedding table (Ollama library page); total counts all 176B in the file, 6B active; speed leaves the 51B table out (table_params, host_table_gb). flint: 39.8B total, ~2.5B active incl. output head (Hugging Face card). ornith-1.5:122b: 10B active is inferred from its config (same layout as Qwen3.5-122B-A10B: 48 layers, 256 experts, 8 routed); the card gives no active count. nemotron-3-nano:30b and nemotron3:33b: from the tag/AA names. nemotron-3.5-bolt:74b: 74B total, 9B active (NVIDIA card and Ollama page). minicpm-v4.6: SigLIP2-400M vision encoder plus Qwen3.5-0.8B LLM (OpenBMB card); tool support from its GGUF chat template (no renderer or parser in the registry config). mimo-v2.6:9b: fine-tune of Qwen3.5-9B (Xiaomi card), MIT; parser qwen3.5, renderer mimo-v2.6. ripple-preview:65b: 65B dense (Ricursive card), Apache 2.0; parser and renderer ripple; MLX tag ships num_ctx 16384. inkling-2-mini: 26.4B total, 3.4B active per pass; 12 of 24 layers run three times, which the Thinking Machines card counts as 5.4B effective active (also the Ollama page's figure), used here as the per-token read. qwen4:35b-a3b: 35B MoE with 3B active plus a 20B n-gram embedding table and a 2B MTP layer (Qwen card); total = 56.4B, the GGUF model_type; speed leaves the 20.48B table out (table_params, host_table_gb). flint-1.1: same base as flint (39.8B, ~2.5B active incl. output head; Recursive card).",
   "tag_flag_note": "flint GGUF tags (40b-a2b-q4_1, 40b-a2b-gguf-nvfp4) require Ollama 0.40.9, stable since 2026-10-22; Recursive's NVFP4 score (TB 53.7) applies to 40b-a2b-gguf-nvfp4 only. flint is not flagged: open #19191 (integer tool arguments from history re-emitted as float strings) is in the flint renderer, not the parser, so Ranking rule 3 doesn't apply; the report cautions instead. A tag with \"mac\": false is skipped on Mac tiers. flint:40b-a2b-gguf-nvfp4 runs on Macs: llama.cpp added Metal NVFP4 support in PR 32825 (merged 2026-11-23), included in b12734, the version pinned by Ollama 0.40.19 (LLAMA_CPP_VERSION); earlier pins (b11803, b11845, b12177) declined NVFP4 on Metal. nemotron-3.5-bolt:74b-a9b-iq2 is NVIDIA's quantization-aware IQ2_XXS release (the only local 74B build); Ollama's page says Apple Silicon/Metal isn't supported for 74B-A9B, so \"mac\": false. Its TB 51.0 is NVIDIA's score for this build (card); its GS 39.7 is AA's, whose model page links the BF16 weights.",
   "arena_note": "arena: LMArena text leaderboard with style control, category overall, published 2026-11-22 (huggingface.co/datasets/lmarena-ai/leaderboard-dataset, config text_style_control, split latest). Shown beside GS, not used in it (user decision 2026-11-04). Mapped by exact model; ci = half the 95% interval.",
-  "tb_harness_note": "tb_harness: harness behind a vendor Terminal-Bench 2.1 score. Only terminus-2 (AA's harness) counts (user decision 2026-11-04). Ornith 1.0/1.5 9B and 35B: Terminus-2 rows on ornith.ai/ornith_1_5.html. Flint: card says Terminal-Bench uses Terminus 2. nemotron-3.5-super: NeMo Gym recipe nemotron_recipes/super-3.5/terminal-bench-2.1.yaml uses the Terminus-2 agent. nemotron-3.5-bolt:74b: card names no harness and NeMo Gym has no Bolt recipe. ornith-1.5:122b: card footnote describes only the Claude Code setup. lfm3: Liquid ran it with OpenCode. mimo-v2.6:9b: Xiaomi's card and MiMo-V2.6 technical report give TB 2.1 37.1 (avg@1) without naming the harness. ripple-preview:65b: Ricursive's card lists 80.5 in its 'Terminal-Bench 2.1 (Terminus 2)' row (BF16). inkling-2-mini: the Thinking Machines card reports Terminal-Bench 2.1 71.6 run in pi v0.83.0, not Terminus 2. flint-1.1: card says Terminal-Bench 2.1 uses Terminus 2, BF16, mean pass@1 over 5 attempts; no per-quantization TB. qwen4:35b-a3b: card publishes no Terminal-Bench 2.1 (only AA's TB 4.1 21.2), so no coding score.",
-  "tool_call_note": "flag: true only for a tool-call bug an Ollama member/owner/collaborator has confirmed (reproduced, acknowledged, or own fix PR linked); such a model is excluded from coding. Unverified reports are not mentioned in the report (user decision 2026-11-04). As of 2026-12-09 none is confirmed. Unverified open tool-call reports tracked for confirmation: qwen3.5/qwen3-coder parsers (and qwen4, which maps to Qwen35Parser in v0.40.21 model/parsers/parsers.go; reported on qwen4:35b-a3b-q4_K_M) reject tool calls whose arguments contain U+0000 #20319 (outside fix PR #20320); qwen3.5 parser returns a tool-call example from thinking as a call when it spans chunks #20169 (outside draft PR #20172 adds a regression test; the parser change is in outside PR #19705); qwen4 parser returns a whole reply as thinking when the model omits </think> #20230 (collaborator rick-github attributes it to the model; not a tool-call report); gemma4 parser drops `call:name({})` tool calls #20022 (outside fix PR #20025); muse-glimmer glimmer parser error mid-stream ends /v1/chat/completions stream without finish_reason #19792 (outside fix PRs #19795 #19797); built-in parsers (qwen3.5, qwen3-coder, glm-4.7) consume call-shaped output when no tools are declared #19854; qwen3.5 parser ends thinking early on a literal close tag #19829 (thinking, not tool calls); /v1/messages tool_result without tool name #19947; qwen3.5 parser #16383 #19694 (qwen3.5/qwen3-coder parsers corrupt `<Name=value>` text in arguments; outside fix PR #19705); mimo-v2.6 via qwen3.5 parser, JSON arguments inside <function> dropped #19650 (outside fix PR #19651); gemma4 #19549 #18649 #18390 #18354 #17882 #19273 #18275 #15445 #15315 #18468 #15670 #17568 #18861 #15573 #15719 #17562; ornith #16992 #17957; cohere #18053; qwen3-coder #18530 #16686 #12751 #18421; glm-4.7 #13820 #18658 #18659; gpt-oss #11991 #12203 #17638; laguna #17602; MLX #16279; qwen3.8 #17765 #18840; qwen3 Go template tool rendering #19529 (collaborator suggests removing the Go template as a workaround; no bug acknowledged); GGUF chat-template models, tool call cut by num_predict returns 500 #19493; Windows #19439; bolt Metal #19057; q8_0 KV ROCm #17347; qwen3.5 /api/generate #14986. Previously flagged: qwen3.5:0.8b, qwen3.5:2b, qwen3.5:4b, qwen3.5:9b, qwen3.5:27b, qwen3.5:35b-a3b, qwen3.5:122b-a10b, qwen3.6:27b, qwen3.6:35b-a3b, qwen3.8:27b, qwen3.8-flash-next, gemma4:e2b, gemma4:e4b, gemma4:12b, gemma4:26b-a4b, gemma4:31b, north-mini-code-1.0, ornith:9b, ornith:35b, gpt-oss:120b, gpt-oss:20b, qwen3-coder-next, glm-4.7-flash, ornith-1.5:122b. Flint #19191 is confirmed (collaborator dhiltgen's PR 19252) but is a renderer bug, so it's a caution, not an exclusion. #19353 (qwen3.8:27b-mlx no tool call after preamble) closed 2026-11-05: collaborator attributed it to the prompt. #19524 (qwen2.5-coder/qwen3 native tool calling) closed 2026-11-16: collaborator called qwen2.5-coder a weak tool user; no bug acknowledged. #20079 (inkling2 \"__\" tool names) closed 2026-12 as not planned: collaborator could not reproduce. #19792 (glimmer stream errors) still open; PR #20105 (milennalim, CONTRIBUTOR, merged 2026-12-02, listed in the 0.40.20 notes) adds SSE error frames for stream failures; not a maintainer confirmation of a parser bug.",
+  "tb_harness_note": "tb_harness: harness behind a vendor Terminal-Bench 2.1 score. Only terminus-2 (AA's harness) counts (user decision 2026-11-04). Ornith 1.0/1.5 9B and 35B: Terminus-2 rows on ornith.ai/ornith_1_5.html. Flint: card says Terminal-Bench uses Terminus 2. nemotron-3.5-super: NeMo Gym recipe nemotron_recipes/super-3.5/terminal-bench-2.1.yaml uses the Terminus-2 agent. nemotron-3.5-bolt:74b: card names no harness and NeMo Gym has no Bolt recipe. ornith-1.5:122b: card footnote describes only the Claude Code setup. lfm3: Liquid ran it with OpenCode. mimo-v2.6:9b: Xiaomi's card and MiMo-V2.6 technical report give TB 2.1 37.1 (avg@1) without naming the harness. ripple-preview:65b: Ricursive's card lists 80.5 in its 'Terminal-Bench 2.1 (Terminus 2)' row (BF16). inkling-2-mini: the Thinking Machines card reports Terminal-Bench 2.1 71.6 run in pi v0.83.0, not Terminus 2. flint-1.1: card says Terminal-Bench 2.1 uses Terminus 2, BF16, mean pass@1 over 5 attempts; no per-quantization TB. qwen4:35b-a3b: Qwen's card publishes no Terminal-Bench 2.1; tb 61.8 is third-party (tb_source): ISTA-DASLab's GSQ-RCO card measured the BF16 base on Terminal-Bench 2.1 (89 tasks, Terminus-2, official timeouts, one seed, reasoning effort xhigh). Third-party Terminus 2 scores count, flagged, since 2026-12-10 (user decision).",
+  "tool_call_note": "flag: true only for a tool-call bug an Ollama member/owner/collaborator has confirmed (reproduced, acknowledged, or own fix PR linked); such a model is excluded from coding. Unverified reports are not mentioned in the report (user decision 2026-11-04). As of 2026-12-10 none is confirmed. Unverified open tool-call reports tracked for confirmation: qwen3.5/qwen3-coder parsers (and qwen4, which maps to Qwen35Parser in v0.40.21 model/parsers/parsers.go; reported on qwen4:35b-a3b-q4_K_M) reject tool calls whose arguments contain U+0000 #20319 (outside fix PR #20320); qwen3.5 parser returns a tool-call example from thinking as a call when it spans chunks #20169 (outside draft PR #20172 adds a regression test; the parser change is in outside PR #19705); qwen4 parser returns a whole reply as thinking when the model omits </think> #20230 (collaborator rick-github attributes it to the model; not a tool-call report); gemma4 parser drops `call:name({})` tool calls #20022 (outside fix PR #20025); muse-glimmer glimmer parser error mid-stream ends /v1/chat/completions stream without finish_reason #19792 (outside fix PRs #19795 #19797); built-in parsers (qwen3.5, qwen3-coder, glm-4.7) consume call-shaped output when no tools are declared #19854; qwen3.5 parser ends thinking early on a literal close tag #19829 (thinking, not tool calls); /v1/messages tool_result without tool name #19947; qwen3.5 parser #16383 #19694 (qwen3.5/qwen3-coder parsers corrupt `<Name=value>` text in arguments; outside fix PR #19705); mimo-v2.6 via qwen3.5 parser, JSON arguments inside <function> dropped #19650 (outside fix PR #19651); gemma4 #19549 #18649 #18390 #18354 #17882 #19273 #18275 #15445 #15315 #18468 #15670 #17568 #18861 #15573 #15719 #17562; ornith #16992 #17957; cohere #18053; qwen3-coder #18530 #16686 #12751 #18421; glm-4.7 #13820 #18658 #18659; gpt-oss #11991 #12203 #17638; laguna #17602; MLX #16279; qwen3.8 #17765 #18840; qwen3 Go template tool rendering #19529 (collaborator suggests removing the Go template as a workaround; no bug acknowledged); GGUF chat-template models, tool call cut by num_predict returns 500 #19493; Windows #19439; bolt Metal #19057; q8_0 KV ROCm #17347; qwen3.5 /api/generate #14986. Previously flagged: qwen3.5:0.8b, qwen3.5:2b, qwen3.5:4b, qwen3.5:9b, qwen3.5:27b, qwen3.5:35b-a3b, qwen3.5:122b-a10b, qwen3.6:27b, qwen3.6:35b-a3b, qwen3.8:27b, qwen3.8-flash-next, gemma4:e2b, gemma4:e4b, gemma4:12b, gemma4:26b-a4b, gemma4:31b, north-mini-code-1.0, ornith:9b, ornith:35b, gpt-oss:120b, gpt-oss:20b, qwen3-coder-next, glm-4.7-flash, ornith-1.5:122b. Flint #19191 is confirmed (collaborator dhiltgen's PR 19252) but is a renderer bug, so it's a caution, not an exclusion. #19353 (qwen3.8:27b-mlx no tool call after preamble) closed 2026-11-05: collaborator attributed it to the prompt. #19524 (qwen2.5-coder/qwen3 native tool calling) closed 2026-11-16: collaborator called qwen2.5-coder a weak tool user; no bug acknowledged. #20079 (inkling2 \"__\" tool names) closed 2026-12 as not planned: collaborator could not reproduce. #19792 (glimmer stream errors) still open; PR #20105 (milennalim, CONTRIBUTOR, merged 2026-12-02, listed in the 0.40.20 notes) adds SSE error frames for stream failures; not a maintainer confirmation of a parser bug.",
   "gs5_note": "gs5: AA HLE-Diamond 10 + GDP.pdf all-pass 5 (scripts/aa.py GS5_WEIGHTS), null when either is missing or HLE-Diamond <= 6.0 (GS5_HLE_D_FLOOR). A tier's General table uses GS5 when at least 5 models that pass its filter have one (ranking.py GS5_SWITCH), else GS (the user's call, 2026-11-27). No vendor fallback.",
-  "models_note_effort": "qwen4:35b-a3b: AA has only the Xhigh row; Ollama's qwen4 renderer defaults to high (v0.40.21 model/renderers/qwen4.go); single-row rule applies."
+  "models_note_effort": "qwen4:35b-a3b: AA has only the Xhigh row; Ollama's qwen4 renderer defaults to high (v0.40.21 model/renderers/qwen4.go); single-row rule applies.",
+  "host_table_note": "host_table_gb: size of a tag's n-gram (PLE) table, kept off the GPU and read a few rows per token: llama.cpp b12973 qwen4exp marks per_layer_token_embd lazy/CPU (input layer, mmap); Ollama v0.40.21 MLX runner maps it from disk (mlxrunner/model/qwen4_exp/ple_host.go openHostPLETables, SkippedTensorNames; PR 18078 for Flash Next). Sizes from manifests (MLX table shard layers: qwen4 11.52 GB, Flash Next 28.80 GB) and GGUF tensor infos (Q5_0: qwen4 14.08 GB, Flash Next 35.20 GB). table_params: qwen4 160,003,584 x 128 = 20.48B (ISTA-DASLab card); Flash Next 51B (Ollama page). Fit counts size - host_table_gb + KV; speed reads (size - table) x active/(total - table_params). load_check_full: Ollama 0.40.21 MLX load check (mlxrunner/client.go NewClient) still sums every layer incl. the table and refuses (#20177); fixed on main by PR 19667 (dhiltgen, merged 2026-12-08), not in a stable release; drop the flag when the Stack's Ollama includes it.",
+  "variants": [
+    {
+      "name": "fabricaai/qwen4-gsq:iq3_s-bf16",
+      "base": "qwen4:35b-a3b",
+      "quant": "GSQ-RCO IQ3_S (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU)",
+      "quantizer": "ISTA-DASLab",
+      "total": 56.4,
+      "active": 3,
+      "table_params": 20.48,
+      "tags": {
+        "fabricaai/qwen4-gsq:iq3_s-bf16": {
+          "size_gb": 58.0,
+          "format": "gguf",
+          "kv64k_gb": 1.34,
+          "host_table_gb": 40.96
+        }
+      },
+      "parser": "qwen4",
+      "results": "Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average",
+      "effort": "xhigh",
+      "card": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "provenance": "one merged file: tensor table equals ISTA's IQ3_S file 1 of 2 plus its BF16 n-gram table; sampled bytes equal; carries ISTA's pre-2026-12-07 MTP layer (speculative decoding only); no whole-file hash match (merged)"
+    },
+    {
+      "name": "slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest",
+      "base": "inkling-2-mini",
+      "quant": "GSQ-RCO Q2_K_XL (3.0 bits)",
+      "quantizer": "ISTA-DASLab",
+      "total": 26.4,
+      "active": 5.4,
+      "tags": {
+        "slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest": {
+          "size_gb": 9.8,
+          "format": "gguf",
+          "kv64k_gb": 2.32
+        }
+      },
+      "parser": "inkling2",
+      "results": "98.0% of the full model's AIME25, GPQA-Diamond and LiveCodeBench average; no Terminal-Bench score",
+      "effort": "xhigh",
+      "card": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "provenance": "model layer sha256 equals ISTA's Inkling-2-Mini-GSQ-RCO-Q2_K_XL.gguf; ships num_ctx 28672"
+    }
+  ],
+  "variants_note": "Third-party quantized builds shown in a separate experimental table per tier (user decision 2026-12-10): on ollama.com (any namespace), a straight quantization of a candidate (no fine-tunes, abliterated, pruned 'Coder' builds), Ollama tool support (parser/renderer or tool-handling template), the upload's weights shown identical to the quantizer's published file (layer sha256, or tensor table + sampled bytes for merged files), and the quantizer's card states benchmarks measured on that build with run counts, reasoning effort and a re-measured full model. Not ranked against the main picks. Left out 2026-12-10: incu6us/qwen3.8-gsq:27b-iq3_s and sparksammy/ISTA-DASLab_Qwen3.8-27B-GSQ-RCO-GGUF:IQ3_XXS (exact ISTA files, but ISTA's Qwen3.8-27B card states no run counts or effort); logicbeat/qwen3.8-27B_GSQ_RCO (file rewritten, different template); aiconjured/qwen3.8-flash-next-gsq-rco-gguf-mtp (main file not the measured one: Q2_0 tensors converted to F16, bundled MTP draft). Inventory: /tmp research 2026-12-10 (124 community models checked against 83 ISTA files)."
 }

@@ -6,6 +6,7 @@ Usage: python3 scripts/report.py --check   # read-only; fails on stale/inconsist
 """
 
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -51,19 +52,23 @@ def renumber(source):
     return body + split + refs[:start] + listing + refs[end:]
 
 
+sections_text = {}
+
+
 def tables(source):
     """Read rank/score/speed rows from the human-authored Markdown tables."""
     sections = {}
     for heading in TIER.finditer(source):
         end = source.find("\n---", heading.end())
         text = source[heading.end():end if end >= 0 else len(source)]
+        sections_text[heading.group(1)] = text
         sections[heading.group(1)] = {}
         for use, title in (("general", "**General use**"), ("coding", "**Agentic coding**")):
             if title not in text:
                 raise ValueError(f"Missing {use} table in {heading.group(1)}")
             table = text.split(title, 1)[1].split("\n\n", 2)[1]
             sections[heading.group(1)][use] = [
-                (int(n), tag, kind, float(score), "vendor" in rest, "⚠" in rest, speed.strip(),
+                (int(n), tag, kind, float(score), "vendor" in rest, "third-party" in rest, "⚠" in rest, speed.strip(),
                  arena.strip() if arena else None)
                 for n, tag, kind, score, rest, speed, arena in ROW.findall(table)
             ]
@@ -102,15 +107,27 @@ def validate(source):
             if len(actual) != len(expected):
                 raise ValueError(f"{tier} {use}: expected {len(expected)} picks, found {len(actual)}")
             for i, (row, pick) in enumerate(zip(actual, expected), 1):
-                n, tag, kind, score, vendor, flag, display_speed, arena = row
-                if (n, tag, kind, score, vendor, flag, display_speed, arena) != (
+                n, tag, kind, score, vendor, third_party, flag, display_speed, arena = row
+                if (n, tag, kind, score, vendor, third_party, flag, display_speed, arena) != (
                     i, pick["tag"], pick["kind"], pick["score"],
-                    pick["vendor"], pick["flag"], ranking.formatted_speed(pick),
+                    pick["vendor"], pick.get("third_party", False), pick["flag"], ranking.formatted_speed(pick),
                     ranking.formatted_arena(pick) if use == "general" else None
                 ):
                     raise ValueError(f"{tier} {use} #{i}: table differs from ranking; got {row}, expected {pick}")
-                suffix = (" vendor" if vendor else "") + (" flag" if flag else "")
+                suffix = (" vendor" if vendor else "") + (" third-party" if third_party else "") + (" flag" if flag else "")
                 lines.append(f"{tier} | {use} | {i} | {tag} | {kind} {score:.1f}{suffix}")
+    variants = json.loads((ROOT / "candidates.json").read_text()).get("variants", [])
+    for tier in fleet["tiers"]:
+        key = next(key for key in headings if key.endswith(tier_id(tier)))
+        text = sections_text[key]
+        expected = [ranking.formatted_variant(row) for row in ranking.variant_rows(fleet, variants, tier)]
+        title = "**Third-party quantized builds (experimental)**"
+        actual = []
+        if title in text:
+            block = text.split(title, 1)[1].split("\n\n", 2)[1]
+            actual = [line for line in block.splitlines() if line.startswith("| `")]
+        if actual != expected:
+            raise ValueError(f"{tier}: third-party builds table differs; expected {expected}, got {actual}")
     prefix, existing = match.group(0).split("[picks]\n", 1)
     for label, path in (("fleet_sha256", "machines.yaml"), ("candidates_sha256", "candidates.json")):
         entry = f"{label}: {content_hash(ROOT / path)}"

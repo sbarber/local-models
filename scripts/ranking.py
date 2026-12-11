@@ -61,6 +61,24 @@ def speed(model, size, bw):
     return 0.6 * bw / read_gb
 
 
+# Host-backed n-gram tables (2026-12-10; Qwen4, Qwen3.8-Flash-Next): llama.cpp keeps the table
+# memory-mapped on the CPU and reads a few rows per token, and Ollama's MLX runner maps it from
+# disk (mlxrunner/model/qwen4_exp/ple_host.go). So the table is neither GPU memory nor bytes read
+# per token. Exception: Ollama 0.40.21's MLX load check still adds it up and refuses loads that
+# don't fit with it (#20177; fixed by PR 19667, not in a release), marked "load_check_full".
+def fit_size(tag):
+    size = tag_size(tag)
+    return size if tag.get("load_check_full") else size - tag.get("host_table_gb", 0)
+
+
+def tag_speed(model, tag, bw):
+    table = tag.get("host_table_gb", 0)
+    if not table:
+        return speed(model, tag_size(tag), bw)
+    body = {**model, "total": model["total"] - model["table_params"]}
+    return speed(body, tag_size(tag) - table, bw)
+
+
 def context_budget(tier, machine, memory, tag, size):
     """Memory for weights + context, assuming the Mac GPU limit is raised."""
     if tier.startswith("Mac"):
@@ -102,13 +120,13 @@ def choose_tag(model, tier, machines, use):
             continue
         if mac and tag.get("mac") is False:  # e.g. nemotron-3.5-bolt:74b, which Ollama doesn't support on Apple silicon
             continue
-        size = tag_size(tag)
+        size = fit_size(tag)
         if not all(fits(tier, machine, memory, tag, size, use) for machine, memory in machines):
             continue
-        speeds = [speed(model, size, bandwidth(machine, size, tag, use)) for machine, _ in machines]
+        speeds = [tag_speed(model, tag, bandwidth(machine, size, tag, use)) for machine, _ in machines]
         if max(speeds) < 15:
             continue
-        maximum = max(speed(model, size, bandwidth(machine, size, tag, use, high=True)) for machine, _ in machines)
+        maximum = max(tag_speed(model, tag, bandwidth(machine, size, tag, use, high=True)) for machine, _ in machines)
         options.append((name, tag, size, speeds, maximum))
     if not options:
         return None
@@ -136,12 +154,19 @@ def choose_tag(model, tier, machines, use):
 
 # Vendor Terminal-Bench 2.1 scores count only when the vendor states AA's harness (Terminus 2);
 # scores from Claude Code, OpenCode or an unstated harness aren't comparable (2026-11-04).
+# Third-party scores (a credible tester other than the vendor or AA, e.g. a quantizer's model
+# card) count on the same condition and are flagged "(third-party)" (the user's call, 2026-12-10).
 AA_HARNESS = "terminus-2"
 
 
+def coding_source(model):
+    """Who measured the model's Terminal-Bench score: "AA", "vendor" or "third-party"."""
+    return model.get("tb_source") or ("vendor" if model["score_source"] == "vendor" else "AA")
+
+
 def coding_scores(model):
-    """(model score, per-tag scores) usable for coding; vendor scores need AA's harness."""
-    if model["score_source"] == "vendor" and model.get("tb_harness") != AA_HARNESS:
+    """(model score, per-tag scores) usable for coding; non-AA scores need AA's harness."""
+    if coding_source(model) != "AA" and model.get("tb_harness") != AA_HARNESS:
         return None, {}
     return model["tb"], model["tag_tb"]
 
@@ -185,7 +210,8 @@ def _rank(fleet, candidates, tier, use, key, full=False):
         rows.append({
             "tag": tag, "score": score, "kind": SCORE_LABEL[key], "speed_min": min(speeds), "speed_max": maximum,
             "machine_speeds": speeds, "rank_speed": fastest_speed,
-            "vendor": use == "coding" and (model["score_source"] == "vendor" or tag in model["tag_tb"]),
+            "vendor": use == "coding" and (coding_source(model) == "vendor" or tag in model["tag_tb"]),
+            "third_party": use == "coding" and coding_source(model) == "third-party" and tag not in model["tag_tb"],
             # Tags of one model can use different parsers (e.g. an MLX tag with a parser,
             # a GGUF tag with none), so a tag-level flag overrides the model's.
             "flag": use == "coding" and model.get("tag_flag", {}).get(tag, model["flag"]),
@@ -212,6 +238,33 @@ def _top(rows):
         if fallback:
             top[-1] = fallback
     return top
+
+
+# Third-party quantized builds (the user's call, 2026-12-10): an experimental table per tier, not
+# ranked against the picks. A build is listed where Ollama reports tool support for it, it fits
+# for General use or for coding at 64k on every Machine, and it reaches 15 tok/s on one of them.
+def variant_rows(fleet, variants, tier):
+    machines = machines_for_tier(fleet, tier)
+    rows = []
+    for build in variants:
+        fits = {}
+        for use in ("general", "coding"):
+            result = choose_tag({"tag_tb": {}, **build}, tier, machines, use)
+            if result and (use == "coding" or max_context(tier, machines, result[0][1], result[0][2]) >= MIN_GENERAL_CONTEXT):
+                fits[use] = result[0]
+        if not fits:
+            continue
+        tag, data, size, speeds, maximum = fits.get("coding") or fits["general"]
+        rows.append({"build": build, "tag": tag, "speed_min": min(speeds), "speed_max": maximum,
+                     "uses": [u for u in ("general", "coding") if u in fits]})
+    return sorted(rows, key=lambda row: -row["speed_min"])
+
+
+def formatted_variant(row):
+    build = row["build"]
+    uses = " and ".join({"general": "General", "coding": "coding (64k)"}[u] for u in row["uses"])
+    return (f"| `{row['tag']}` | `{build['base']}`, {build['quant']} | {build['tags'][row['tag']]['size_gb']:g} GB | "
+            f"{formatted_speed(row)} | {uses} | {build['results']} |")
 
 
 def formatted_arena(row):
@@ -242,7 +295,7 @@ def main():
             print(f"== {tier} | {use}")
             for i, row in enumerate(rows, 1):
                 label = row["kind"]
-                flag = " (vendor)" if row["vendor"] else ""
+                flag = " (vendor)" if row["vendor"] else " (third-party)" if row.get("third_party") else ""
                 flag += " ⚠" if row["flag"] else ""
                 print(f"  {i} {row['tag']:48} {label} {row['score']:.1f}{flag}  {formatted_speed(row)}")
 

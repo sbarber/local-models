@@ -47,8 +47,12 @@ The other General use score: a weighted mean of HLE-Diamond 10 and GDP.pdf 5 (AA
 _Avoid_: GS v5, new GS
 
 **Equivalent paid model**:
-The paid, hosted model whose scores on the best public benchmarks for that Use case are closest to the local model's. Marked "low confidence" when the local model's score is vendor-reported rather than measured by AA.
+The paid, hosted model whose scores on the best public benchmarks for that Use case are closest to the local model's. Marked "low confidence" when the local model's score is vendor-reported or third-party rather than measured by AA.
 _Avoid_: Comparable model, cloud equivalent
+
+**Third-party quantized build**:
+Someone else's quantization of a candidate model, uploaded to ollama.com, listed in a separate experimental table per Hardware tier when the quantizer publishes results measured on that exact build; not ranked against Top models (since 2026-12-10).
+_Avoid_: Community model, variant pick
 
 ### Process
 

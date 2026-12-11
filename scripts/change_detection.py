@@ -21,7 +21,7 @@ def score_changes(models, candidates):
             continue
         actual = live[name]
         for field, key in (("gs", "gs"), ("gs5", "gs5"), ("tb21", "tb")):
-            if key == "tb" and candidate["score_source"] == "vendor":
+            if key == "tb" and (candidate["score_source"] == "vendor" or candidate.get("tb_source")):
                 continue
             if actual[field] != candidate.get(key):
                 reasons.append(f"AA {name} {key}: {candidate[key]} -> {actual[field]}")
