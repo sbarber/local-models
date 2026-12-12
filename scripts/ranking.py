@@ -248,6 +248,7 @@ def _top(rows):
 # build/full) first, by that score; then by the base model's best rank in the tier, then by the
 # quantizer's measured recovery, then by speed.
 VARIANTS_PER_TIER = 5
+VARIANTS_PER_MODEL = 2  # so one model's builds can't fill a tier's table
 
 
 def picked_models(fleet, candidates):
@@ -288,18 +289,28 @@ def variant_rows(fleet, candidates, variants, tier):
         rows.append({"build": build, "tag": tag, "speed_min": min(speeds), "speed_max": maximum,
                      "uses": [u for u in ("general", "coding") if u in fits], "adjusted": adjusted,
                      "base_rank": ranks.get((tier, build["base"]))})
+    # Task results against the full model rank before output-similarity tables (KL divergence,
+    # top-1 agreement), the user's call 2026-12-11.
     rows.sort(key=lambda row: (row["adjusted"] is None, -(row["adjusted"] or 0),
+                               row["build"].get("stat_kind", "task") != "task",
                                row["base_rank"] is None, row["base_rank"] or 0,
-                               -row["build"].get("recovery", 0), -row["speed_min"]))
-    return rows[:VARIANTS_PER_TIER]
+                               -row["build"].get("recovery", row["build"].get("top1", 0)), -row["speed_min"]))
+    top, per_model = [], {}
+    for row in rows:
+        if per_model.get(row["build"]["base"], 0) < VARIANTS_PER_MODEL:
+            per_model[row["build"]["base"]] = per_model.get(row["build"]["base"], 0) + 1
+            top.append(row)
+    return top[:VARIANTS_PER_TIER]
 
 
 def formatted_variant(row):
     build = row["build"]
     uses = " and ".join({"general": "General", "coding": "coding (64k)"}[u] for u in row["uses"])
     adjusted = f"TB {row['adjusted']:.1f} (third-party)" if row["adjusted"] is not None else "—"
+    install = build.get("install", row["tag"])
+    install = f"`{install}`" if install != "download + Modelfile" else install
     return (f"| `{row['tag']}` | `{build['base']}`, {build['quant']} | {build['tags'][row['tag']]['size_gb']:g} GB | "
-            f"{formatted_speed(row)} | {uses} | {adjusted} | {build['results']} |")
+            f"{formatted_speed(row)} | {uses} | {adjusted} | {build['results']} | {install} |")
 
 
 def formatted_arena(row):

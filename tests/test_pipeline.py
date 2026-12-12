@@ -205,6 +205,20 @@ class ContextTests(unittest.TestCase):
         self.assertEqual([r["tag"] for r in rows], ["b:x", "a:x"])  # c: base model isn't a pick
         self.assertEqual(rows[0]["adjusted"], 57.0)  # 60 x 57/60
 
+    def test_variants_put_task_results_before_similarity_and_cap_per_model(self):
+        fleet = self.fleet(64)
+        base = {"name": "pick", "total": 4, "active": None, "gs": 30.0, "tb": 60.0,
+                "score_source": "AA", "tag_tb": {}, "flag": False,
+                "tags": {"pick:q4": {"format": "gguf", "size_gb": 3, "kv64k_gb": 1}}}
+        def build(name, **extra):
+            return {"name": name, "base": "pick", "quant": "q", "total": 4, "active": None, "results": "r",
+                    "tags": {name: {"format": "gguf", "size_gb": 2, "kv64k_gb": 1}}, **extra}
+        builds = [build("sim:x", stat_kind="similarity", top1=99.9),
+                  build("task1:x", stat_kind="task", recovery=97.0),
+                  build("task2:x", stat_kind="task", recovery=99.0)]
+        rows = ranking.variant_rows(fleet, [base], builds, "Mac test")
+        self.assertEqual([r["tag"] for r in rows], ["task2:x", "task1:x"])  # similarity after task; 2 per model
+
     def test_looped_layers_hold_context_per_visit(self):
         import gguf_kv
         arch = "loopy"

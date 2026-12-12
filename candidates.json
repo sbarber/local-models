@@ -285,8 +285,7 @@
           "size_gb": 104.852,
           "format": "mlx",
           "kv64k_gb": 1.61,
-          "host_table_gb": 28.8,
-          "load_check_full": true
+          "host_table_gb": 28.8
         }
       },
       "tag_tb": {},
@@ -1486,8 +1485,7 @@
           "size_gb": 35.89,
           "format": "mlx",
           "kv64k_gb": 1.34,
-          "host_table_gb": 11.52,
-          "load_check_full": true
+          "host_table_gb": 11.52
         }
       },
       "tag_tb": {},
@@ -1529,10 +1527,10 @@
   "tag_flag_note": "flint GGUF tags (40b-a2b-q4_1, 40b-a2b-gguf-nvfp4) require Ollama 0.40.9, stable since 2026-10-22; Recursive's NVFP4 score (TB 53.7) applies to 40b-a2b-gguf-nvfp4 only. flint is not flagged: open #19191 (integer tool arguments from history re-emitted as float strings) is in the flint renderer, not the parser, so Ranking rule 3 doesn't apply; the report cautions instead. A tag with \"mac\": false is skipped on Mac tiers. flint:40b-a2b-gguf-nvfp4 runs on Macs: llama.cpp added Metal NVFP4 support in PR 32825 (merged 2026-11-23), included in b12734, the version pinned by Ollama 0.40.19 (LLAMA_CPP_VERSION); earlier pins (b11803, b11845, b12177) declined NVFP4 on Metal. nemotron-3.5-bolt:74b-a9b-iq2 is NVIDIA's quantization-aware IQ2_XXS release (the only local 74B build); Ollama's page says Apple Silicon/Metal isn't supported for 74B-A9B, so \"mac\": false. Its TB 51.0 is NVIDIA's score for this build (card); its GS 39.7 is AA's, whose model page links the BF16 weights.",
   "arena_note": "arena: LMArena text leaderboard with style control, category overall, published 2026-11-22 (huggingface.co/datasets/lmarena-ai/leaderboard-dataset, config text_style_control, split latest). Shown beside GS, not used in it (user decision 2026-11-04). Mapped by exact model; ci = half the 95% interval.",
   "tb_harness_note": "tb_harness: harness behind a vendor Terminal-Bench 2.1 score. Only terminus-2 (AA's harness) counts (user decision 2026-11-04). Ornith 1.0/1.5 9B and 35B: Terminus-2 rows on ornith.ai/ornith_1_5.html. Flint: card says Terminal-Bench uses Terminus 2. nemotron-3.5-super: NeMo Gym recipe nemotron_recipes/super-3.5/terminal-bench-2.1.yaml uses the Terminus-2 agent. nemotron-3.5-bolt:74b: card names no harness and NeMo Gym has no Bolt recipe. ornith-1.5:122b: card footnote describes only the Claude Code setup. lfm3: Liquid ran it with OpenCode. mimo-v2.6:9b: Xiaomi's card and MiMo-V2.6 technical report give TB 2.1 37.1 (avg@1) without naming the harness. ripple-preview:65b: Ricursive's card lists 80.5 in its 'Terminal-Bench 2.1 (Terminus 2)' row (BF16). inkling-2-mini: the Thinking Machines card reports Terminal-Bench 2.1 71.6 run in pi v0.83.0, not Terminus 2. flint-1.1: card says Terminal-Bench 2.1 uses Terminus 2, BF16, mean pass@1 over 5 attempts; no per-quantization TB. qwen4:35b-a3b: Qwen's card publishes no Terminal-Bench 2.1; tb 61.8 is third-party (tb_source): ISTA-DASLab's GSQ-RCO card measured the BF16 base on Terminal-Bench 2.1 (89 tasks, Terminus-2, official timeouts, one seed, reasoning effort xhigh). Third-party Terminus 2 scores count, flagged, since 2026-12-10 (user decision).",
-  "tool_call_note": "flag: true only for a tool-call bug an Ollama member/owner/collaborator has confirmed (reproduced, acknowledged, or own fix PR linked); such a model is excluded from coding. Unverified reports are not mentioned in the report (user decision 2026-11-04). As of 2026-12-10 none is confirmed. Unverified open tool-call reports tracked for confirmation: qwen3.5/qwen3-coder parsers (and qwen4, which maps to Qwen35Parser in v0.40.21 model/parsers/parsers.go; reported on qwen4:35b-a3b-q4_K_M) reject tool calls whose arguments contain U+0000 #20319 (outside fix PR #20320); qwen3.5 parser returns a tool-call example from thinking as a call when it spans chunks #20169 (outside draft PR #20172 adds a regression test; the parser change is in outside PR #19705); qwen4 parser returns a whole reply as thinking when the model omits </think> #20230 (collaborator rick-github attributes it to the model; not a tool-call report); gemma4 parser drops `call:name({})` tool calls #20022 (outside fix PR #20025); muse-glimmer glimmer parser error mid-stream ends /v1/chat/completions stream without finish_reason #19792 (outside fix PRs #19795 #19797); built-in parsers (qwen3.5, qwen3-coder, glm-4.7) consume call-shaped output when no tools are declared #19854; qwen3.5 parser ends thinking early on a literal close tag #19829 (thinking, not tool calls); /v1/messages tool_result without tool name #19947; qwen3.5 parser #16383 #19694 (qwen3.5/qwen3-coder parsers corrupt `<Name=value>` text in arguments; outside fix PR #19705); mimo-v2.6 via qwen3.5 parser, JSON arguments inside <function> dropped #19650 (outside fix PR #19651); gemma4 #19549 #18649 #18390 #18354 #17882 #19273 #18275 #15445 #15315 #18468 #15670 #17568 #18861 #15573 #15719 #17562; ornith #16992 #17957; cohere #18053; qwen3-coder #18530 #16686 #12751 #18421; glm-4.7 #13820 #18658 #18659; gpt-oss #11991 #12203 #17638; laguna #17602; MLX #16279; qwen3.8 #17765 #18840; qwen3 Go template tool rendering #19529 (collaborator suggests removing the Go template as a workaround; no bug acknowledged); GGUF chat-template models, tool call cut by num_predict returns 500 #19493; Windows #19439; bolt Metal #19057; q8_0 KV ROCm #17347; qwen3.5 /api/generate #14986. Previously flagged: qwen3.5:0.8b, qwen3.5:2b, qwen3.5:4b, qwen3.5:9b, qwen3.5:27b, qwen3.5:35b-a3b, qwen3.5:122b-a10b, qwen3.6:27b, qwen3.6:35b-a3b, qwen3.8:27b, qwen3.8-flash-next, gemma4:e2b, gemma4:e4b, gemma4:12b, gemma4:26b-a4b, gemma4:31b, north-mini-code-1.0, ornith:9b, ornith:35b, gpt-oss:120b, gpt-oss:20b, qwen3-coder-next, glm-4.7-flash, ornith-1.5:122b. Flint #19191 is confirmed (collaborator dhiltgen's PR 19252) but is a renderer bug, so it's a caution, not an exclusion. #19353 (qwen3.8:27b-mlx no tool call after preamble) closed 2026-11-05: collaborator attributed it to the prompt. #19524 (qwen2.5-coder/qwen3 native tool calling) closed 2026-11-16: collaborator called qwen2.5-coder a weak tool user; no bug acknowledged. #20079 (inkling2 \"__\" tool names) closed 2026-12 as not planned: collaborator could not reproduce. #19792 (glimmer stream errors) still open; PR #20105 (milennalim, CONTRIBUTOR, merged 2026-12-02, listed in the 0.40.20 notes) adds SSE error frames for stream failures; not a maintainer confirmation of a parser bug.",
+  "tool_call_note": "flag: true only for a tool-call bug an Ollama member/owner/collaborator has confirmed (reproduced, acknowledged, or own fix PR linked); such a model is excluded from coding. Unverified reports are not mentioned in the report (user decision 2026-11-04). As of 2026-12-11 none is confirmed. Unverified open tool-call reports tracked for confirmation: inkling2 compaction via Codex /responses returns 500 after Ollama's retry #20357 (Codex compaction path, not OpenCode); qwen3.5/qwen3-coder parsers (and qwen4, which maps to Qwen35Parser in v0.40.21 model/parsers/parsers.go; reported on qwen4:35b-a3b-q4_K_M) reject tool calls whose arguments contain U+0000 #20319 (outside fix PR #20320); qwen3.5 parser returns a tool-call example from thinking as a call when it spans chunks #20169 (outside draft PR #20172 adds a regression test; the parser change is in outside PR #19705); qwen4 parser returns a whole reply as thinking when the model omits </think> #20230 (collaborator rick-github attributes it to the model; not a tool-call report); gemma4 parser drops `call:name({})` tool calls #20022 (outside fix PR #20025); muse-glimmer glimmer parser error mid-stream ends /v1/chat/completions stream without finish_reason #19792 (outside fix PRs #19795 #19797); built-in parsers (qwen3.5, qwen3-coder, glm-4.7) consume call-shaped output when no tools are declared #19854; qwen3.5 parser ends thinking early on a literal close tag #19829 (thinking, not tool calls); /v1/messages tool_result without tool name #19947; qwen3.5 parser #16383 #19694 (qwen3.5/qwen3-coder parsers corrupt `<Name=value>` text in arguments; outside fix PR #19705); mimo-v2.6 via qwen3.5 parser, JSON arguments inside <function> dropped #19650 (outside fix PR #19651); gemma4 #19549 #18649 #18390 #18354 #17882 #19273 #18275 #15445 #15315 #18468 #15670 #17568 #18861 #15573 #15719 #17562; ornith #16992 #17957; cohere #18053; qwen3-coder #18530 #16686 #12751 #18421; glm-4.7 #13820 #18658 #18659; gpt-oss #11991 #12203 #17638; laguna #17602; MLX #16279; qwen3.8 #17765 #18840; qwen3 Go template tool rendering #19529 (collaborator suggests removing the Go template as a workaround; no bug acknowledged); GGUF chat-template models, tool call cut by num_predict returns 500 #19493; Windows #19439; bolt Metal #19057; q8_0 KV ROCm #17347; qwen3.5 /api/generate #14986. Previously flagged: qwen3.5:0.8b, qwen3.5:2b, qwen3.5:4b, qwen3.5:9b, qwen3.5:27b, qwen3.5:35b-a3b, qwen3.5:122b-a10b, qwen3.6:27b, qwen3.6:35b-a3b, qwen3.8:27b, qwen3.8-flash-next, gemma4:e2b, gemma4:e4b, gemma4:12b, gemma4:26b-a4b, gemma4:31b, north-mini-code-1.0, ornith:9b, ornith:35b, gpt-oss:120b, gpt-oss:20b, qwen3-coder-next, glm-4.7-flash, ornith-1.5:122b. Flint #19191 is confirmed (collaborator dhiltgen's PR 19252) but is a renderer bug, so it's a caution, not an exclusion. #19353 (qwen3.8:27b-mlx no tool call after preamble) closed 2026-11-05: collaborator attributed it to the prompt. #19524 (qwen2.5-coder/qwen3 native tool calling) closed 2026-11-16: collaborator called qwen2.5-coder a weak tool user; no bug acknowledged. #20079 (inkling2 \"__\" tool names) closed 2026-12 as not planned: collaborator could not reproduce. #19792 (glimmer stream errors) still open; PR #20105 (milennalim, CONTRIBUTOR, merged 2026-12-02, listed in the 0.40.20 notes) adds SSE error frames for stream failures; not a maintainer confirmation of a parser bug.",
   "gs5_note": "gs5: AA HLE-Diamond 10 + GDP.pdf all-pass 5 (scripts/aa.py GS5_WEIGHTS), null when either is missing or HLE-Diamond <= 6.0 (GS5_HLE_D_FLOOR). A tier's General table uses GS5 when at least 5 models that pass its filter have one (ranking.py GS5_SWITCH), else GS (the user's call, 2026-11-27). No vendor fallback.",
   "models_note_effort": "qwen4:35b-a3b: AA has only the Xhigh row; Ollama's qwen4 renderer defaults to high (v0.40.21 model/renderers/qwen4.go); single-row rule applies.",
-  "host_table_note": "host_table_gb: size of a tag's n-gram (PLE) table, kept off the GPU and read a few rows per token: llama.cpp b12973 qwen4exp marks per_layer_token_embd lazy/CPU (input layer, mmap); Ollama v0.40.21 MLX runner maps it from disk (mlxrunner/model/qwen4_exp/ple_host.go openHostPLETables, SkippedTensorNames; PR 18078 for Flash Next). Sizes from manifests (MLX table shard layers: qwen4 11.52 GB, Flash Next 28.80 GB) and GGUF tensor infos (Q5_0: qwen4 14.08 GB, Flash Next 35.20 GB). table_params: qwen4 160,003,584 x 128 = 20.48B (ISTA-DASLab card); Flash Next 51B (Ollama page). Fit counts size - host_table_gb + KV; speed reads (size - table) x active/(total - table_params). load_check_full: Ollama 0.40.21 MLX load check (mlxrunner/client.go NewClient) still sums every layer incl. the table and refuses (#20177); fixed on main by PR 19667 (dhiltgen, merged 2026-12-08), not in a stable release; drop the flag when the Stack's Ollama includes it.",
+  "host_table_note": "host_table_gb: size of a tag's n-gram (PLE) table, kept off the GPU and read a few rows per token: llama.cpp b13085 (Ollama 0.40.22; b12973 in 0.40.21) qwen4exp marks per_layer_token_embd lazy/CPU (input layer, mmap); Ollama v0.40.21/v0.40.22 MLX runner maps it from disk (mlxrunner/model/qwen4_exp/ple_host.go openHostPLETables, SkippedTensorNames; PR 18078 for Flash Next). Sizes from manifests (MLX table shard layers: qwen4 11.52 GB, Flash Next 28.80 GB) and GGUF tensor infos (Q5_0: qwen4 14.08 GB, Flash Next 35.20 GB). table_params: qwen4 160,003,584 x 128 = 20.48B (ISTA-DASLab card); Flash Next 51B (Ollama page). Fit counts size - host_table_gb + KV; speed reads (size - table) x active/(total - table_params). The MLX load check leaves host-backed tables out since Ollama 0.40.22 (PR 19667, mlxrunner/memory.go modelGPUBytes); the load_check_full flag (full-size fit for MLX tags) was dropped then.",
   "variants": [
     {
       "name": "fabricaai/qwen4-gsq:iq3_s-bf16",
@@ -1557,7 +1555,9 @@
       "provenance": "one merged file: tensor table equals ISTA's IQ3_S file 1 of 2 plus its BF16 n-gram table; sampled bytes equal; carries ISTA's pre-2026-12-07 MTP layer (speculative decoding only); no whole-file hash match (merged)",
       "recovery": 98.4,
       "tb_build": 59.6,
-      "tb_full": 61.8
+      "tb_full": 61.8,
+      "stat_kind": "task",
+      "install": "fabricaai/qwen4-gsq:iq3_s-bf16"
     },
     {
       "name": "slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest",
@@ -1578,77 +1578,428 @@
       "effort": "xhigh",
       "card": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
       "provenance": "model layer sha256 equals ISTA's Inkling-2-Mini-GSQ-RCO-Q2_K_XL.gguf; ships num_ctx 28672",
-      "recovery": 98.0
+      "recovery": 98.0,
+      "stat_kind": "task",
+      "install": "slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest"
     },
     {
-      "name": "jetelain/Qwen4-35B-A3B:q4",
+      "name": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q2_K_XL",
       "base": "qwen4:35b-a3b",
-      "quant": "Unsloth UD-Q4_K_XL, n-gram table at IQ4_NL",
       "quantizer": "Unsloth",
       "total": 56.4,
       "active": 3,
+      "parser": "qwen4",
+      "renderer": "qwen4",
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "files": [
+        "UD-Q2_K_XL/Qwen4-35B-A3B-UD-Q2_K_XL-00001-of-00002.gguf",
+        "UD-Q2_K_XL/Qwen4-35B-A3B-UD-Q2_K_XL-00002-of-00002.gguf"
+      ],
+      "split": true,
+      "stat_kind": "task",
+      "card": "https://unsloth.ai/docs/models/qwen4#quantization-benchmarks",
+      "install": "download + Modelfile",
       "table_params": 20.48,
       "tags": {
-        "jetelain/Qwen4-35B-A3B:q4": {
-          "size_gb": 37.0,
+        "unsloth/Qwen4-35B-A3B-GGUF:UD-Q2_K_XL": {
+          "size_gb": 27.7,
           "format": "gguf",
           "kv64k_gb": 1.34,
           "host_table_gb": 11.52
         }
       },
-      "parser": "qwen4",
-      "recovery": 99.7,
-      "results": "Accuracy 95.0% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each, thinking on; effort not stated)",
-      "effort": null,
-      "card": "https://unsloth.ai/docs/models/qwen4",
-      "provenance": "both model layers' sha256 equal Unsloth's UD-Q4_K_XL files 1 and 2 of 2 (unsloth/Qwen4-35B-A3B-GGUF); same as :latest"
+      "recovery": 99.5,
+      "quant": "Unsloth UD-Q2_K_XL",
+      "results": "Accuracy 94.8% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated)",
+      "provenance": "Unsloth's own files; file 1 of 2 re-uploaded 2026-12-07 (MTP update, same size) after the table was measured"
     },
     {
-      "name": "jetelain/Qwen4-35B-A3B:q8",
+      "name": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q3_K_XL",
       "base": "qwen4:35b-a3b",
-      "quant": "Unsloth UD-Q8_K_XL, n-gram table at Q8_0",
       "quantizer": "Unsloth",
       "total": 56.4,
       "active": 3,
+      "parser": "qwen4",
+      "renderer": "qwen4",
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "files": [
+        "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+        "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00002-of-00002.gguf"
+      ],
+      "split": true,
+      "stat_kind": "task",
+      "card": "https://unsloth.ai/docs/models/qwen4#quantization-benchmarks",
+      "install": "download + Modelfile",
       "table_params": 20.48,
       "tags": {
-        "jetelain/Qwen4-35B-A3B:q8": {
-          "size_gb": 63.0,
+        "unsloth/Qwen4-35B-A3B-GGUF:UD-Q3_K_XL": {
+          "size_gb": 30.9,
+          "format": "gguf",
+          "kv64k_gb": 1.34,
+          "host_table_gb": 11.52
+        }
+      },
+      "recovery": 98.6,
+      "quant": "Unsloth UD-Q3_K_XL",
+      "results": "Accuracy 94.0% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated)",
+      "provenance": "Unsloth's own files; file 1 of 2 re-uploaded 2026-12-07 (MTP update, same size) after the table was measured"
+    },
+    {
+      "name": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+      "base": "qwen4:35b-a3b",
+      "quantizer": "Unsloth",
+      "total": 56.4,
+      "active": 3,
+      "parser": "qwen4",
+      "renderer": "qwen4",
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "files": [
+        "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf"
+      ],
+      "split": true,
+      "stat_kind": "task",
+      "card": "https://unsloth.ai/docs/models/qwen4#quantization-benchmarks",
+      "install": "cabalbl4/qwen4-35b-a3b:q4_K_M",
+      "table_params": 20.48,
+      "tags": {
+        "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M": {
+          "size_gb": 35.2,
+          "format": "gguf",
+          "kv64k_gb": 1.34,
+          "host_table_gb": 11.52
+        }
+      },
+      "recovery": 99.1,
+      "quant": "Unsloth UD-Q4_K_M",
+      "results": "Accuracy 94.4% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated)",
+      "provenance": "Unsloth's own files; file 1 of 2 re-uploaded 2026-12-07 (MTP update, same size) after the table was measured"
+    },
+    {
+      "name": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL",
+      "base": "qwen4:35b-a3b",
+      "quantizer": "Unsloth",
+      "total": 56.4,
+      "active": 3,
+      "parser": "qwen4",
+      "renderer": "qwen4",
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "files": [
+        "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+        "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf"
+      ],
+      "split": true,
+      "stat_kind": "task",
+      "card": "https://unsloth.ai/docs/models/qwen4#quantization-benchmarks",
+      "install": "jetelain/Qwen4-35B-A3B:q4",
+      "table_params": 20.48,
+      "tags": {
+        "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL": {
+          "size_gb": 36.2,
+          "format": "gguf",
+          "kv64k_gb": 1.34,
+          "host_table_gb": 11.52
+        }
+      },
+      "recovery": 99.7,
+      "quant": "Unsloth UD-Q4_K_XL",
+      "results": "Accuracy 95.0% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated)",
+      "provenance": "Unsloth's own files; file 1 of 2 re-uploaded 2026-12-07 (MTP update, same size) after the table was measured"
+    },
+    {
+      "name": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q5_K_XL",
+      "base": "qwen4:35b-a3b",
+      "quantizer": "Unsloth",
+      "total": 56.4,
+      "active": 3,
+      "parser": "qwen4",
+      "renderer": "qwen4",
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "files": [
+        "UD-Q5_K_XL/Qwen4-35B-A3B-UD-Q5_K_XL-00001-of-00002.gguf",
+        "UD-Q5_K_XL/Qwen4-35B-A3B-UD-Q5_K_XL-00002-of-00002.gguf"
+      ],
+      "split": true,
+      "stat_kind": "task",
+      "card": "https://unsloth.ai/docs/models/qwen4#quantization-benchmarks",
+      "install": "download + Modelfile",
+      "table_params": 20.48,
+      "tags": {
+        "unsloth/Qwen4-35B-A3B-GGUF:UD-Q5_K_XL": {
+          "size_gb": 43.2,
+          "format": "gguf",
+          "kv64k_gb": 1.34,
+          "host_table_gb": 15.36
+        }
+      },
+      "recovery": 99.7,
+      "quant": "Unsloth UD-Q5_K_XL",
+      "results": "Accuracy 95.0% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated)",
+      "provenance": "Unsloth's own files; file 1 of 2 re-uploaded 2026-12-07 (MTP update, same size) after the table was measured"
+    },
+    {
+      "name": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q8_K_XL",
+      "base": "qwen4:35b-a3b",
+      "quantizer": "Unsloth",
+      "total": 56.4,
+      "active": 3,
+      "parser": "qwen4",
+      "renderer": "qwen4",
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "files": [
+        "UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf",
+        "UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00002-of-00002.gguf"
+      ],
+      "split": true,
+      "stat_kind": "task",
+      "card": "https://unsloth.ai/docs/models/qwen4#quantization-benchmarks",
+      "install": "jetelain/Qwen4-35B-A3B:q8",
+      "table_params": 20.48,
+      "tags": {
+        "unsloth/Qwen4-35B-A3B-GGUF:UD-Q8_K_XL": {
+          "size_gb": 62.3,
           "format": "gguf",
           "kv64k_gb": 1.34,
           "host_table_gb": 21.76
         }
       },
-      "parser": "qwen4",
       "recovery": 99.5,
-      "results": "Accuracy 94.8% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each, thinking on; effort not stated)",
-      "effort": null,
-      "card": "https://unsloth.ai/docs/models/qwen4",
-      "provenance": "both model layers' sha256 equal Unsloth's UD-Q8_K_XL files 1 and 2 of 2"
+      "quant": "Unsloth UD-Q8_K_XL",
+      "results": "Accuracy 94.8% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated)",
+      "provenance": "Unsloth's own files; file 1 of 2 re-uploaded 2026-12-07 (MTP update, same size) after the table was measured"
     },
     {
-      "name": "cabalbl4/qwen4-35b-a3b:q4_K_M",
-      "base": "qwen4:35b-a3b",
-      "quant": "Unsloth UD-Q4_K_M, n-gram table at IQ4_NL",
+      "name": "unsloth/Inkling-2-Mini-GGUF:UD-IQ2_XXS",
+      "base": "inkling-2-mini",
       "quantizer": "Unsloth",
-      "total": 56.4,
-      "active": 3,
-      "table_params": 20.48,
+      "total": 26.4,
+      "active": 5.4,
+      "parser": "inkling2",
+      "renderer": "inkling2",
+      "repo": "unsloth/Inkling-2-Mini-GGUF",
+      "files": [
+        "Inkling-2-Mini-UD-IQ2_XXS.gguf"
+      ],
+      "split": false,
+      "stat_kind": "similarity",
+      "card": "https://unsloth.ai/docs/models/inkling-2-mini#quantization-analysis",
+      "install": "robit/inkling-2-mini:iq2-xxs",
       "tags": {
-        "cabalbl4/qwen4-35b-a3b:q4_K_M": {
-          "size_gb": 36.0,
+        "unsloth/Inkling-2-Mini-GGUF:UD-IQ2_XXS": {
+          "size_gb": 8.5,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 11.52
+          "kv64k_gb": 2.32
         }
       },
-      "parser": "qwen4",
-      "recovery": 99.1,
-      "results": "Accuracy 94.4% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each, thinking on; effort not stated)",
-      "effort": null,
-      "card": "https://unsloth.ai/docs/models/qwen4",
-      "provenance": "both model layers' sha256 equal Unsloth's UD-Q4_K_M files 1 and 2 of 2"
+      "top1": 90.6,
+      "kld": 0.0726,
+      "quant": "Unsloth UD-IQ2_XXS",
+      "results": "Mean KL divergence 0.0726, top-1 agreement 90.6% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere)",
+      "provenance": "Unsloth's own file"
+    },
+    {
+      "name": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+      "base": "inkling-2-mini",
+      "quantizer": "Unsloth",
+      "total": 26.4,
+      "active": 5.4,
+      "parser": "inkling2",
+      "renderer": "inkling2",
+      "repo": "unsloth/Inkling-2-Mini-GGUF",
+      "files": [
+        "Inkling-2-Mini-UD-Q2_K_XL.gguf"
+      ],
+      "split": false,
+      "stat_kind": "similarity",
+      "card": "https://unsloth.ai/docs/models/inkling-2-mini#quantization-analysis",
+      "install": "robit/inkling-2-mini:q2-k-xl",
+      "tags": {
+        "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL": {
+          "size_gb": 9.1,
+          "format": "gguf",
+          "kv64k_gb": 2.32
+        }
+      },
+      "top1": 91.6,
+      "kld": 0.0595,
+      "quant": "Unsloth UD-Q2_K_XL",
+      "results": "Mean KL divergence 0.0595, top-1 agreement 91.6% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere)",
+      "provenance": "Unsloth's own file"
+    },
+    {
+      "name": "unsloth/Inkling-2-Mini-GGUF:UD-IQ3_XXS",
+      "base": "inkling-2-mini",
+      "quantizer": "Unsloth",
+      "total": 26.4,
+      "active": 5.4,
+      "parser": "inkling2",
+      "renderer": "inkling2",
+      "repo": "unsloth/Inkling-2-Mini-GGUF",
+      "files": [
+        "Inkling-2-Mini-UD-IQ3_XXS.gguf"
+      ],
+      "split": false,
+      "stat_kind": "similarity",
+      "card": "https://unsloth.ai/docs/models/inkling-2-mini#quantization-analysis",
+      "install": "robit/inkling-2-mini:iq3-xxs",
+      "tags": {
+        "unsloth/Inkling-2-Mini-GGUF:UD-IQ3_XXS": {
+          "size_gb": 11.7,
+          "format": "gguf",
+          "kv64k_gb": 2.32
+        }
+      },
+      "top1": 94.7,
+      "kld": 0.0269,
+      "quant": "Unsloth UD-IQ3_XXS",
+      "results": "Mean KL divergence 0.0269, top-1 agreement 94.7% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere)",
+      "provenance": "Unsloth's own file"
+    },
+    {
+      "name": "unsloth/Inkling-2-Mini-GGUF:UD-Q3_K_XL",
+      "base": "inkling-2-mini",
+      "quantizer": "Unsloth",
+      "total": 26.4,
+      "active": 5.4,
+      "parser": "inkling2",
+      "renderer": "inkling2",
+      "repo": "unsloth/Inkling-2-Mini-GGUF",
+      "files": [
+        "Inkling-2-Mini-UD-Q3_K_XL.gguf"
+      ],
+      "split": false,
+      "stat_kind": "similarity",
+      "card": "https://unsloth.ai/docs/models/inkling-2-mini#quantization-analysis",
+      "install": "robit/inkling-2-mini:q3-k-xl",
+      "tags": {
+        "unsloth/Inkling-2-Mini-GGUF:UD-Q3_K_XL": {
+          "size_gb": 13.6,
+          "format": "gguf",
+          "kv64k_gb": 2.32
+        }
+      },
+      "top1": 96.3,
+      "kld": 0.0174,
+      "quant": "Unsloth UD-Q3_K_XL",
+      "results": "Mean KL divergence 0.0174, top-1 agreement 96.3% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere)",
+      "provenance": "Unsloth's own file"
+    },
+    {
+      "name": "unsloth/Inkling-2-Mini-GGUF:UD-IQ4_XS",
+      "base": "inkling-2-mini",
+      "quantizer": "Unsloth",
+      "total": 26.4,
+      "active": 5.4,
+      "parser": "inkling2",
+      "renderer": "inkling2",
+      "repo": "unsloth/Inkling-2-Mini-GGUF",
+      "files": [
+        "Inkling-2-Mini-UD-IQ4_XS.gguf"
+      ],
+      "split": false,
+      "stat_kind": "similarity",
+      "card": "https://unsloth.ai/docs/models/inkling-2-mini#quantization-analysis",
+      "install": "robit/inkling-2-mini:iq4-xs",
+      "tags": {
+        "unsloth/Inkling-2-Mini-GGUF:UD-IQ4_XS": {
+          "size_gb": 15.7,
+          "format": "gguf",
+          "kv64k_gb": 2.32
+        }
+      },
+      "top1": 97.7,
+      "kld": 0.0109,
+      "quant": "Unsloth UD-IQ4_XS",
+      "results": "Mean KL divergence 0.0109, top-1 agreement 97.7% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere)",
+      "provenance": "Unsloth's own file"
+    },
+    {
+      "name": "unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL",
+      "base": "inkling-2-mini",
+      "quantizer": "Unsloth",
+      "total": 26.4,
+      "active": 5.4,
+      "parser": "inkling2",
+      "renderer": "inkling2",
+      "repo": "unsloth/Inkling-2-Mini-GGUF",
+      "files": [
+        "Inkling-2-Mini-UD-Q4_K_XL.gguf"
+      ],
+      "split": false,
+      "stat_kind": "similarity",
+      "card": "https://unsloth.ai/docs/models/inkling-2-mini#quantization-analysis",
+      "install": "robit/inkling-2-mini:q4-k-xl",
+      "tags": {
+        "unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL": {
+          "size_gb": 17.6,
+          "format": "gguf",
+          "kv64k_gb": 2.32
+        }
+      },
+      "top1": 98.0,
+      "kld": 0.0107,
+      "quant": "Unsloth UD-Q4_K_XL",
+      "results": "Mean KL divergence 0.0107, top-1 agreement 98.0% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere)",
+      "provenance": "Unsloth's own file"
+    },
+    {
+      "name": "unsloth/gemma-4-12B-it-qat-GGUF:UD-Q4_K_XL (QAT)",
+      "base": "gemma4:12b",
+      "quantizer": "Unsloth",
+      "total": 12,
+      "active": null,
+      "parser": "gemma4",
+      "renderer": "gemma4",
+      "repo": "unsloth/gemma-4-12B-it-qat-GGUF",
+      "files": [
+        "gemma-4-12B-it-qat-UD-Q4_K_XL.gguf"
+      ],
+      "split": false,
+      "stat_kind": "similarity",
+      "card": "https://unsloth.ai/docs/models/gemma-4/qat#qat-analysis",
+      "install": "fynnhaupt2/unsloth-gemma-4-12b-it-qat-gguf:UD-Q4_K_XL",
+      "tags": {
+        "unsloth/gemma-4-12B-it-qat-GGUF:UD-Q4_K_XL (QAT)": {
+          "size_gb": 6.7,
+          "format": "gguf",
+          "kv64k_gb": 1.74
+        }
+      },
+      "top1": 88.76,
+      "kld": 0.13288,
+      "quant": "Unsloth UD-Q4_K_XL conversion of Google's QAT release",
+      "results": "Mean KL divergence 0.133, top-1 agreement 88.8% against Google's BF16 QAT checkpoint (named in Unsloth's text, not its table)",
+      "provenance": "Unsloth's own file"
+    },
+    {
+      "name": "unsloth/gemma-4-26B-A4B-it-qat-GGUF:UD-Q4_K_XL (QAT)",
+      "base": "gemma4:26b-a4b",
+      "quantizer": "Unsloth",
+      "total": 26,
+      "active": 4,
+      "parser": "gemma4",
+      "renderer": "gemma4",
+      "repo": "unsloth/gemma-4-26B-A4B-it-qat-GGUF",
+      "files": [
+        "gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf"
+      ],
+      "split": false,
+      "stat_kind": "similarity",
+      "card": "https://unsloth.ai/docs/models/gemma-4/qat#qat-analysis",
+      "install": "download + Modelfile",
+      "tags": {
+        "unsloth/gemma-4-26B-A4B-it-qat-GGUF:UD-Q4_K_XL (QAT)": {
+          "size_gb": 14.2,
+          "format": "gguf",
+          "kv64k_gb": 1.76
+        }
+      },
+      "top1": 85.63,
+      "kld": 0.09788,
+      "quant": "Unsloth UD-Q4_K_XL conversion of Google's QAT release",
+      "results": "Mean KL divergence 0.098, top-1 agreement 85.6% against Google's BF16 QAT checkpoint (named in Unsloth's text, not its table)",
+      "provenance": "Unsloth's own file"
     }
   ],
-  "variants_note": "Third-party quantized builds shown in a separate experimental table per tier (user decision 2026-12-10): on ollama.com (any namespace), a straight quantization of a candidate (no fine-tunes, abliterated, pruned 'Coder' builds), Ollama tool support (parser/renderer or tool-handling template), the upload's weights shown identical to the quantizer's published file (layer sha256, or tensor table + sampled bytes for merged files), and the quantizer's card states task results measured on that build against a re-measured full model, with run or sample counts (reasoning effort reported when stated; user decision 2026-12-11; fidelity-only KLD/top-1 tables don't count). Not ranked against the main picks. Left out 2026-12-10: incu6us/qwen3.8-gsq:27b-iq3_s and sparksammy/ISTA-DASLab_Qwen3.8-27B-GSQ-RCO-GGUF:IQ3_XXS (exact ISTA files, but ISTA's Qwen3.8-27B card states no run counts or effort); logicbeat/qwen3.8-27B_GSQ_RCO (file rewritten, different template); aiconjured/qwen3.8-flash-next-gsq-rco-gguf-mtp (main file not the measured one: Q2_0 tensors converted to F16, bundled MTP draft). Inventory: /tmp research 2026-12-10 (124 community models checked against 83 ISTA files). 2026-12-11 (user decisions): list only variants of models that are picks somewhere in the report; per tier, top 5: variants whose quantizer measured one of the report's own benchmarks on the build and the full model first, by adjusted score (the pick's score x build/full: tb_build/tb_full), then the rest by their base model's best rank in that tier, then recovery (build/full task average, %), then speed. Unsloth Qwen4 uploads added (jetelain q4/q8, cabalbl4 q4_K_M; accuracy table at unsloth.ai/docs/models/qwen4). Not added: Unsloth Inkling (KLD/top-1 vs its full-precision UD-Q8_K_XL reference only, no task results), Flint 1.1 and Qwen3.8 27B (results in charts only; jetelain/Qwen3.8-27B:latest is an exact UD-Q4_K_XL upload with parser qwen3.5/renderer qwen3.8), Flash-Next (metalspork upload is a merged file, no match), fabricaai/qwen4-unsloth:ud-iq3_s-q8 (UD-IQ3_S with a Q8_0 n-gram table Unsloth didn't measure; Unsloth measured IQ4_NL). hf.co pulls don't count: no built-in parsers (#17636), no split GGUFs (#17743). Adjusted score implemented for TB 2.1 only (tb_build/tb_full, coding fit)."
+  "variants_note": "Third-party quantized builds, experimental table per tier (user decisions 2026-12-10, 2026-12-11; current rules in SKILL.md 'Third-party quantized builds'): builds of picked models from the quantizers' own repos (IST Austria DASLab, Unsloth); qualify with a table of task results on the build vs a re-measured full model (run/sample counts), or KL divergence/top-1 vs a full-precision reference named in the table or its surrounding text; task before similarity; at most 2 per base model, 5 per tier; adjusted score from TB 2.1 Terminus 2 (tb_build/tb_full). Install: exact ollama.com re-upload (or for fabricaai/qwen4-gsq a merged file with matching tensors) as shortcut, else download + Modelfile (FROM wildcard for split GGUFs, library RENDERER/PARSER and PARAMETERs). Left out 2026-12-11: Unsloth Flash-Next (table names no reference), Qwen3.5 35B-A3B (table covers pre-Mar-5 files), Qwen3.8 27B and Flint 1.1 (charts only); IST Austria Qwen3.8-27B (no run counts; incu6us, sparksammy exact uploads); logicbeat (rewritten), aiconjured (converted), fabricaai/qwen4-unsloth:ud-iq3_s-q8 (unmeasured table precision); hf.co pulls (template/stop settings injected, no split GGUFs: #17636, #17743, #20074)."
 }
