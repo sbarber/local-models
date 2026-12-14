@@ -360,6 +360,18 @@ class ChangeDetectionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Old \\(High\\)"):
                 aa._release_models(release)
 
+    def test_release_page_short_of_model_count_is_incomplete(self):
+        own = {"name": "Old (High)", "release": {"slug": "old"}, "intelligenceIndex": 1, "terminalBench21": 0.2}
+        with mock.patch.object(aa, "_rsc", return_value='"initialModels":' + json.dumps([own])):
+            with self.assertRaises(ValueError):
+                aa._release_models({"slug": "old", "modelCount": 2})
+
+    def test_releases_reads_is_deprecated(self):
+        page = '"releases":' + json.dumps([{"slug": "old", "isDeprecated": True, "modelCount": 1},
+                                           {"slug": "new", "isDeprecated": False, "modelCount": 1}])
+        with mock.patch.object(aa, "_rsc", return_value=page):
+            self.assertEqual([r["deprecated"] for r in aa._releases()], [True, False])
+
     def test_incomplete_release_does_not_replace_score_cache(self):
         from tempfile import TemporaryDirectory
         with TemporaryDirectory(dir="/tmp/opencode" if Path("/tmp/opencode").is_dir() else None) as directory:

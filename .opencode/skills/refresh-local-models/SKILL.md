@@ -158,7 +158,7 @@ Est. tok/s = 0.6 × bandwidth (GB/s) ÷ GB read per token. Host-backed n-gram ta
 5. If none of the top 5 reaches 15 tok/s on every Machine in the tier, replace #5 with the best-ranked model that does; if none exists, say so in the tier notes.
 6. Fewer than 5 picks is fine; never fill with models that fail the filter. If coding has no pick, or only picks that are slow on some Machines, write "use a cloud model" for those Machines.
 
-Sampling: check each pick's Ollama default params (`ollama show <tag> --modelfile` or the registry) against its vendor card; list any mismatch as a Modelfile override in the config section.
+Sampling: check each pick's Ollama default params (`ollama show <tag> --modelfile` or the registry) against its vendor card; list any mismatch as a Modelfile override in the config section. A tag with no params layer can still ship sampling defaults: Ollama applies the MLX config blob's `generation_defaults` and a GGUF file's `general.sampling.*` metadata before the params layer (v0.40.22 `server/routes.go` `modelOptionsWithEmbeddingBatchDefault`, `server/images.go`); read both (`scripts/gguf_kv.py`'s `header(tag)` gives the GGUF metadata).
 
 Equivalent paid model: `scripts/aa.py nearest` (OpenAI, Anthropic, Google, xAI) on the table's score (GS, GS5 or TB). Within the tolerance (3 points; 1 for GS5) it prefers current over deprecated, then closest. Append ", deprecated" when AA marks the paid model deprecated, then ", low confidence" when the local model's score is vendor-reported or third-party (`(vendor)` or `(third-party)` in the table).
 

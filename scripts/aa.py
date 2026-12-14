@@ -86,6 +86,8 @@ def _releases():
     for i in (m.start() for m in re.finditer(r'"releases":\[\{', txt)):
         arr, _ = json.JSONDecoder().raw_decode(txt[i + len('"releases":'):])
         arr = [r for r in arr if isinstance(r, dict)]
+        for r in arr:  # since December 2026: "isDeprecated" and "modelCount" instead of "deprecated" and "modelNames"
+            r.setdefault("deprecated", r.get("isDeprecated"))
         if any(r.get("deprecated") for r in arr):
             return arr
     sys.exit(f'AA page format changed: no "releases" array with deprecated releases in {RELEASES}. Update scripts/aa.py.')
@@ -101,7 +103,7 @@ def _release_models(release):
     rows = [m for m in arr if _slug(m) == release["slug"]]
     expected = set(release.get("modelNames") or [])
     found = {m["name"] for m in rows}
-    if not rows or expected - found:
+    if not rows or expected - found or len(rows) < (release.get("modelCount") or 0):
         raise ValueError(f"AA release page {page} missing scored rows: {sorted(expected - found) or [release['slug']]}")
     for m in rows:
         m.setdefault("modelCreatorName", (m.get("creator") or {}).get("name")
