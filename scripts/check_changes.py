@@ -3,7 +3,7 @@
 import json, os, re, subprocess, sys, urllib.request
 from pathlib import Path
 
-from change_detection import content_hash, score_changes, updated_models
+from change_detection import content_hash, gdp_v11_coverage, score_changes, updated_models
 
 REPORT = "local-models-report.html"
 if not os.path.exists(REPORT):
@@ -66,6 +66,10 @@ def aa():
     models = json.load(open(".cache/aa_models.json"))
     candidates = json.load(open("candidates.json"))["models"]
     reasons.extend(score_changes(models, candidates))
+    covered, total = gdp_v11_coverage(models, candidates)
+    if total and 2 * len(covered) > total:
+        reasons.append(f"AA GDP.pdf v1.1 now covers {len(covered)} of {total} GS5 candidates: "
+                       "ask the user whether GS5 moves to Index v5.1 (pinned GDP.pdf v1.0 until then)")
     open_models = [m for m in models if m.get("isOpenWeights") and not m.get("deprecated")]
     covered = sum(1 for m in open_models if m.get(col) is not None)
     if covered < 50:

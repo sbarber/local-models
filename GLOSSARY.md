@@ -43,7 +43,7 @@ One of the two scores that rank General use: a weighted mean of HLE 10 and AA-LC
 _Avoid_: Intelligence Index (it is about half agentic and coding work), II
 
 **GS5**:
-The other General use score: a weighted mean of HLE-Diamond 10 and GDP.pdf 5 (AA Intelligence Index v5.0.2 evals at AA's weights), with no score for a model at or below 6.0 on HLE-Diamond. A Hardware tier's General table uses GS5 once at least 5 models that pass its filter have one, otherwise GS; the two are never mixed in one table (since 2026-11-27).
+The other General use score: a weighted mean of HLE-Diamond 10 and GDP.pdf 5 (AA Intelligence Index v5.0.2 evals at AA's weights; GDP.pdf kept at v1.0, pinned from AA's last v5.0.2 data, until AA's v1.1 covers most candidates, since 2026-12-18), with no score for a model at or below 6.0 on HLE-Diamond. A Hardware tier's General table uses GS5 once at least 5 models that pass its filter have one, otherwise GS; the two are never mixed in one table (since 2026-11-27).
 _Avoid_: GS v5, new GS
 
 **Equivalent paid model**:

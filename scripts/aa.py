@@ -8,16 +8,20 @@ Usage:
   scripts/aa.py show "Qwen3.8 27B" ...     # print scores for models whose name contains each string
   scripts/aa.py nearest "Qwen3.8 27B (Medium)"   # nearest paid models on TB 2.1 and General score
   scripts/aa.py fingerprint                # stable summary used by check-changes.sh
+  scripts/aa.py freeze-gdp-v10             # pin GDP.pdf v1.0 scores (Index v5.0.2) from the Wayback Machine
 
 Scores are printed as AA shows them (0-100). "E" = intelligence index estimated by AA.
 GS = General score: weighted mean of HLE and AA-LCR (see GS_WEIGHTS);
-GS5 = weighted mean of HLE-Diamond and GDP.pdf (see GS5_WEIGHTS);
+GS5 = weighted mean of HLE-Diamond and GDP.pdf v1.0, pinned (see GS5_WEIGHTS);
 blank when any input is missing (GS5 also below the HLE-Diamond floor).
 """
+import gzip
 import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -27,16 +31,21 @@ METHODOLOGY = "https://artificialanalysis.ai/methodology/intelligence-benchmarki
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, ".cache", "aa_models.json")
 PAID_CREATORS = {"OpenAI", "Anthropic", "Google", "SpaceXAI", "xAI"}
+GDP_V10_FILE = os.path.join(ROOT, "aa_gdp_pdf_v1_0.json")
+GDP_V10_CUTOFF = "20261218010324"  # last Wayback capture of the leaderboard still on Index v5.0.2
 
 
 def _get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read().decode("utf-8", "ignore")
+        body = r.read()
+    if body[:2] == b"\x1f\x8b":  # the Wayback Machine serves some raw captures gzipped
+        body = gzip.decompress(body)
+    return body.decode("utf-8", "ignore")
 
 
-def _rsc(url):
-    html = _get(url)
+def _rsc(url, get=None):
+    html = (get or _get)(url)
     chunks = re.findall(r'self\.__next_f\.push\(\[1,(".*?")\]\)</script>', html, flags=re.S)
     if not chunks:
         sys.exit(f"AA page format changed: no self.__next_f chunks found in {url}. Update scripts/aa.py.")
@@ -132,6 +141,96 @@ def fetch():
     return models
 
 
+def _get_patient(url, tries=8):
+    """_get with backoff on the Wayback Machine's 429/5xx responses."""
+    for i in range(tries):
+        try:
+            return _get(url)
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or i == tries - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            if i == tries - 1:
+                raise
+        time.sleep(min(120, 10 * 2 ** i))
+
+
+def _wayback(url, cutoff):
+    """Raw Wayback capture of url, the last one at or before cutoff (YYYYMMDDhhmmss)."""
+    cdx = _get_patient(f"https://web.archive.org/cdx/search/cdx?url={url}&to={cutoff}&filter=statuscode:200&fl=timestamp")
+    stamps = cdx.split()
+    if not stamps:
+        return None, None
+    return f"https://web.archive.org/web/{stamps[-1]}id_/{url}", stamps[-1]
+
+
+def freeze_gdp_v10(cutoff=GDP_V10_CUTOFF):
+    """Pin GDP.pdf v1.0 all-pass scores from the Wayback Machine's last Index v5.0.2 captures.
+
+    Current models come from the leaderboard capture; deprecated releases from their own model
+    page captures, for the candidates' releases and every paid creator's release (the
+    Equivalent paid model pool)."""
+    board, _ = _wayback(URL, cutoff)
+    txt = _rsc(board, _get_patient)
+    if "v5.0.2" not in txt:
+        sys.exit(f"{board} is not an Index v5.0.2 capture")
+    rows = _scored_array(txt, "initialModels", board)
+    scores = {m["name"]: m.get("gdpPdfAllPass") for m in rows}
+    current = {_slug(m) for m in rows}
+    with open(os.path.join(ROOT, "candidates.json")) as f:
+        wanted = {c.get("aa_name") for c in json.load(f)["models"]}
+    slugs = sorted({_slug(m) for m in load() if m.get("deprecated") and _slug(m) not in current
+                    and (m["name"] in wanted or (not m.get("isOpenWeights") and m.get("modelCreatorName") in PAID_CREATORS))})
+
+    def page(slug):
+        url, _ = _wayback(f"https://artificialanalysis.ai/models/{slug}", cutoff)
+        if not url:
+            return slug, None, []
+        try:
+            arr = _scored_array(_rsc(url, _get_patient), "initialModels", url)
+        except SystemExit:
+            return slug, url, []
+        return slug, url, [m for m in arr if _slug(m) == slug]
+
+    pages, missing = {}, []
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        for slug, url, found in pool.map(page, slugs):
+            if not found:
+                missing.append(slug)
+                continue
+            pages[slug] = url
+            for m in found:
+                scores.setdefault(m["name"], m.get("gdpPdfAllPass"))
+    out = {
+        "note": "GDP.pdf v1.0 all-pass (AA Intelligence Index v5.0.2), pinned from Wayback Machine captures "
+                "because Index v5.1 (December 2026) replaced it with GDP.pdf v1.1, which AA says isn't comparable. "
+                "GS5 uses these values until v1.1 covers most candidates (the user's call, 2026-12-18). "
+                "Regenerate with scripts/aa.py freeze-gdp-v10.",
+        "cutoff": cutoff,
+        "leaderboard": board,
+        "release_pages": pages,
+        "missing_release_pages": missing,
+        "scores": {k: v for k, v in sorted(scores.items()) if v is not None},
+    }
+    with open(GDP_V10_FILE, "w") as f:
+        json.dump(out, f, indent=1)
+        f.write("\n")
+    return out
+
+
+_GDP_V10 = None
+
+
+def gdp_v10(name):
+    global _GDP_V10
+    if _GDP_V10 is None:
+        _GDP_V10 = {}
+        if os.path.exists(GDP_V10_FILE):
+            with open(GDP_V10_FILE) as f:
+                _GDP_V10 = json.load(f)["scores"]
+    return _GDP_V10.get(name)
+
+
 def load():
     if os.path.exists(CACHE):
         with open(CACHE) as f:
@@ -161,7 +260,11 @@ GS_WEIGHTS = {"hle": 10, "lcr": 5}
 # GDP.pdf (all-pass) 5. Both are near their floor for small models, so a model with HLE-Diamond at
 # or below GS5_HLE_D_FLOOR has no GS5. The two scales differ about 3x and are never mixed in one
 # table: ranking.py picks one per tier (GS5_SWITCH).
-GS5_WEIGHTS = {"hleDiamond": 10, "gdpPdfAllPass": 5}
+# Index v5.1 (December 2026) replaced GDP.pdf v1.0 with v1.1 ("not directly comparable") and AA
+# re-ran it on only a few candidates, so GS5 keeps the v1.0 scores pinned in GDP_V10_FILE until
+# v1.1 covers most candidates (the user's call, 2026-12-18; check_changes.py reports coverage).
+# gdpPdfAllPass is the live (v1.1) column; gdpPdfV10 is the pinned one.
+GS5_WEIGHTS = {"hleDiamond": 10, "gdpPdfV10": 5}
 GS5_HLE_D_FLOOR = 0.060
 # Within this many points a current paid model is preferred over a deprecated one, and
 # neighbouring picks are swapped by speed (ranking.py). GS5 spreads about a third as wide as GS.
@@ -185,7 +288,7 @@ def general_score(m):
 
 
 def general_score5(m):
-    vals = {k: m.get(k) for k in GS5_WEIGHTS}
+    vals = {k: m[k] if k in m else gdp_v10(m.get("name")) for k in GS5_WEIGHTS}
     if any(not isinstance(v, (int, float)) for v in vals.values()) or vals["hleDiamond"] <= GS5_HLE_D_FLOOR:
         return None
     return round(100 * sum(vals[k] * w for k, w in GS5_WEIGHTS.items()) / sum(GS5_WEIGHTS.values()), 1)
@@ -271,6 +374,10 @@ def main():
         models = load()
         for q in sys.argv[2:]:
             nearest(models, q)
+    elif cmd == "freeze-gdp-v10":
+        out = freeze_gdp_v10()
+        print(f"{len(out['scores'])} GDP.pdf v1.0 scores pinned to {GDP_V10_FILE}; "
+              f"{len(out['release_pages'])} release pages, missing: {out['missing_release_pages']}")
     elif cmd == "fingerprint":
         models = fetch()
         method = _get(METHODOLOGY)

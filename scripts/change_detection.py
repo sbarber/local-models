@@ -28,6 +28,17 @@ def score_changes(models, candidates):
     return reasons
 
 
+def gdp_v11_coverage(models, candidates):
+    """How many candidates with a GS5 (on pinned GDP.pdf v1.0) AA has scored on GDP.pdf v1.1.
+
+    GS5 moves to Index v5.1's GDP.pdf v1.1 once it covers most of them (the user's call,
+    2026-12-18)."""
+    live = {m["name"]: m for m in models}
+    names = {c["aa_name"] for c in candidates if c.get("aa_name") and c.get("gs5") is not None}
+    covered = sorted(n for n in names if live.get(n, {}).get("gdpPdfAllPass") is not None)
+    return covered, len(names)
+
+
 def updated_models(library, refreshed):
     """Models updated after `refreshed`: a date (YYYY-MM-DD, whole day counted as seen)
     or a UTC time (YYYY-MM-DD HH:MM), so same-day updates after a Refresh are caught."""

@@ -394,16 +394,29 @@ class ChangeDetectionTests(unittest.TestCase):
 
     def test_gs5_uses_v5_evals_with_floor(self):
         # GS5 = HLE-Diamond 10, GDP.pdf 5 (2026-11-27); none at or below the HLE-Diamond floor.
-        m = {"name": "x", "hleDiamond": 0.12, "gdpPdfAllPass": 0.06}
+        m = {"name": "x", "hleDiamond": 0.12, "gdpPdfV10": 0.06}
         self.assertEqual(aa.general_score5(m), 10.0)
         self.assertIsNone(aa.general_score5({**m, "hleDiamond": 0.06}))
-        self.assertIsNone(aa.general_score5({**m, "gdpPdfAllPass": None}))
+        self.assertIsNone(aa.general_score5({**m, "gdpPdfV10": None}))
+
+    def test_gs5_keeps_pinned_gdp_v10_not_live_v11(self):
+        # Index v5.1 replaced GDP.pdf v1.0 with v1.1; GS5 keeps the pinned v1.0 scores (2026-12-18).
+        pinned = json.loads((ROOT / "aa_gdp_pdf_v1_0.json").read_text())["scores"]
+        name = "Inkling 2 Mini"
+        live = {"name": name, "hleDiamond": 0.152, "gdpPdfAllPass": 0.9}
+        self.assertEqual(aa.general_score5(live), round(100 * (0.152 * 10 + pinned[name] * 5) / 15, 1))
+        self.assertIsNone(aa.general_score5({"name": "not pinned", "hleDiamond": 0.2, "gdpPdfAllPass": 0.3}))
+
+    def test_gdp_v11_coverage_counts_gs5_candidates(self):
+        candidates = [{"aa_name": "A", "gs5": 10.0}, {"aa_name": "B", "gs5": 8.0}, {"aa_name": "C", "gs5": None}]
+        models = [{"name": "A", "gdpPdfAllPass": 0.2}, {"name": "B", "gdpPdfAllPass": None}, {"name": "C", "gdpPdfAllPass": 0.1}]
+        self.assertEqual(change_detection.gdp_v11_coverage(models, candidates), (["A"], 2))
 
     def test_gs5_prefers_current_paid_only_within_one_point(self):
         paid = [{"name": "Old", "isOpenWeights": False, "modelCreatorName": "OpenAI", "deprecated": True,
-                 "hleDiamond": 0.10, "gdpPdfAllPass": 0.10},
+                 "hleDiamond": 0.10, "gdpPdfV10": 0.10},
                 {"name": "New", "isOpenWeights": False, "modelCreatorName": "OpenAI",
-                 "hleDiamond": 0.125, "gdpPdfAllPass": 0.10}]
+                 "hleDiamond": 0.125, "gdpPdfV10": 0.10}]
         self.assertEqual(aa.nearest_paid(paid, "gs5", 10.0)[0]["name"], "Old")  # New is 1.7 away
         self.assertEqual(aa.nearest_paid(paid, "gs5", 10.8)[0]["name"], "New")
 
