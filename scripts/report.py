@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 import ranking
-from change_detection import content_hash
+from change_detection import INPUTS, content_hash
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = re.compile(r"<!-- STATE[^\n]*\n.*?\nEND STATE -->", re.S)
@@ -75,6 +75,39 @@ def tables(source):
     return sections
 
 
+def check_context(source, fleet, candidates, ranked):
+    config = source.split("{#config-context}", 1)[1].split("{#config-gpu-limit}", 1)[0]
+    defaults = re.findall(r"(?m)^\| (Macs up to 36 GB; all Dells|Macs 48 GB\+) \| `(\d+)`", config)
+    if defaults != [("Macs up to 36 GB; all Dells", "65536"), ("Macs 48 GB+", "131072")]:
+        raise ValueError("Context defaults must match 64k and 128k fit checks")
+    if ("PARAMETER num_ctx 131072" not in config or '"context": 131072' not in source
+            or "| `OLLAMA_CONTEXT_LENGTH` | `65536` |" not in source):
+        raise ValueError("Context examples disagree with defaults")
+    exceptions = {}
+    for tag, tiers, ctx in re.findall(r"(?m)^\| `([^`]+)` \| ([^|]+) \| `(\d+)` \|$", config):
+        for tier in re.split(r", (?=Mac |Latitude |Windows |Pro Max )", tiers):
+            if (tier, tag) in exceptions:
+                raise ValueError(f"Duplicate context exception: {tier} {tag}")
+            exceptions[tier, tag] = int(ctx)
+    tags = {name: {**tag, "kv_bytes": model["kv_bytes"]}
+            for model in candidates for name, tag in model["tags"].items()}
+    expected = {}
+    for tier, use, pick in ranked:
+        machines = ranking.machines_for_tier(fleet, tier)
+        name = pick["tag"]
+        tag = tags[name]
+        large = tier.startswith("Mac") and min(mem for _, mem in machines) >= 48
+        ctx = 131072 if large else pick["max_context"]
+        if ctx < ranking.CONTEXT:
+            expected[tier, name] = ctx
+        if use == "coding" and (ctx < ranking.CONTEXT or (tier, name) in exceptions):
+            raise ValueError(f"Reduced coding context: {tier} {name}")
+        if not ranking.fits_context(tier, machines, tag, ranking.fit_size(tag), ctx):
+            raise ValueError(f"Recommended context {ctx} does not fit: {tier} {name}")
+    if expected != exceptions:
+        raise ValueError(f"Context exceptions differ from rankings: expected {expected}")
+
+
 def validate(source):
     match = STATE.search(source)
     if match is None or not source.rstrip().endswith(match.group(0)):
@@ -83,6 +116,16 @@ def validate(source):
     if refs != list(range(1, len(refs) + 1)):
         raise ValueError("Sources must be consecutively numbered from 1")
     body = source[:source.index('## Sources {#sources}')]
+    for label, pattern in (("refreshed", r"\*\*Updated:\*\* ([\d-]+)"),
+                           ("opencode_stable", r"OpenCode ([\d.]+) "),
+                           ("ollama_stable", r"Ollama ([\d.]+) ")):
+        visible = re.search(pattern, body.split("<nav", 1)[0])
+        state = re.search(rf"(?m)^{label}: v?(\S+)$", match.group())
+        if not visible or not state or visible[1] != state[1]:
+            raise ValueError(f"Report header disagrees with STATE: {label}")
+    for line in body.splitlines():
+        if ROW.fullmatch(line) and (("low confidence" in line) != ("(vendor)" in line or "(third-party)" in line)):
+            raise ValueError(f"Wrong confidence label: {line}")
     seen = []
     for label, target in CITATIONS.findall(body):
         if label != target or int(label) not in refs:
@@ -97,6 +140,7 @@ def validate(source):
     if len(headings) != len(fleet["tiers"]):
         raise ValueError("Number of tier headings differs from machines.yaml")
     lines = []
+    ranked = []
     for tier in fleet["tiers"]:
         section = next((section for key, section in headings.items() if key.endswith(tier_id(tier))), None)
         if section is None:
@@ -107,6 +151,7 @@ def validate(source):
             if len(actual) != len(expected):
                 raise ValueError(f"{tier} {use}: expected {len(expected)} picks, found {len(actual)}")
             for i, (row, pick) in enumerate(zip(actual, expected), 1):
+                ranked.append((tier, use, pick))
                 n, tag, kind, score, vendor, third_party, flag, display_speed, arena = row
                 if (n, tag, kind, score, vendor, third_party, flag, display_speed, arena) != (
                     i, pick["tag"], pick["kind"], pick["score"],
@@ -116,6 +161,7 @@ def validate(source):
                     raise ValueError(f"{tier} {use} #{i}: table differs from ranking; got {row}, expected {pick}")
                 suffix = (" vendor" if vendor else "") + (" third-party" if third_party else "") + (" flag" if flag else "")
                 lines.append(f"{tier} | {use} | {i} | {tag} | {kind} {score:.1f}{suffix}")
+    check_context(body, fleet, candidates, ranked)
     variants = json.loads((ROOT / "candidates.json").read_text()).get("variants", [])
     for tier in fleet["tiers"]:
         key = next(key for key in headings if key.endswith(tier_id(tier)))
@@ -129,7 +175,7 @@ def validate(source):
         if actual != expected:
             raise ValueError(f"{tier}: third-party builds table differs; expected {expected}, got {actual}")
     prefix, existing = match.group(0).split("[picks]\n", 1)
-    for label, path in (("fleet_sha256", "machines.yaml"), ("candidates_sha256", "candidates.json")):
+    for label, path in INPUTS.items():
         entry = f"{label}: {content_hash(ROOT / path)}"
         if re.search(rf"(?m)^{label}: .*?$", prefix):
             prefix = re.sub(rf"(?m)^{label}: .*?$", entry, prefix)

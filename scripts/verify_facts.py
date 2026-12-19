@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """Check report facts against live sources, so the audit only covers what scripts can't.
 
-Checks: picked tags exist and their sizes match the snapshot (tags page for GGUF,
-registry manifest for MLX); 64k KV-cache sizes match each GGUF header; AA scores
+Checks: exact layer/shard sizes and architecture KV estimates at six contexts; AA scores
 match the snapshot; every Equivalent paid model matches the nearest-paid rule;
 every linked Ollama issue's state matches what the report says about it; LMArena ratings
 shown beside GS match the leaderboard dataset.
 
-Usage: scripts/verify_facts.py [--fetch]   # --fetch refreshes the AA cache first
+Usage: scripts/verify_facts.py [--offline]   # default refreshes AA and checks live sources
 Exit code: 0 = all checks pass, 1 = mismatches or a source could not be read.
 """
 import argparse
 import concurrent.futures
 import json
+from datetime import datetime, timezone
 import re
 import subprocess
 import sys
@@ -20,8 +20,7 @@ import urllib.request
 from pathlib import Path
 
 import aa
-import gguf_kv
-import ollama_library
+import measurements
 from change_detection import score_changes
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -71,10 +70,13 @@ def issue_line_problems(source, states):
             problems.append(f"#{number} is in open_watched_issues but is {states.get(number)}")
     visible = source.split("<!-- STATE", 1)[0]
     for line in visible.splitlines():
-        for number in set(ISSUE.findall(line)):
-            closed_words = re.search(r"\b(closed|fixed)\b", line, re.I)
-            if states.get(number) == "closed" and not closed_words:
-                problems.append(f"#{number} is closed, but its line doesn't say so: {line[:100]}")
+        for clause in re.split(r"; |(?<=\.) ", line):
+            for number in set(ISSUE.findall(clause)):
+                closed_words = re.search(r"\bclosed\b|\bfixed (?:in|by|on)\b", clause, re.I)
+                if states.get(number) == "open" and closed_words:
+                    problems.append(f"#{number} is open but described as closed")
+                if states.get(number) == "closed" and not closed_words:
+                    problems.append(f"#{number} is closed, but its line doesn't say so: {clause[:100]}")
     return problems
 
 
@@ -100,73 +102,58 @@ def issue_state(number, token):
         return number, json.loads(response.read())["state"]
 
 
-def manifest_size_gb(tag):
-    _, data = gguf_kv.manifest(tag)
-    return round(sum(layer["size"] for layer in data["layers"]) / 1e9, 1)
+def check_tags(data, pool):
+    live = measurements.sizes(data, pool)
+    return [f"{tag}: live {live[tag]} bytes, snapshot {info['weight_bytes']}"
+            for model in data["models"] + data["variants"] for tag, info in model["tags"].items()
+            if info["weight_bytes"] != live[tag]]
 
 
-def check_tags(rows, candidates, pool):
-    snapshot = {tag: info for model in candidates for tag, info in model["tags"].items()}
-    tags = sorted({tag for tag, *_ in rows})
-    problems = [f"{tag}: not in candidates.json" for tag in tags if tag not in snapshot]
-    tags = [tag for tag in tags if tag in snapshot]
-    gguf_models = sorted({tag.split(":")[0] for tag in tags if snapshot[tag]["format"] == "gguf"})
-    pages = dict(zip(gguf_models, pool.map(ollama_library.tags, gguf_models)))
-    mlx = [tag for tag in tags if snapshot[tag]["format"] == "mlx"]
-    mlx_sizes = dict(zip(mlx, pool.map(manifest_size_gb, mlx)))
-    for tag in tags:
-        info = snapshot[tag]
-        model, name = tag.split(":")
-        if info["format"] == "mlx":
-            live = mlx_sizes[tag]
-            if live != round(info["size_gb"], 1):
-                problems.append(f"{tag}: manifest size {live} GB, snapshot {info['size_gb']} GB")
-            continue
-        listed = {row[0]: row[1] for row in pages[model]}
-        if name not in listed:
-            problems.append(f"{tag}: not on the tags page")
-        elif listed[name] == "?":
-            problems.append(f"{tag}: the tags page shows no size")
-        elif abs(size_gb(listed[name]) - info["size_gb"]) > 0.0005:
-            problems.append(f"{tag}: tags page says {listed[name]}, snapshot {info['size_gb']} GB")
-    return problems
-
-
-def check_kv(candidates, pool):
-    tags = {}
-    for model in candidates:
-        gguf = [tag for tag, info in model["tags"].items() if info["format"] == "gguf"]
-        if gguf:
-            tags[gguf[0]] = model
-    results = dict(zip(tags, pool.map(lambda tag: gguf_kv.kv_gb(gguf_kv.header(tag)), tags)))
-    problems = []
-    for tag, model in tags.items():
-        for name, info in model["tags"].items():
-            if abs(info["kv64k_gb"] - results[tag]) > 0.02:
-                problems.append(f"{name}: 64k KV {info['kv64k_gb']} GB in snapshot, header gives {results[tag]:.2f} GB")
-    return problems
+def check_kv(data, pool):
+    profiles = measurements.profiles(data, pool)
+    return [f"{model['name']}: KV profile differs from GGUF header" for model in data["models"]
+            if model["kv_bytes"] != profiles[model["name"]]]
 
 
 ARENA = ("https://datasets-server.huggingface.co/rows?dataset=lmarena-ai/leaderboard-dataset"
          "&config=text_style_control&split=latest&offset={}&length=100")
 
 
+def resolve_arena(rows):
+    groups = {}
+    for row in rows:
+        groups.setdefault(row["model_name"], []).append(row)
+    result = {}
+    for name, matches in groups.items():
+        if len(matches) > 1:
+            matches.sort(key=lambda r: r["vote_count"], reverse=True)
+            if matches[0]["vote_count"] == matches[1]["vote_count"]:
+                raise ValueError(f"Ambiguous LMArena rows for {name}: tied vote counts")
+            print(f"LMArena: {name}: {len(matches)} entries, using {matches[0]['vote_count']} votes", file=sys.stderr)
+        result[name] = matches[0]
+    return result
+
+
 def arena_ratings():
     """Overall-category LMArena text (style control) ratings; overall rows come first."""
-    ratings, offset = {}, 0
+    ratings, offset = [], 0
     while True:
         with urllib.request.urlopen(ARENA.format(offset), timeout=60) as response:
             rows = [r["row"] for r in json.loads(response.read())["rows"]]
         overall = [r for r in rows if r["category"] == "overall"]
-        ratings.update({r["model_name"]: r for r in overall})
+        ratings.extend(overall)
         if not rows or len(overall) < len(rows):
-            return ratings
+            if not ratings or len({row["leaderboard_publish_date"] for row in ratings}) != 1:
+                raise ValueError("Empty or inconsistent LMArena snapshot")
+            return resolve_arena(ratings)
         offset += 100
 
 
-def check_arena(candidates):
+def check_arena(candidates, date):
     live = arena_ratings()
     problems = []
+    if next(iter(live.values()))["leaderboard_publish_date"] != date:
+        problems.append(f"LMArena publication date differs from {date}")
     for model in candidates:
         arena = model.get("arena")
         if not arena:
@@ -183,24 +170,37 @@ def check_arena(candidates):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--fetch", action="store_true", help="refresh the AA cache before checking")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--fetch", action="store_true", help="refresh AA (default)")
+    modes.add_argument("--offline", action="store_true", help="only compare AA data from an existing local cache")
     args = parser.parse_args()
     source = (ROOT / "report.md").read_text()
-    candidates = json.loads((ROOT / "candidates.json").read_text())["models"]
-    models = aa.fetch() if args.fetch else aa.load()
+    data = json.loads((ROOT / "candidates.json").read_text())
+    candidates = data["models"]
+    if args.offline and not Path(aa.CACHE).is_file():
+        parser.error("Offline check requires a populated AA cache")
+    models = json.loads(Path(aa.CACHE).read_text()) if args.offline else aa.fetch()
+    stamp = datetime.fromtimestamp(Path(aa.CACHE).stat().st_mtime, timezone.utc)
+    print(f"AA {'offline cache only' if args.offline else 'live'}, cache written {stamp.isoformat()}")
     rows = table_rows(source)
-    token = github_token()
+    if not rows:
+        parser.error("No ranked rows found")
     results = {}
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
         checks = {
-            "Tags and sizes": lambda: check_tags(rows, candidates, pool),
-            "KV cache at 64k": lambda: check_kv(candidates, pool),
             "AA scores": lambda: score_changes(models, candidates),
             "Equivalent paid models": lambda: check_equivalents(rows, models),
-            "LMArena ratings": lambda: check_arena(candidates),
-            "Issue states": lambda: issue_line_problems(
-                source, dict(pool.map(lambda n: issue_state(n, token), sorted(issue_numbers(source))))),
         }
+        if not args.offline:
+            token = github_token()
+            date = re.search(r"(?m)^lmarena_publish_date: (\S+)", source)[1]
+            checks.update({
+                "Tags and sizes": lambda: check_tags(data, pool),
+                "KV cache 4k–128k": lambda: check_kv(data, pool),
+                "LMArena ratings": lambda: check_arena(candidates, date),
+                "Issue states": lambda: issue_line_problems(
+                    source, dict(pool.map(lambda n: issue_state(n, token), sorted(issue_numbers(source))))),
+            })
         for name, check in checks.items():
             try:
                 results[name] = check()

@@ -20,7 +20,9 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
+from pathlib import Path
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -48,7 +50,7 @@ def _rsc(url, get=None):
     html = (get or _get)(url)
     chunks = re.findall(r'self\.__next_f\.push\(\[1,(".*?")\]\)</script>', html, flags=re.S)
     if not chunks:
-        sys.exit(f"AA page format changed: no self.__next_f chunks found in {url}. Update scripts/aa.py.")
+        raise ValueError(f"AA page format changed: no self.__next_f chunks found in {url}. Update scripts/aa.py.")
     return "".join(json.loads(c) for c in chunks)
 
 
@@ -81,11 +83,11 @@ def flatten_scores(m):
 def _scored_array(txt, key, url):
     i = txt.find(f'"{key}":[{{')
     if i < 0:
-        sys.exit(f'AA page format changed: no "{key}":[ array in {url}. Update scripts/aa.py.')
+        raise ValueError(f'AA page format changed: no "{key}":[ array in {url}. Update scripts/aa.py.')
     arr, _ = json.JSONDecoder().raw_decode(txt[i + len(key) + 3:])
     arr = [flatten_scores(m) for m in arr if isinstance(m, dict)]  # a model page refers to itself by "$" reference
     if not (arr and "intelligenceIndex" in arr[0] and "terminalBench21" in arr[0]):
-        sys.exit(f'AA page format changed: "{key}" array in {url} has no score fields. Update scripts/aa.py.')
+        raise ValueError(f'AA page format changed: "{key}" array in {url} has no score fields. Update scripts/aa.py.')
     return arr
 
 
@@ -99,7 +101,7 @@ def _releases():
             r.setdefault("deprecated", r.get("isDeprecated"))
         if any(r.get("deprecated") for r in arr):
             return arr
-    sys.exit(f'AA page format changed: no "releases" array with deprecated releases in {RELEASES}. Update scripts/aa.py.')
+    raise ValueError(f'AA page format changed: no "releases" array with deprecated releases in {RELEASES}. Update scripts/aa.py.')
 
 
 def _slug(m):
@@ -120,6 +122,20 @@ def _release_models(release):
     return rows
 
 
+def atomic_json(path, data, indent=None):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    stream = tempfile.NamedTemporaryFile("w", dir=path.parent, delete=False)
+    temp = Path(stream.name)
+    try:
+        with stream:
+            json.dump(data, stream, indent=indent, allow_nan=False)
+            stream.write("\n")
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
 def fetch():
     # Since October 2026 the leaderboard embeds only current models ("initialModels").
     # Since November 2026 deprecated models are scored only on their own model page
@@ -127,6 +143,8 @@ def fetch():
     # the releases page lists every deprecated release with its model names.
     models = _scored_array(_rsc(URL), "initialModels", URL)
     known = {m["name"] for m in models}
+    if len(known) != len(models):
+        raise ValueError("Duplicate AA leaderboard names")
     current = {_slug(m) for m in models}
     releases = [r for r in _releases() if r["slug"] not in current]
     with ThreadPoolExecutor(max_workers=12) as pool:
@@ -135,9 +153,12 @@ def fetch():
                 if m["name"] not in known:
                     known.add(m["name"])
                     models.append(m)
-    os.makedirs(os.path.dirname(CACHE), exist_ok=True)
-    with open(CACHE, "w") as f:
-        json.dump(models, f)
+    for key in ("hle", "lcr", "hleDiamond", "gdpPdfAllPass", "terminalBench21"):
+        if not any(valid_score(m.get(key)) for m in models):
+            raise ValueError(f"AA has no usable {key} values; retaining previous cache")
+        if any(m.get(key) is not None and not valid_score(m[key]) for m in models):
+            raise ValueError(f"Invalid AA {key} data; retaining previous cache")
+    atomic_json(CACHE, models)
     return models
 
 
@@ -164,6 +185,23 @@ def _wayback(url, cutoff):
     return f"https://web.archive.org/web/{stamps[-1]}id_/{url}", stamps[-1]
 
 
+def save_archive(out):
+    global _GDP_V10
+    if out["missing_release_pages"] or not out["scores"] or out["cutoff"] != GDP_V10_CUTOFF:
+        raise ValueError(f"Incomplete or unexpected GDP capture: {out['missing_release_pages']}")
+    if not all(valid_score(value) for value in out["scores"].values()):
+        raise ValueError("Invalid GDP score")
+    path = Path(GDP_V10_FILE)
+    if path.exists():
+        old = json.loads(path.read_text())
+        if (old["cutoff"] != out["cutoff"] or old["leaderboard"] != out["leaderboard"]
+                or not old["release_pages"].items() <= out["release_pages"].items()
+                or not old["scores"].items() <= out["scores"].items()):
+            raise ValueError("Refusing to remove or change pinned GDP scores or sources")
+    atomic_json(path, out, indent=1)
+    _GDP_V10 = None
+
+
 def freeze_gdp_v10(cutoff=GDP_V10_CUTOFF):
     """Pin GDP.pdf v1.0 all-pass scores from the Wayback Machine's last Index v5.0.2 captures.
 
@@ -171,6 +209,8 @@ def freeze_gdp_v10(cutoff=GDP_V10_CUTOFF):
     page captures, for the candidates' releases and every paid creator's release (the
     Equivalent paid model pool)."""
     board, _ = _wayback(URL, cutoff)
+    if not board:
+        raise ValueError("No archived AA leaderboard")
     txt = _rsc(board, _get_patient)
     if "v5.0.2" not in txt:
         sys.exit(f"{board} is not an Index v5.0.2 capture")
@@ -186,10 +226,7 @@ def freeze_gdp_v10(cutoff=GDP_V10_CUTOFF):
         url, _ = _wayback(f"https://artificialanalysis.ai/models/{slug}", cutoff)
         if not url:
             return slug, None, []
-        try:
-            arr = _scored_array(_rsc(url, _get_patient), "initialModels", url)
-        except SystemExit:
-            return slug, url, []
+        arr = _scored_array(_rsc(url, _get_patient), "initialModels", url)
         return slug, url, [m for m in arr if _slug(m) == slug]
 
     pages, missing = {}, []
@@ -212,9 +249,7 @@ def freeze_gdp_v10(cutoff=GDP_V10_CUTOFF):
         "missing_release_pages": missing,
         "scores": {k: v for k, v in sorted(scores.items()) if v is not None},
     }
-    with open(GDP_V10_FILE, "w") as f:
-        json.dump(out, f, indent=1)
-        f.write("\n")
+    save_archive(out)
     return out
 
 
@@ -280,16 +315,21 @@ def omni_penalty(m):
     return (c - OMNI_PENALTY * wrong + OMNI_PENALTY) / (1 + OMNI_PENALTY)
 
 
+def valid_score(value):
+    return type(value) in (int, float) and 0 <= value <= 1
+
+
 def general_score(m):
     vals = {k: (omni_penalty(m) if k == "omniPenalty" else m.get(k)) for k in GS_WEIGHTS}
-    if any(not isinstance(v, (int, float)) for v in vals.values()):
+    if not all(map(valid_score, vals.values())):
         return None
     return round(100 * sum(vals[k] * w for k, w in GS_WEIGHTS.items()) / sum(GS_WEIGHTS.values()), 1)
 
 
 def general_score5(m):
-    vals = {k: m[k] if k in m else gdp_v10(m.get("name")) for k in GS5_WEIGHTS}
-    if any(not isinstance(v, (int, float)) for v in vals.values()) or vals["hleDiamond"] <= GS5_HLE_D_FLOOR:
+    vals = {"hleDiamond": m.get("hleDiamond"),
+            "gdpPdfV10": m["gdpPdfV10"] if "gdpPdfV10" in m else gdp_v10(m.get("name"))}
+    if not all(map(valid_score, vals.values())) or vals["hleDiamond"] <= GS5_HLE_D_FLOOR:
         return None
     return round(100 * sum(vals[k] * w for k, w in GS5_WEIGHTS.items()) / sum(GS5_WEIGHTS.values()), 1)
 
@@ -333,7 +373,7 @@ def nearest_paid(models, key, score):
     # Within the score's tolerance (3 points; 1 for GS5): prefer current over deprecated,
     # then closest. Beyond it: closest wins outright.
     def rank(p):
-        d = abs(p[key] - score)
+        d = round(abs(p[key] - score), 1)
         # Name breaks exact ties, so the choice doesn't depend on AA's list order.
         if d <= TOLERANCE[key]:
             return (0, bool(p["deprecated"]), d, p["name"])

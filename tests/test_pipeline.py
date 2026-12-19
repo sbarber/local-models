@@ -37,7 +37,7 @@ class RankingTests(unittest.TestCase):
             self.assertTrue(model["tags"])
             for tag, info in model["tags"].items():
                 self.assertIn(":", tag)
-                self.assertGreater(info["size_gb"], 0)
+                self.assertGreater(info["weight_bytes"], 0)
                 self.assertIn(info["format"], ("gguf", "mlx"))
 
     def test_two_bit_tags_are_vendor_qad_releases_only(self):
@@ -172,11 +172,11 @@ class ContextTests(unittest.TestCase):
         model = {**self.MODEL, "tags": {"dense:q4": {"format": "gguf", "size_gb": 4.8, "kv64k_gb": 60}}}
         self.assertFalse(ranking.rank(self.fleet(8), [model], "Mac test", "general"))
 
-    def test_vram_speed_requires_context_in_vram_for_coding(self):
+    def test_vram_speed_requires_selected_context_in_vram(self):
         machine = {"gpu_vram_gb": 24, "gpu_bandwidth_gbs": 896, "bandwidth_gbs": 100}
         tag = {"kv64k_gb": 8}
-        self.assertEqual(ranking.bandwidth(machine, 17, tag, "general"), 896)
-        self.assertEqual(ranking.bandwidth(machine, 17, tag, "coding"), 100)
+        self.assertEqual(ranking.bandwidth(machine, 17 * ranking.GB, tag, 32768), 896)
+        self.assertEqual(ranking.bandwidth(machine, 17 * ranking.GB, tag, 65536), 100)
 
     def test_host_backed_table_is_not_gpu_memory_unless_load_check_counts_it(self):
         model = {"name": "ple", "total": 50, "active": 3, "table_params": 20, "gs": 20.0, "tb": None,
@@ -348,7 +348,9 @@ class ChangeDetectionTests(unittest.TestCase):
 
     def test_release_page_failure_cannot_silently_drop_scores(self):
         release = {"slug": "old", "modelNames": ["Old (High)"]}
-        with mock.patch.object(aa, "_rsc", side_effect=HTTPError("https://example.test", 429, "rate limited", {}, None)):
+        error = HTTPError("https://example.test", 429, "rate limited", {}, None)
+        self.addCleanup(error.close)
+        with mock.patch.object(aa, "_rsc", side_effect=error):
             with self.assertRaises(HTTPError):
                 aa._release_models(release)
 

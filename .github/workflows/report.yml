@@ -36,13 +36,17 @@ jobs:
           python3 scripts/report.py --check
       - name: Prepare the public site
         if: github.event_name != 'pull_request'
+        id: site
         run: |
           mkdir site
           cp index.html local-models-report.html .nojekyll site/
+          echo "sha256=$(sha256sum site/local-models-report.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
           path: site
+    outputs:
+      sha256: ${{ steps.site.outputs.sha256 }}
 
   deploy:
     if: github.event_name != 'pull_request'
@@ -57,12 +61,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-      - name: Confirm the published report is reachable
+      - name: Confirm Pages serves the verified report
+        env:
+          EXPECTED: ${{ needs.verify.outputs.sha256 }}
         run: |
           base="${{ steps.deployment.outputs.page_url }}"
           url="${base%/}/local-models-report.html"
           for attempt in 1 2 3 4 5; do
-            if curl --fail --location --silent --show-error "$url" | grep '<h1 id="local-models-report">' > /dev/null; then
+            if curl -fsSL --max-time 30 "$url?revision=$GITHUB_SHA" -o published.html &&
+               echo "$EXPECTED  published.html" | sha256sum --check -; then
               exit 0
             fi
             sleep 10

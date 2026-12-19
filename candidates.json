@@ -1,5 +1,5 @@
 {
-  "source_date": "2026-12-18",
+  "source_date": "2026-12-19",
   "models": [
     {
       "name": "qwen3.5:0.8b",
@@ -11,19 +11,25 @@
       "flag": false,
       "tags": {
         "qwen3.5:0.8b-q8_0": {
-          "size_gb": 1.0,
           "format": "gguf",
-          "kv64k_gb": 0.81
+          "weight_bytes": 1019201245
         },
         "qwen3.5:0.8b-nvfp4": {
-          "size_gb": 1.01,
           "format": "mlx",
-          "kv64k_gb": 0.81
+          "weight_bytes": 1011146439
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Qwen3.5 0.8B (Reasoning)"
+      "aa_name": "Qwen3.5 0.8B (Reasoning)",
+      "kv_bytes": {
+        "4096": 50331648,
+        "8192": 100663296,
+        "16384": 201326592,
+        "32768": 402653184,
+        "65536": 805306368,
+        "131072": 1610612736
+      }
     },
     {
       "name": "qwen3.5:2b",
@@ -35,19 +41,25 @@
       "flag": false,
       "tags": {
         "qwen3.5:2b-q4_K_M": {
-          "size_gb": 1.9,
           "format": "gguf",
-          "kv64k_gb": 0.81
+          "weight_bytes": 1945781181
         },
         "qwen3.5:2b-nvfp4": {
-          "size_gb": 2.47,
           "format": "mlx",
-          "kv64k_gb": 0.81
+          "weight_bytes": 2474562702
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Qwen3.5 2B (Reasoning)"
+      "aa_name": "Qwen3.5 2B (Reasoning)",
+      "kv_bytes": {
+        "4096": 50331648,
+        "8192": 100663296,
+        "16384": 201326592,
+        "32768": 402653184,
+        "65536": 805306368,
+        "131072": 1610612736
+      }
     },
     {
       "name": "qwen3.5:4b",
@@ -59,19 +71,25 @@
       "flag": false,
       "tags": {
         "qwen3.5:4b-q4_K_M": {
-          "size_gb": 3.3,
           "format": "gguf",
-          "kv64k_gb": 2.15
+          "weight_bytes": 3324173757
         },
         "qwen3.5:4b-nvfp4": {
-          "size_gb": 3.97,
           "format": "mlx",
-          "kv64k_gb": 2.15
+          "weight_bytes": 3973304734
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Qwen3.5 4B (Reasoning)"
+      "aa_name": "Qwen3.5 4B (Reasoning)",
+      "kv_bytes": {
+        "4096": 134217728,
+        "8192": 268435456,
+        "16384": 536870912,
+        "32768": 1073741824,
+        "65536": 2147483648,
+        "131072": 4294967296
+      }
     },
     {
       "name": "qwen3.5:9b",
@@ -83,19 +101,25 @@
       "flag": false,
       "tags": {
         "qwen3.5:9b-q4_K_M": {
-          "size_gb": 6.6,
           "format": "gguf",
-          "kv64k_gb": 2.15
+          "weight_bytes": 6550825373
         },
         "qwen3.5:9b-nvfp4": {
-          "size_gb": 7.15,
           "format": "mlx",
-          "kv64k_gb": 2.15
+          "weight_bytes": 7152646325
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Qwen3.5 9B (Reasoning)"
+      "aa_name": "Qwen3.5 9B (Reasoning)",
+      "kv_bytes": {
+        "4096": 134217728,
+        "8192": 268435456,
+        "16384": 536870912,
+        "32768": 1073741824,
+        "65536": 2147483648,
+        "131072": 4294967296
+      }
     },
     {
       "name": "qwen3.5:27b",
@@ -107,19 +131,16 @@
       "flag": false,
       "tags": {
         "qwen3.5:27b-q4_K_M": {
-          "size_gb": 17.0,
           "format": "gguf",
-          "kv64k_gb": 4.29
+          "weight_bytes": 17478556413
         },
         "qwen3.5:27b-nvfp4": {
-          "size_gb": 19.76,
           "format": "mlx",
-          "kv64k_gb": 4.29
+          "weight_bytes": 19763237253
         },
         "qwen3.5:27b-int4": {
-          "size_gb": 16.07,
           "format": "mlx",
-          "kv64k_gb": 4.29
+          "weight_bytes": 16074134120
         }
       },
       "tag_tb": {},
@@ -129,6 +150,14 @@
         "name": "Qwen3.5-27B",
         "rating": 1409,
         "ci": 4
+      },
+      "kv_bytes": {
+        "4096": 268435456,
+        "8192": 536870912,
+        "16384": 1073741824,
+        "32768": 2147483648,
+        "65536": 4294967296,
+        "131072": 8589934592
       }
     },
     {
@@ -141,19 +170,16 @@
       "flag": false,
       "tags": {
         "qwen3.5:35b-a3b-q4_K_M": {
-          "size_gb": 22.0,
           "format": "gguf",
-          "kv64k_gb": 1.34
+          "weight_bytes": 22069591997
         },
         "qwen3.5:35b-a3b-nvfp4": {
-          "size_gb": 21.91,
           "format": "mlx",
-          "kv64k_gb": 1.34
+          "weight_bytes": 21909193959
         },
         "qwen3.5:35b-a3b-int4": {
-          "size_gb": 20.41,
           "format": "mlx",
-          "kv64k_gb": 1.34
+          "weight_bytes": 20411261454
         }
       },
       "tag_tb": {},
@@ -163,6 +189,14 @@
         "name": "Qwen3.5-35B-A3B",
         "rating": 1394,
         "ci": 4
+      },
+      "kv_bytes": {
+        "4096": 83886080,
+        "8192": 167772160,
+        "16384": 335544320,
+        "32768": 671088640,
+        "65536": 1342177280,
+        "131072": 2684354560
       }
     },
     {
@@ -175,9 +209,8 @@
       "flag": false,
       "tags": {
         "qwen3.5:122b-a10b-q4_K_M": {
-          "size_gb": 81.0,
           "format": "gguf",
-          "kv64k_gb": 1.61
+          "weight_bytes": 81370035877
         }
       },
       "tag_tb": {},
@@ -187,6 +220,14 @@
         "name": "Qwen3.5-122B-A10B",
         "rating": 1417,
         "ci": 4
+      },
+      "kv_bytes": {
+        "4096": 100663296,
+        "8192": 201326592,
+        "16384": 402653184,
+        "32768": 805306368,
+        "65536": 1610612736,
+        "131072": 3221225472
       }
     },
     {
@@ -199,19 +240,25 @@
       "flag": false,
       "tags": {
         "qwen3.6:27b-q4_K_M": {
-          "size_gb": 17.0,
           "format": "gguf",
-          "kv64k_gb": 4.29
+          "weight_bytes": 17420432281
         },
         "qwen3.6:27b-nvfp4": {
-          "size_gb": 18.79,
           "format": "mlx",
-          "kv64k_gb": 4.29
+          "weight_bytes": 18785065845
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Qwen3.6 27B (Reasoning)"
+      "aa_name": "Qwen3.6 27B (Reasoning)",
+      "kv_bytes": {
+        "4096": 268435456,
+        "8192": 536870912,
+        "16384": 1073741824,
+        "32768": 2147483648,
+        "65536": 4294967296,
+        "131072": 8589934592
+      }
     },
     {
       "name": "qwen3.6:35b-a3b",
@@ -223,19 +270,25 @@
       "flag": false,
       "tags": {
         "qwen3.6:35b-a3b-q4_K_M": {
-          "size_gb": 24.0,
           "format": "gguf",
-          "kv64k_gb": 1.34
+          "weight_bytes": 23938333115
         },
         "qwen3.6:35b-a3b-nvfp4": {
-          "size_gb": 23.11,
           "format": "mlx",
-          "kv64k_gb": 1.34
+          "weight_bytes": 23105798706
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Qwen3.6 35B A3B (Reasoning)"
+      "aa_name": "Qwen3.6 35B A3B (Reasoning)",
+      "kv_bytes": {
+        "4096": 83886080,
+        "8192": 167772160,
+        "16384": 335544320,
+        "32768": 671088640,
+        "65536": 1342177280,
+        "131072": 2684354560
+      }
     },
     {
       "name": "qwen3.8:27b",
@@ -247,14 +300,12 @@
       "flag": false,
       "tags": {
         "qwen3.8:27b-q4_K_M": {
-          "size_gb": 18.0,
           "format": "gguf",
-          "kv64k_gb": 4.29
+          "weight_bytes": 17741871917
         },
         "qwen3.8:27b-nvfp4": {
-          "size_gb": 18.17,
           "format": "mlx",
-          "kv64k_gb": 4.29
+          "weight_bytes": 18174721596
         }
       },
       "tag_tb": {},
@@ -264,6 +315,14 @@
         "name": "Qwen3.8-27B",
         "rating": 1435,
         "ci": 4
+      },
+      "kv_bytes": {
+        "4096": 268435456,
+        "8192": 536870912,
+        "16384": 1073741824,
+        "32768": 2147483648,
+        "65536": 4294967296,
+        "131072": 8589934592
       }
     },
     {
@@ -276,22 +335,28 @@
       "flag": false,
       "tags": {
         "qwen3.8-flash-next:125b-a6b-q4_K_M": {
-          "size_gb": 120.0,
           "format": "gguf",
-          "kv64k_gb": 1.61,
-          "host_table_gb": 35.2
+          "host_table_gb": 35.2,
+          "weight_bytes": 120058268208
         },
         "qwen3.8-flash-next:125b-a6b-nvfp4": {
-          "size_gb": 104.852,
           "format": "mlx",
-          "kv64k_gb": 1.61,
-          "host_table_gb": 28.8
+          "host_table_gb": 28.8,
+          "weight_bytes": 104852541577
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
       "aa_name": "Qwen3.8-Flash-Next",
-      "table_params": 51
+      "table_params": 51,
+      "kv_bytes": {
+        "4096": 100663296,
+        "8192": 201326592,
+        "16384": 402653184,
+        "32768": 805306368,
+        "65536": 1610612736,
+        "131072": 3221225472
+      }
     },
     {
       "name": "gemma4:e2b",
@@ -303,19 +368,25 @@
       "flag": false,
       "tags": {
         "gemma4:e2b-it-qat": {
-          "size_gb": 4.3,
           "format": "gguf",
-          "kv64k_gb": 0.97
+          "weight_bytes": 4336357640
         },
         "gemma4:e2b-nvfp4": {
-          "size_gb": 7.48,
           "format": "mlx",
-          "kv64k_gb": 0.97
+          "weight_bytes": 7476594888
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Gemma 4 E2B (Reasoning)"
+      "aa_name": "Gemma 4 E2B (Reasoning)",
+      "kv_bytes": {
+        "4096": 88080384,
+        "8192": 146800640,
+        "16384": 264241152,
+        "32768": 499122176,
+        "65536": 968884224,
+        "131072": 1908408320
+      }
     },
     {
       "name": "gemma4:e4b",
@@ -327,19 +398,25 @@
       "flag": false,
       "tags": {
         "gemma4:e4b-it-qat": {
-          "size_gb": 6.1,
           "format": "gguf",
-          "kv64k_gb": 1.95
+          "weight_bytes": 6146501256
         },
         "gemma4:e4b-nvfp4": {
-          "size_gb": 9.46,
           "format": "mlx",
-          "kv64k_gb": 1.95
+          "weight_bytes": 9461575918
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Gemma 4 E4B (Reasoning)"
+      "aa_name": "Gemma 4 E4B (Reasoning)",
+      "kv_bytes": {
+        "4096": 190840832,
+        "8192": 308281344,
+        "16384": 543162368,
+        "32768": 1012924416,
+        "65536": 1952448512,
+        "131072": 3831496704
+      }
     },
     {
       "name": "gemma4:12b",
@@ -351,19 +428,25 @@
       "flag": false,
       "tags": {
         "gemma4:12b-it-qat": {
-          "size_gb": 7.2,
           "format": "gguf",
-          "kv64k_gb": 1.74
+          "weight_bytes": 7151003208
         },
         "gemma4:12b-nvfp4": {
-          "size_gb": 7.71,
           "format": "mlx",
-          "kv64k_gb": 1.74
+          "weight_bytes": 7714091072
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Gemma 4 12B (Reasoning)"
+      "aa_name": "Gemma 4 12B (Reasoning)",
+      "kv_bytes": {
+        "4096": 738197504,
+        "8192": 805306368,
+        "16384": 939524096,
+        "32768": 1207959552,
+        "65536": 1744830464,
+        "131072": 2818572288
+      }
     },
     {
       "name": "gemma4:26b-a4b",
@@ -375,14 +458,12 @@
       "flag": false,
       "tags": {
         "gemma4:26b-a4b-it-qat": {
-          "size_gb": 16.0,
           "format": "gguf",
-          "kv64k_gb": 1.76
+          "weight_bytes": 15634199400
         },
         "gemma4:26b-nvfp4": {
-          "size_gb": 16.15,
           "format": "mlx",
-          "kv64k_gb": 1.76
+          "weight_bytes": 16146867064
         }
       },
       "tag_tb": {},
@@ -392,6 +473,14 @@
         "name": "Gemma 4 26B A4B",
         "rating": 1438,
         "ci": 7
+      },
+      "kv_bytes": {
+        "4096": 503316480,
+        "8192": 587202560,
+        "16384": 754974720,
+        "32768": 1090519040,
+        "65536": 1761607680,
+        "131072": 3103784960
       }
     },
     {
@@ -404,14 +493,12 @@
       "flag": false,
       "tags": {
         "gemma4:31b-it-qat": {
-          "size_gb": 19.0,
           "format": "gguf",
-          "kv64k_gb": 7.05
+          "weight_bytes": 18851735688
         },
         "gemma4:31b-nvfp4": {
-          "size_gb": 19.42,
           "format": "mlx",
-          "kv64k_gb": 7.05
+          "weight_bytes": 19424434468
         }
       },
       "tag_tb": {},
@@ -419,8 +506,16 @@
       "aa_name": "Gemma 4 31B (Reasoning)",
       "arena": {
         "name": "Gemma 4 31B",
-        "rating": 1452,
+        "rating": 1453,
         "ci": 7
+      },
+      "kv_bytes": {
+        "4096": 2013265920,
+        "8192": 2348810240,
+        "16384": 3019898880,
+        "32768": 4362076160,
+        "65536": 7046430720,
+        "131072": 12415139840
       }
     },
     {
@@ -433,14 +528,12 @@
       "flag": false,
       "tags": {
         "muse-glimmer:30b-q4_K_M": {
-          "size_gb": 18.0,
           "format": "gguf",
-          "kv64k_gb": 0.95
+          "weight_bytes": 18157010026
         },
         "muse-glimmer:30b-nvfp4": {
-          "size_gb": 17.27,
           "format": "mlx",
-          "kv64k_gb": 0.95
+          "weight_bytes": 17272402960
         }
       },
       "tag_tb": {},
@@ -450,6 +543,14 @@
         "name": "Muse Glimmer",
         "rating": 1425,
         "ci": 10
+      },
+      "kv_bytes": {
+        "4096": 136314880,
+        "8192": 190840832,
+        "16384": 299892736,
+        "32768": 517996544,
+        "65536": 954204160,
+        "131072": 1826619392
       }
     },
     {
@@ -462,14 +563,12 @@
       "flag": false,
       "tags": {
         "nemotron-3.5-super:120b-a12b-q4_K_M": {
-          "size_gb": 90.0,
           "format": "gguf",
-          "kv64k_gb": 0.6
+          "weight_bytes": 90153518159
         },
         "nemotron-3.5-super:120b-a12b-nvfp4": {
-          "size_gb": 79.56,
           "format": "mlx",
-          "kv64k_gb": 0.6
+          "weight_bytes": 79557986601
         }
       },
       "tag_tb": {
@@ -482,6 +581,14 @@
         "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
         "rating": 1415,
         "ci": 10
+      },
+      "kv_bytes": {
+        "4096": 37748736,
+        "8192": 75497472,
+        "16384": 150994944,
+        "32768": 301989888,
+        "65536": 603979776,
+        "131072": 1207959552
       }
     },
     {
@@ -494,14 +601,12 @@
       "flag": false,
       "tags": {
         "nemotron-3.5-lightning:30b-a3b-q4_K_M": {
-          "size_gb": 25.0,
           "format": "gguf",
-          "kv64k_gb": 0.47
+          "weight_bytes": 25430749137
         },
         "nemotron-3.5-lightning:30b-a3b-nvfp4": {
-          "size_gb": 19.073,
           "format": "mlx",
-          "kv64k_gb": 0.47
+          "weight_bytes": 19072744340
         }
       },
       "tag_tb": {},
@@ -511,6 +616,14 @@
         "name": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B (NVFP4)",
         "rating": 1351,
         "ci": 5
+      },
+      "kv_bytes": {
+        "4096": 29360128,
+        "8192": 58720256,
+        "16384": 117440512,
+        "32768": 234881024,
+        "65536": 469762048,
+        "131072": 939524096
       }
     },
     {
@@ -523,18 +636,25 @@
       "flag": false,
       "tags": {
         "nemotron-3.5-bolt:74b-a9b-iq2": {
-          "size_gb": 25.0,
           "format": "gguf",
-          "kv64k_gb": 0.54,
           "mac": false,
           "bits": 2,
-          "vendor_qad": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF"
+          "vendor_qad": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF",
+          "weight_bytes": 24750264497
         }
       },
       "tag_tb": {},
       "score_source": "vendor",
       "aa_name": "Nemotron 3.5 Bolt 74B-A9B",
-      "tb_harness": "unstated"
+      "tb_harness": "unstated",
+      "kv_bytes": {
+        "4096": 33554432,
+        "8192": 67108864,
+        "16384": 134217728,
+        "32768": 268435456,
+        "65536": 536870912,
+        "131072": 1073741824
+      }
     },
     {
       "name": "north-mini-code-1.0",
@@ -546,19 +666,25 @@
       "flag": false,
       "tags": {
         "north-mini-code-1.0:q4_K_M": {
-          "size_gb": 19.0,
           "format": "gguf",
-          "kv64k_gb": 2.05
+          "weight_bytes": 18593966525
         },
         "north-mini-code-1.0:mlx-nvfp4": {
-          "size_gb": 19.74,
           "format": "mlx",
-          "kv64k_gb": 2.05
+          "weight_bytes": 19738127326
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "North Mini Code"
+      "aa_name": "North Mini Code",
+      "kv_bytes": {
+        "4096": 411041792,
+        "8192": 520093696,
+        "16384": 738197504,
+        "32768": 1174405120,
+        "65536": 2046820352,
+        "131072": 3791650816
+      }
     },
     {
       "name": "granite4.2:3b",
@@ -570,9 +696,8 @@
       "flag": false,
       "tags": {
         "granite4.2:3b-q4_K_M": {
-          "size_gb": 2.2,
           "format": "gguf",
-          "kv64k_gb": 5.37
+          "weight_bytes": 2244023548
         }
       },
       "tag_tb": {},
@@ -582,6 +707,14 @@
         "name": "Granite 4.2 3B",
         "rating": 1290,
         "ci": 12
+      },
+      "kv_bytes": {
+        "4096": 335544320,
+        "8192": 671088640,
+        "16384": 1342177280,
+        "32768": 2684354560,
+        "65536": 5368709120,
+        "131072": 10737418240
       }
     },
     {
@@ -594,9 +727,8 @@
       "flag": false,
       "tags": {
         "granite4.2:8b-q4_K_M": {
-          "size_gb": 5.3,
           "format": "gguf",
-          "kv64k_gb": 10.74
+          "weight_bytes": 5347929340
         }
       },
       "tag_tb": {},
@@ -604,8 +736,16 @@
       "aa_name": "Granite 4.2 8B",
       "arena": {
         "name": "Granite 4.2 8B",
-        "rating": 1289,
+        "rating": 1290,
         "ci": 11
+      },
+      "kv_bytes": {
+        "4096": 671088640,
+        "8192": 1342177280,
+        "16384": 2684354560,
+        "32768": 5368709120,
+        "65536": 10737418240,
+        "131072": 21474836480
       }
     },
     {
@@ -618,9 +758,8 @@
       "flag": false,
       "tags": {
         "granite4.2:30b": {
-          "size_gb": 18.0,
           "format": "gguf",
-          "kv64k_gb": 17.18
+          "weight_bytes": 17721466716
         }
       },
       "tag_tb": {},
@@ -630,6 +769,14 @@
         "name": "Granite 4.2 30B",
         "rating": 1339,
         "ci": 11
+      },
+      "kv_bytes": {
+        "4096": 1073741824,
+        "8192": 2147483648,
+        "16384": 4294967296,
+        "32768": 8589934592,
+        "65536": 17179869184,
+        "131072": 34359738368
       }
     },
     {
@@ -642,14 +789,21 @@
       "flag": false,
       "tags": {
         "granite4:350m-h-q8_0": {
-          "size_gb": 0.366,
           "format": "gguf",
-          "kv64k_gb": 0.27
+          "weight_bytes": 366214056
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Granite 4.0 H 350M"
+      "aa_name": "Granite 4.0 H 350M",
+      "kv_bytes": {
+        "4096": 16777216,
+        "8192": 33554432,
+        "16384": 67108864,
+        "32768": 134217728,
+        "65536": 268435456,
+        "131072": 536870912
+      }
     },
     {
       "name": "granite4:1b-h",
@@ -661,14 +815,21 @@
       "flag": false,
       "tags": {
         "granite4:1b-h-q8_0": {
-          "size_gb": 1.6,
           "format": "gguf",
-          "kv64k_gb": 0.54
+          "weight_bytes": 1558945000
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Granite 4.0 H 1B"
+      "aa_name": "Granite 4.0 H 1B",
+      "kv_bytes": {
+        "4096": 33554432,
+        "8192": 67108864,
+        "16384": 134217728,
+        "32768": 268435456,
+        "65536": 536870912,
+        "131072": 1073741824
+      }
     },
     {
       "name": "granite4:micro",
@@ -680,14 +841,21 @@
       "flag": false,
       "tags": {
         "granite4:micro": {
-          "size_gb": 2.1,
           "format": "gguf",
-          "kv64k_gb": 5.37
+          "weight_bytes": 2099520968
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Granite 4.0 Micro"
+      "aa_name": "Granite 4.0 Micro",
+      "kv_bytes": {
+        "4096": 335544320,
+        "8192": 671088640,
+        "16384": 1342177280,
+        "32768": 2684354560,
+        "65536": 5368709120,
+        "131072": 10737418240
+      }
     },
     {
       "name": "qwen3:4b-instruct-2507",
@@ -699,14 +867,21 @@
       "flag": false,
       "tags": {
         "qwen3:4b-instruct-2507-q4_K_M": {
-          "size_gb": 2.5,
           "format": "gguf",
-          "kv64k_gb": 9.66
+          "weight_bytes": 2497293316
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Qwen3 4B 2507 Instruct"
+      "aa_name": "Qwen3 4B 2507 Instruct",
+      "kv_bytes": {
+        "4096": 603979776,
+        "8192": 1207959552,
+        "16384": 2415919104,
+        "32768": 4831838208,
+        "65536": 9663676416,
+        "131072": 19327352832
+      }
     },
     {
       "name": "lfm2.5:8b",
@@ -718,14 +893,21 @@
       "flag": false,
       "tags": {
         "lfm2.5:8b-a1b-q4_K_M": {
-          "size_gb": 5.2,
           "format": "gguf",
-          "kv64k_gb": 0.81
+          "weight_bytes": 5156075045
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "LFM2.5-8B-A1B"
+      "aa_name": "LFM2.5-8B-A1B",
+      "kv_bytes": {
+        "4096": 50331648,
+        "8192": 100663296,
+        "16384": 201326592,
+        "32768": 402653184,
+        "65536": 805306368,
+        "131072": 1610612736
+      }
     },
     {
       "name": "qwen3:4b-thinking-2507",
@@ -737,14 +919,21 @@
       "flag": false,
       "tags": {
         "qwen3:4b-thinking-2507-q4_K_M": {
-          "size_gb": 2.5,
           "format": "gguf",
-          "kv64k_gb": 9.66
+          "weight_bytes": 2497293444
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Qwen3 4B 2507 (Reasoning)"
+      "aa_name": "Qwen3 4B 2507 (Reasoning)",
+      "kv_bytes": {
+        "4096": 603979776,
+        "8192": 1207959552,
+        "16384": 2415919104,
+        "32768": 4831838208,
+        "65536": 9663676416,
+        "131072": 19327352832
+      }
     },
     {
       "name": "qwen3:30b-a3b-thinking-2507",
@@ -756,14 +945,21 @@
       "flag": false,
       "tags": {
         "qwen3:30b-a3b-thinking-2507-q4_K_M": {
-          "size_gb": 19.0,
           "format": "gguf",
-          "kv64k_gb": 6.44
+          "weight_bytes": 18556698820
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Qwen3 30B A3B 2507 (Reasoning)"
+      "aa_name": "Qwen3 30B A3B 2507 (Reasoning)",
+      "kv_bytes": {
+        "4096": 402653184,
+        "8192": 805306368,
+        "16384": 1610612736,
+        "32768": 3221225472,
+        "65536": 6442450944,
+        "131072": 12884901888
+      }
     },
     {
       "name": "qwen3-next:80b-a3b-thinking",
@@ -775,9 +971,8 @@
       "flag": false,
       "tags": {
         "qwen3-next:80b-a3b-thinking-q4_K_M": {
-          "size_gb": 50.0,
           "format": "gguf",
-          "kv64k_gb": 1.61
+          "weight_bytes": 50351333701
         }
       },
       "tag_tb": {},
@@ -787,6 +982,14 @@
         "name": "Qwen3-Next-80B-A3B-Thinking",
         "rating": 1370,
         "ci": 6
+      },
+      "kv_bytes": {
+        "4096": 100663296,
+        "8192": 201326592,
+        "16384": 402653184,
+        "32768": 805306368,
+        "65536": 1610612736,
+        "131072": 3221225472
       }
     },
     {
@@ -799,15 +1002,22 @@
       "flag": false,
       "tags": {
         "ornith:9b-q4_K_M": {
-          "size_gb": 5.6,
           "format": "gguf",
-          "kv64k_gb": 2.15
+          "weight_bytes": 5629110020
         }
       },
       "tag_tb": {},
       "score_source": "vendor",
       "aa_name": null,
-      "tb_harness": "terminus-2"
+      "tb_harness": "terminus-2",
+      "kv_bytes": {
+        "4096": 134217728,
+        "8192": 268435456,
+        "16384": 536870912,
+        "32768": 1073741824,
+        "65536": 2147483648,
+        "131072": 4294967296
+      }
     },
     {
       "name": "ornith:35b",
@@ -819,15 +1029,22 @@
       "flag": false,
       "tags": {
         "ornith:35b-q4_K_M": {
-          "size_gb": 21.0,
           "format": "gguf",
-          "kv64k_gb": 1.34
+          "weight_bytes": 21166759044
         }
       },
       "tag_tb": {},
       "score_source": "vendor",
       "aa_name": null,
-      "tb_harness": "terminus-2"
+      "tb_harness": "terminus-2",
+      "kv_bytes": {
+        "4096": 83886080,
+        "8192": 167772160,
+        "16384": 335544320,
+        "32768": 671088640,
+        "65536": 1342177280,
+        "131072": 2684354560
+      }
     },
     {
       "name": "ornith-1.5:9b",
@@ -839,15 +1056,22 @@
       "flag": false,
       "tags": {
         "ornith-1.5:9b": {
-          "size_gb": 6.6,
           "format": "gguf",
-          "kv64k_gb": 2.15
+          "weight_bytes": 6550813504
         }
       },
       "tag_tb": {},
       "score_source": "vendor",
       "aa_name": null,
-      "tb_harness": "terminus-2"
+      "tb_harness": "terminus-2",
+      "kv_bytes": {
+        "4096": 134217728,
+        "8192": 268435456,
+        "16384": 536870912,
+        "32768": 1073741824,
+        "65536": 2147483648,
+        "131072": 4294967296
+      }
     },
     {
       "name": "ornith-1.5:35b",
@@ -859,15 +1083,22 @@
       "flag": false,
       "tags": {
         "ornith-1.5:35b": {
-          "size_gb": 23.0,
           "format": "gguf",
-          "kv64k_gb": 1.34
+          "weight_bytes": 22616284864
         }
       },
       "tag_tb": {},
       "score_source": "vendor",
       "aa_name": null,
-      "tb_harness": "terminus-2"
+      "tb_harness": "terminus-2",
+      "kv_bytes": {
+        "4096": 83886080,
+        "8192": 167772160,
+        "16384": 335544320,
+        "32768": 671088640,
+        "65536": 1342177280,
+        "131072": 2684354560
+      }
     },
     {
       "name": "gpt-oss:120b",
@@ -879,9 +1110,8 @@
       "flag": false,
       "tags": {
         "gpt-oss:120b": {
-          "size_gb": 65.0,
           "format": "gguf",
-          "kv64k_gb": 4.83
+          "weight_bytes": 65369819443
         }
       },
       "tag_tb": {},
@@ -891,6 +1121,14 @@
         "name": "gpt-oss-120b",
         "rating": 1352,
         "ci": 4
+      },
+      "kv_bytes": {
+        "4096": 301989888,
+        "8192": 603979776,
+        "16384": 1207959552,
+        "32768": 2415919104,
+        "65536": 4831838208,
+        "131072": 9663676416
       }
     },
     {
@@ -903,9 +1141,8 @@
       "flag": false,
       "tags": {
         "gpt-oss:20b": {
-          "size_gb": 14.0,
           "format": "gguf",
-          "kv64k_gb": 3.22
+          "weight_bytes": 13793441427
         }
       },
       "tag_tb": {},
@@ -913,8 +1150,16 @@
       "aa_name": "gpt-oss-20b (High)",
       "arena": {
         "name": "gpt-oss-20b",
-        "rating": 1318,
+        "rating": 1317,
         "ci": 6
+      },
+      "kv_bytes": {
+        "4096": 201326592,
+        "8192": 402653184,
+        "16384": 805306368,
+        "32768": 1610612736,
+        "65536": 3221225472,
+        "131072": 6442450944
       }
     },
     {
@@ -927,9 +1172,8 @@
       "flag": false,
       "tags": {
         "nemotron-3-super:120b-a12b-q4_K_M": {
-          "size_gb": 87.0,
           "format": "gguf",
-          "kv64k_gb": 0.54
+          "weight_bytes": 86827833595
         }
       },
       "tag_tb": {},
@@ -939,6 +1183,14 @@
         "name": "NVIDIA-Nemotron-3-Super-120B-A12B",
         "rating": 1360,
         "ci": 7
+      },
+      "kv_bytes": {
+        "4096": 33554432,
+        "8192": 67108864,
+        "16384": 134217728,
+        "32768": 268435456,
+        "65536": 536870912,
+        "131072": 1073741824
       }
     },
     {
@@ -951,14 +1203,21 @@
       "flag": false,
       "tags": {
         "qwen3-coder-next:q4_K_M": {
-          "size_gb": 52.0,
           "format": "gguf",
-          "kv64k_gb": 1.61
+          "weight_bytes": 51741611333
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Qwen3 Coder Next"
+      "aa_name": "Qwen3 Coder Next",
+      "kv_bytes": {
+        "4096": 100663296,
+        "8192": 201326592,
+        "16384": 402653184,
+        "32768": 805306368,
+        "65536": 1610612736,
+        "131072": 3221225472
+      }
     },
     {
       "name": "devstral-small-2",
@@ -970,14 +1229,21 @@
       "flag": false,
       "tags": {
         "devstral-small-2:24b-instruct-2512-q4_K_M": {
-          "size_gb": 15.0,
           "format": "gguf",
-          "kv64k_gb": 10.74
+          "weight_bytes": 15177373679
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Devstral Small 2"
+      "aa_name": "Devstral Small 2",
+      "kv_bytes": {
+        "4096": 671088640,
+        "8192": 1342177280,
+        "16384": 2684354560,
+        "32768": 5368709120,
+        "65536": 10737418240,
+        "131072": 21474836480
+      }
     },
     {
       "name": "nemotron-cascade-2",
@@ -989,19 +1255,25 @@
       "flag": false,
       "tags": {
         "nemotron-cascade-2:30b-a3b-q4_K_M": {
-          "size_gb": 24.0,
           "format": "gguf",
-          "kv64k_gb": 0.4
+          "weight_bytes": 24272443211
         },
         "nemotron-cascade-2:30b-a3b-nvfp4": {
-          "size_gb": 18.31,
           "format": "mlx",
-          "kv64k_gb": 0.4
+          "weight_bytes": 18310027033
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Nemotron Cascade 2 30B A3B"
+      "aa_name": "Nemotron Cascade 2 30B A3B",
+      "kv_bytes": {
+        "4096": 25165824,
+        "8192": 50331648,
+        "16384": 100663296,
+        "32768": 201326592,
+        "65536": 402653184,
+        "131072": 805306368
+      }
     },
     {
       "name": "glm-4.7-flash",
@@ -1013,9 +1285,8 @@
       "flag": false,
       "tags": {
         "glm-4.7-flash:q4_K_M": {
-          "size_gb": 19.0,
           "format": "gguf",
-          "kv64k_gb": 63.08
+          "weight_bytes": 19019270411
         }
       },
       "tag_tb": {},
@@ -1025,6 +1296,14 @@
         "name": "GLM-4.7-Flash",
         "rating": 1365,
         "ci": 6
+      },
+      "kv_bytes": {
+        "4096": 3942645760,
+        "8192": 7885291520,
+        "16384": 15770583040,
+        "32768": 31541166080,
+        "65536": 63082332160,
+        "131072": 126164664320
       }
     },
     {
@@ -1037,9 +1316,8 @@
       "flag": false,
       "tags": {
         "mistral-medium-3.5:128b-q4_K_M": {
-          "size_gb": 80.0,
           "format": "gguf",
-          "kv64k_gb": 23.62
+          "weight_bytes": 80241474657
         }
       },
       "tag_tb": {},
@@ -1049,6 +1327,14 @@
         "name": "Mistral Medium 3.5",
         "rating": 1426,
         "ci": 6
+      },
+      "kv_bytes": {
+        "4096": 1476395008,
+        "8192": 2952790016,
+        "16384": 5905580032,
+        "32768": 11811160064,
+        "65536": 23622320128,
+        "131072": 47244640256
       }
     },
     {
@@ -1061,14 +1347,21 @@
       "flag": false,
       "tags": {
         "devstral-2:123b-instruct-2512-q4_K_M": {
-          "size_gb": 75.0,
           "format": "gguf",
-          "kv64k_gb": 23.62
+          "weight_bytes": 74897650818
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Devstral 2"
+      "aa_name": "Devstral 2",
+      "kv_bytes": {
+        "4096": 1476395008,
+        "8192": 2952790016,
+        "16384": 5905580032,
+        "32768": 11811160064,
+        "65536": 23622320128,
+        "131072": 47244640256
+      }
     },
     {
       "name": "flint:40b",
@@ -1080,19 +1373,16 @@
       "flag": false,
       "tags": {
         "flint:40b-a2b-qat-int4": {
-          "size_gb": 22.58,
           "format": "mlx",
-          "kv64k_gb": 1.92
+          "weight_bytes": 22579885702
         },
         "flint:40b-a2b-gguf-nvfp4": {
-          "size_gb": 23.0,
           "format": "gguf",
-          "kv64k_gb": 1.92
+          "weight_bytes": 22863095573
         },
         "flint:40b-a2b-q4_1": {
-          "size_gb": 26.0,
           "format": "gguf",
-          "kv64k_gb": 1.92
+          "weight_bytes": 25992978389
         }
       },
       "tag_tb": {
@@ -1100,7 +1390,15 @@
       },
       "score_source": "vendor",
       "aa_name": null,
-      "tb_harness": "terminus-2"
+      "tb_harness": "terminus-2",
+      "kv_bytes": {
+        "4096": 154212352,
+        "8192": 271652864,
+        "16384": 506533888,
+        "32768": 976295936,
+        "65536": 1915820032,
+        "131072": 3794868224
+      }
     },
     {
       "name": "ornith-1.5:122b",
@@ -1112,20 +1410,26 @@
       "flag": false,
       "tags": {
         "ornith-1.5:122b-q4_K_M": {
-          "size_gb": 77.0,
           "format": "gguf",
-          "kv64k_gb": 1.61
+          "weight_bytes": 76756174872
         },
         "ornith-1.5:122b-nvfp4": {
-          "size_gb": 73.39,
           "format": "mlx",
-          "kv64k_gb": 1.61
+          "weight_bytes": 73388069264
         }
       },
       "tag_tb": {},
       "score_source": "vendor",
       "aa_name": null,
-      "tb_harness": "claude-code"
+      "tb_harness": "claude-code",
+      "kv_bytes": {
+        "4096": 100663296,
+        "8192": 201326592,
+        "16384": 402653184,
+        "32768": 805306368,
+        "65536": 1610612736,
+        "131072": 3221225472
+      }
     },
     {
       "name": "mimo-v2.6:9b",
@@ -1137,20 +1441,26 @@
       "flag": false,
       "tags": {
         "mimo-v2.6:9b-q4_K_M": {
-          "size_gb": 6.6,
           "format": "gguf",
-          "kv64k_gb": 2.15
+          "weight_bytes": 6550810853
         },
         "mimo-v2.6:9b-nvfp4": {
-          "size_gb": 8.71,
           "format": "mlx",
-          "kv64k_gb": 2.15
+          "weight_bytes": 8711266927
         }
       },
       "tag_tb": {},
       "score_source": "vendor",
       "aa_name": null,
-      "tb_harness": "unstated"
+      "tb_harness": "unstated",
+      "kv_bytes": {
+        "4096": 134217728,
+        "8192": 268435456,
+        "16384": 536870912,
+        "32768": 1073741824,
+        "65536": 2147483648,
+        "131072": 4294967296
+      }
     },
     {
       "name": "ripple-preview:65b",
@@ -1162,20 +1472,26 @@
       "flag": false,
       "tags": {
         "ripple-preview:65b-q4_K_M": {
-          "size_gb": 39.0,
           "format": "gguf",
-          "kv64k_gb": 4.56
+          "weight_bytes": 38798821130
         },
         "ripple-preview:65b-nvfp4": {
-          "size_gb": 45.76,
           "format": "mlx",
-          "kv64k_gb": 4.56
+          "weight_bytes": 45759478896
         }
       },
       "tag_tb": {},
       "score_source": "vendor",
       "aa_name": null,
-      "tb_harness": "terminus-2"
+      "tb_harness": "terminus-2",
+      "kv_bytes": {
+        "4096": 536870912,
+        "8192": 805306368,
+        "16384": 1342177280,
+        "32768": 2415919104,
+        "65536": 4563402752,
+        "131072": 8858370048
+      }
     },
     {
       "name": "nemotron-3-nano:4b",
@@ -1187,19 +1503,25 @@
       "flag": false,
       "tags": {
         "nemotron-3-nano:4b-q4_K_M": {
-          "size_gb": 2.8,
           "format": "gguf",
-          "kv64k_gb": 1.07
+          "weight_bytes": 2837596648
         },
         "nemotron-3-nano:4b-nvfp4": {
-          "size_gb": 2.949,
           "format": "mlx",
-          "kv64k_gb": 1.07
+          "weight_bytes": 2949072800
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "NVIDIA Nemotron 3 Nano 4B"
+      "aa_name": "NVIDIA Nemotron 3 Nano 4B",
+      "kv_bytes": {
+        "4096": 67108864,
+        "8192": 134217728,
+        "16384": 268435456,
+        "32768": 536870912,
+        "65536": 1073741824,
+        "131072": 2147483648
+      }
     },
     {
       "name": "nemotron-3-nano:30b",
@@ -1211,14 +1533,12 @@
       "flag": false,
       "tags": {
         "nemotron-3-nano:30b-a3b-q4_K_M": {
-          "size_gb": 24.0,
           "format": "gguf",
-          "kv64k_gb": 0.4
+          "weight_bytes": 24271934378
         },
         "nemotron-3-nano:30b-a3b-nvfp4": {
-          "size_gb": 18.31,
           "format": "mlx",
-          "kv64k_gb": 0.4
+          "weight_bytes": 18310037036
         }
       },
       "tag_tb": {},
@@ -1228,6 +1548,14 @@
         "name": "NVIDIA-Nemotron-3-Nano-30B-A3B (BF16)",
         "rating": 1314,
         "ci": 5
+      },
+      "kv_bytes": {
+        "4096": 25165824,
+        "8192": 50331648,
+        "16384": 100663296,
+        "32768": 201326592,
+        "65536": 402653184,
+        "131072": 805306368
       }
     },
     {
@@ -1240,19 +1568,25 @@
       "flag": false,
       "tags": {
         "nemotron3:33b-q4_K_M": {
-          "size_gb": 28.0,
           "format": "gguf",
-          "kv64k_gb": 0.4
+          "weight_bytes": 27638631216
         },
         "nemotron3:33b-nvfp4": {
-          "size_gb": 21.19,
           "format": "mlx",
-          "kv64k_gb": 0.4
+          "weight_bytes": 21188038007
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Nemotron 3 Nano Omni 30B A3B Reasoning"
+      "aa_name": "Nemotron 3 Nano Omni 30B A3B Reasoning",
+      "kv_bytes": {
+        "4096": 25165824,
+        "8192": 50331648,
+        "16384": 100663296,
+        "32768": 201326592,
+        "65536": 402653184,
+        "131072": 805306368
+      }
     },
     {
       "name": "lfm3:1.7b",
@@ -1264,20 +1598,26 @@
       "flag": false,
       "tags": {
         "lfm3:1.7b-q4_K_M": {
-          "size_gb": 1.1,
           "format": "gguf",
-          "kv64k_gb": 0.81
+          "weight_bytes": 1099638463
         },
         "lfm3:1.7b-nvfp4": {
-          "size_gb": 1.68,
           "format": "mlx",
-          "kv64k_gb": 0.81
+          "weight_bytes": 1681354710
         }
       },
       "tag_tb": {},
       "score_source": "vendor",
       "aa_name": "LFM3-1.7B",
-      "tb_harness": "opencode"
+      "tb_harness": "opencode",
+      "kv_bytes": {
+        "4096": 52953088,
+        "8192": 103284736,
+        "16384": 203948032,
+        "32768": 405274624,
+        "65536": 807927808,
+        "131072": 1613234176
+      }
     },
     {
       "name": "lfm3-vl:2b",
@@ -1289,19 +1629,25 @@
       "flag": false,
       "tags": {
         "lfm3-vl:2b-q4_K_M": {
-          "size_gb": 1.5,
           "format": "gguf",
-          "kv64k_gb": 0.81
+          "weight_bytes": 1478634495
         },
         "lfm3-vl:2b-nvfp4": {
-          "size_gb": 1.75,
           "format": "mlx",
-          "kv64k_gb": 0.81
+          "weight_bytes": 1746627581
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-19; no GS or Terminal-Bench 2.1)",
-      "aa_name": "LFM3-VL-2B"
+      "aa_name": "LFM3-VL-2B",
+      "kv_bytes": {
+        "4096": 52953088,
+        "8192": 103284736,
+        "16384": 203948032,
+        "32768": 405274624,
+        "65536": 807927808,
+        "131072": 1613234176
+      }
     },
     {
       "name": "qwen3-vl:4b-thinking",
@@ -1313,14 +1659,21 @@
       "flag": false,
       "tags": {
         "qwen3-vl:4b-thinking-q4_K_M": {
-          "size_gb": 3.3,
           "format": "gguf",
-          "kv64k_gb": 9.66
+          "weight_bytes": 3336618981
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Qwen3 VL 4B (Reasoning)"
+      "aa_name": "Qwen3 VL 4B (Reasoning)",
+      "kv_bytes": {
+        "4096": 603979776,
+        "8192": 1207959552,
+        "16384": 2415919104,
+        "32768": 4831838208,
+        "65536": 9663676416,
+        "131072": 19327352832
+      }
     },
     {
       "name": "qwen3-vl:8b-thinking",
@@ -1332,14 +1685,21 @@
       "flag": false,
       "tags": {
         "qwen3-vl:8b-thinking-q4_K_M": {
-          "size_gb": 6.2,
           "format": "gguf",
-          "kv64k_gb": 9.66
+          "weight_bytes": 6190971493
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Qwen3 VL 8B (Reasoning)"
+      "aa_name": "Qwen3 VL 8B (Reasoning)",
+      "kv_bytes": {
+        "4096": 603979776,
+        "8192": 1207959552,
+        "16384": 2415919104,
+        "32768": 4831838208,
+        "65536": 9663676416,
+        "131072": 19327352832
+      }
     },
     {
       "name": "qwen3-vl:32b-thinking",
@@ -1351,14 +1711,21 @@
       "flag": false,
       "tags": {
         "qwen3-vl:32b-thinking-q4_K_M": {
-          "size_gb": 21.0,
           "format": "gguf",
-          "kv64k_gb": 17.18
+          "weight_bytes": 20910297248
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Qwen3 VL 32B (Reasoning)"
+      "aa_name": "Qwen3 VL 32B (Reasoning)",
+      "kv_bytes": {
+        "4096": 1073741824,
+        "8192": 2147483648,
+        "16384": 4294967296,
+        "32768": 8589934592,
+        "65536": 17179869184,
+        "131072": 34359738368
+      }
     },
     {
       "name": "ministral-3:3b",
@@ -1370,14 +1737,21 @@
       "flag": false,
       "tags": {
         "ministral-3:3b-instruct-2512-q4_K_M": {
-          "size_gb": 3.0,
           "format": "gguf",
-          "kv64k_gb": 6.98
+          "weight_bytes": 2953840294
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Ministral 3 3B"
+      "aa_name": "Ministral 3 3B",
+      "kv_bytes": {
+        "4096": 436207616,
+        "8192": 872415232,
+        "16384": 1744830464,
+        "32768": 3489660928,
+        "65536": 6979321856,
+        "131072": 13958643712
+      }
     },
     {
       "name": "ministral-3:8b",
@@ -1389,14 +1763,21 @@
       "flag": false,
       "tags": {
         "ministral-3:8b-instruct-2512-q4_K_M": {
-          "size_gb": 6.0,
           "format": "gguf",
-          "kv64k_gb": 9.13
+          "weight_bytes": 6022236102
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Ministral 3 8B"
+      "aa_name": "Ministral 3 8B",
+      "kv_bytes": {
+        "4096": 570425344,
+        "8192": 1140850688,
+        "16384": 2281701376,
+        "32768": 4563402752,
+        "65536": 9126805504,
+        "131072": 18253611008
+      }
     },
     {
       "name": "ministral-3:14b",
@@ -1408,14 +1789,21 @@
       "flag": false,
       "tags": {
         "ministral-3:14b-instruct-2512-q4_K_M": {
-          "size_gb": 9.1,
           "format": "gguf",
-          "kv64k_gb": 10.74
+          "weight_bytes": 9082537031
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "Ministral 3 14B"
+      "aa_name": "Ministral 3 14B",
+      "kv_bytes": {
+        "4096": 671088640,
+        "8192": 1342177280,
+        "16384": 2684354560,
+        "32768": 5368709120,
+        "65536": 10737418240,
+        "131072": 21474836480
+      }
     },
     {
       "name": "minicpm-v4.6",
@@ -1427,14 +1815,21 @@
       "flag": false,
       "tags": {
         "minicpm-v4.6:q4_K_M": {
-          "size_gb": 1.6,
           "format": "gguf",
-          "kv64k_gb": 0.81
+          "weight_bytes": 1637848448
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-11-02)",
-      "aa_name": "MiniCPM-V 4.6 1.3B"
+      "aa_name": "MiniCPM-V 4.6 1.3B",
+      "kv_bytes": {
+        "4096": 50331648,
+        "8192": 100663296,
+        "16384": 201326592,
+        "32768": 402653184,
+        "65536": 805306368,
+        "131072": 1610612736
+      }
     },
     {
       "name": "inkling-2-mini",
@@ -1446,14 +1841,12 @@
       "flag": false,
       "tags": {
         "inkling-2-mini:26b-a5b-iq4_NL": {
-          "size_gb": 19.0,
           "format": "gguf",
-          "kv64k_gb": 2.32
+          "weight_bytes": 19019130070
         },
         "inkling-2-mini:26b-a5b-nvfp4": {
-          "size_gb": 20.19,
           "format": "mlx",
-          "kv64k_gb": 2.32
+          "weight_bytes": 20188097271
         }
       },
       "tag_tb": {},
@@ -1462,8 +1855,16 @@
       "tb_harness": "pi",
       "arena": {
         "name": "Inkling 2 Mini",
-        "rating": 1366,
+        "rating": 1369,
         "ci": 8
+      },
+      "kv_bytes": {
+        "4096": 301989888,
+        "8192": 436207616,
+        "16384": 704643072,
+        "32768": 1241513984,
+        "65536": 2315255808,
+        "131072": 4462739456
       }
     },
     {
@@ -1471,30 +1872,36 @@
       "total": 56.4,
       "active": 3,
       "gs": null,
-      "gs5": 12.6,
+      "gs5": 11.0,
       "tb": 61.8,
       "flag": false,
       "tags": {
         "qwen4:35b-a3b-q4_K_M": {
-          "size_gb": 37.0,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 14.08
+          "host_table_gb": 14.08,
+          "weight_bytes": 36981025185
         },
         "qwen4:35b-a3b-nvfp4": {
-          "size_gb": 35.89,
           "format": "mlx",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 11.52
+          "host_table_gb": 11.52,
+          "weight_bytes": 35891786424
         }
       },
       "tag_tb": {},
       "score_source": "AA (2026-12-04)",
-      "aa_name": "Qwen4 35B A3B (Xhigh)",
+      "aa_name": "Qwen4 35B A3B (High)",
       "tb_source": "third-party",
       "tb_harness": "terminus-2",
       "tb_ref": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-      "table_params": 20.48
+      "table_params": 20.48,
+      "kv_bytes": {
+        "4096": 83886080,
+        "8192": 167772160,
+        "16384": 335544320,
+        "32768": 671088640,
+        "65536": 1342177280,
+        "131072": 2684354560
+      }
     },
     {
       "name": "flint-1.1:40b",
@@ -1506,30 +1913,36 @@
       "flag": false,
       "tags": {
         "flint-1.1:40b-a2b-nvfp4": {
-          "size_gb": 23.56,
           "format": "mlx",
-          "kv64k_gb": 1.92
+          "weight_bytes": 23560499443
         },
         "flint-1.1:40b-a2b-q4_K_M": {
-          "size_gb": 24.0,
           "format": "gguf",
-          "kv64k_gb": 1.92
+          "weight_bytes": 24166852839
         }
       },
       "tag_tb": {},
       "score_source": "vendor",
       "aa_name": null,
-      "tb_harness": "terminus-2"
+      "tb_harness": "terminus-2",
+      "kv_bytes": {
+        "4096": 154212352,
+        "8192": 271652864,
+        "16384": 506533888,
+        "32768": 976295936,
+        "65536": 1915820032,
+        "131072": 3794868224
+      }
     }
   ],
-  "kv_note": "kv64k_gb: f16 K+V at 65536 tokens from the GGUF header of the model's GGUF tag (attention layers only; sliding layers hold the window). MLX tags use the same value. glm-4.7-flash uses MLA, so its figure overstates. qwen3-next has no full_attention_interval key; llama.cpp defaults it to 4 (src/models/qwen3next.cpp), so 12 of 48 layers hold context. inkling-2-mini: layers 6-17 run three times per token (GGUF loop.start/end/count) and Ollama keeps a separate cache for each layer visit (v0.40.19 mlxrunner/model/inkling2/model.go, NewCaches), so gguf_kv.py counts those layers three times: 8 global-attention visits at 64k plus 40 sliding visits (window 1024). qwen4:35b-a3b: 10 of 40 layers are Qwen Sparse Attention (full_attention_interval 4; the 41st block is the MTP layer); GGUF attention.compress_ratios 4 on those layers may shrink the cache further, not counted (overstates).",
+  "kv_note": "weight_bytes: manifest layer sum or download shard sum. kv_bytes: f16 K+V by context length from the GGUF header of the model's GGUF tag (attention layers only; sliding layers hold the window). MLX tags use the same value. glm-4.7-flash uses MLA, so its figure overstates. qwen3-next has no full_attention_interval key; llama.cpp defaults it to 4 (src/models/qwen3next.cpp), so 12 of 48 layers hold context. inkling-2-mini: layers 6-17 run three times per token (GGUF loop.start/end/count) and Ollama keeps a separate cache for each layer visit (v0.40.19 mlxrunner/model/inkling2/model.go, NewCaches), so gguf_kv.py counts those layers three times: 8 global-attention visits at 64k plus 40 sliding visits (window 1024). qwen4:35b-a3b: 10 of 40 layers are Qwen Sparse Attention (full_attention_interval 4; the 41st block is the MTP layer); GGUF attention.compress_ratios 4 on those layers may shrink the cache further, not counted (overstates).",
   "params_note": "qwen3.8-flash-next: 125B MoE parameters plus a 51B n-gram embedding table (Ollama library page); total counts all 176B in the file, 6B active; speed leaves the 51B table out (table_params, host_table_gb). flint: 39.8B total, ~2.5B active incl. output head (Hugging Face card). ornith-1.5:122b: 10B active is inferred from its config (same layout as Qwen3.5-122B-A10B: 48 layers, 256 experts, 8 routed); the card gives no active count. nemotron-3-nano:30b and nemotron3:33b: from the tag/AA names. nemotron-3.5-bolt:74b: 74B total, 9B active (NVIDIA card and Ollama page). minicpm-v4.6: SigLIP2-400M vision encoder plus Qwen3.5-0.8B LLM (OpenBMB card); tool support from its GGUF chat template (no renderer or parser in the registry config). mimo-v2.6:9b: fine-tune of Qwen3.5-9B (Xiaomi card), MIT; parser qwen3.5, renderer mimo-v2.6. ripple-preview:65b: 65B dense (Ricursive card), Apache 2.0; parser and renderer ripple; MLX tag ships num_ctx 16384. inkling-2-mini: 26.4B total, 3.4B active per pass; 12 of 24 layers run three times, which the Thinking Machines card counts as 5.4B effective active (also the Ollama page's figure), used here as the per-token read. qwen4:35b-a3b: 35B MoE with 3B active plus a 20B n-gram embedding table and a 2B MTP layer (Qwen card); total = 56.4B, the GGUF model_type; speed leaves the 20.48B table out (table_params, host_table_gb). flint-1.1: same base as flint (39.8B, ~2.5B active incl. output head; Recursive card).",
   "tag_flag_note": "flint GGUF tags (40b-a2b-q4_1, 40b-a2b-gguf-nvfp4) require Ollama 0.40.9, stable since 2026-10-22; Recursive's NVFP4 score (TB 53.7) applies to 40b-a2b-gguf-nvfp4 only. flint is not flagged: open #19191 (integer tool arguments from history re-emitted as float strings) is in the flint renderer, not the parser, so Ranking rule 3 doesn't apply; the report cautions instead. A tag with \"mac\": false is skipped on Mac tiers. flint:40b-a2b-gguf-nvfp4 runs on Macs: llama.cpp added Metal NVFP4 support in PR 32825 (merged 2026-11-23), included in b12734, the version pinned by Ollama 0.40.19 (LLAMA_CPP_VERSION); earlier pins (b11803, b11845, b12177) declined NVFP4 on Metal. nemotron-3.5-bolt:74b-a9b-iq2 is NVIDIA's quantization-aware IQ2_XXS release (the only local 74B build); Ollama's page says Apple Silicon/Metal isn't supported for 74B-A9B, so \"mac\": false. Its TB 51.0 is NVIDIA's score for this build (card); its GS 39.7 is AA's, whose model page links the BF16 weights.",
-  "arena_note": "arena: LMArena text leaderboard with style control, category overall, published 2026-12-15 (huggingface.co/datasets/lmarena-ai/leaderboard-dataset, config text_style_control, split latest). Shown beside GS, not used in it (user decision 2026-11-04). Mapped by exact model; ci = half the 95% interval.",
+  "arena_note": "arena: LMArena text leaderboard with style control, category overall, published 2026-12-18 (huggingface.co/datasets/lmarena-ai/leaderboard-dataset, config text_style_control, split latest). Shown beside GS, not used in it (user decision 2026-11-04). Mapped by exact model, most votes for duplicate names; ci = half the 95% interval.",
   "tb_harness_note": "tb_harness: harness behind a vendor Terminal-Bench 2.1 score. Only terminus-2 (AA's harness) counts (user decision 2026-11-04). Ornith 1.0/1.5 9B and 35B: Terminus-2 rows on ornith.ai/ornith_1_5.html. Flint: card says Terminal-Bench uses Terminus 2. nemotron-3.5-super: NeMo Gym recipe nemotron_recipes/super-3.5/terminal-bench-2.1.yaml uses the Terminus-2 agent. nemotron-3.5-bolt:74b: card names no harness and NeMo Gym has no Bolt recipe. ornith-1.5:122b: card footnote describes only the Claude Code setup. lfm3: Liquid ran it with OpenCode. mimo-v2.6:9b: Xiaomi's card and MiMo-V2.6 technical report give TB 2.1 37.1 (avg@1) without naming the harness. ripple-preview:65b: Ricursive's card lists 80.5 in its 'Terminal-Bench 2.1 (Terminus 2)' row (BF16). inkling-2-mini: the Thinking Machines card reports Terminal-Bench 2.1 71.6 run in pi v0.83.0, not Terminus 2. flint-1.1: card says Terminal-Bench 2.1 uses Terminus 2, BF16, mean pass@1 over 5 attempts; no per-quantization TB. qwen4:35b-a3b: Qwen's card publishes no Terminal-Bench 2.1; tb 61.8 is third-party (tb_source): ISTA-DASLab's GSQ-RCO card measured the BF16 base on Terminal-Bench 2.1 (89 tasks, Terminus-2, official timeouts, one seed, reasoning effort xhigh). Third-party Terminus 2 scores count, flagged, since 2026-12-10 (user decision).",
   "tool_call_note": "flag: true only for a tool-call bug an Ollama member/owner/collaborator has confirmed (reproduced, acknowledged, or own fix PR linked); such a model is excluded from coding. Unverified reports are not mentioned in the report (user decision 2026-11-04). As of 2026-12-18 none is confirmed. Unverified open tool-call reports tracked for confirmation: qwen3-coder parser misses a call written after text without the opening <tool_call> tag #20608 (outside contributor reproduced; outside fix PR #20610); gemma4 parser drops a call with a doubled <|\"|> delimiter before the closing brackets #20578 (outside fix PR #20579); gemma4 renderer drops tool-schema pattern/enum/description keywords #20580 (renderer; outside PR #20581); reasoning_effort xhigh rewritten to max on Qwen4 GGUF via native chat templates, HTTP 500 #20598 (hf.co upload, not the library renderer path; outside PR #20614); response_format with tools blocks tool calls #20531 (all rendered models; outside PR #20533); muse-glimmer glimmer parser drops namespaced tool calls at implicit assistant boundaries #20451 (InferHunt unit-test report; outside fix PR #20457); template.collate() drops ToolCalls from consecutive assistant messages, GGUF chat-template models without a renderer #20462 (outside fix PR #20463); qwen4 parser splits thinking at a </think> written mid-reasoning #20440 (thinking, not tool calls; opposite of #20230); qwen3-vl thinking parser ignores think=false #20445 (thinking, not tool calls; outside PR #20461); inkling2 compaction via Codex /responses returns 500 after Ollama's retry #20357 (Codex compaction path, not OpenCode); qwen3.5/qwen3-coder parsers (and qwen4, which maps to Qwen35Parser in v0.40.21 model/parsers/parsers.go; reported on qwen4:35b-a3b-q4_K_M) reject tool calls whose arguments contain U+0000 #20319 (outside fix PR #20320); qwen3.5 parser returns a tool-call example from thinking as a call when it spans chunks #20169 (outside draft PR #20172 adds a regression test; the parser change is in outside PR #19705); qwen4 parser returns a whole reply as thinking when the model omits </think> #20230 (collaborator rick-github attributes it to the model; not a tool-call report); gemma4 parser drops `call:name({})` tool calls #20022 (outside fix PR #20025); muse-glimmer glimmer parser error mid-stream ends /v1/chat/completions stream without finish_reason #19792 (outside fix PRs #19795 #19797); built-in parsers (qwen3.5, qwen3-coder, glm-4.7) consume call-shaped output when no tools are declared #19854; qwen3.5 parser ends thinking early on a literal close tag #19829 (thinking, not tool calls); /v1/messages tool_result without tool name #19947; qwen3.5 parser #16383 #19694 (qwen3.5/qwen3-coder parsers corrupt `<Name=value>` text in arguments; outside fix PR #19705); mimo-v2.6 via qwen3.5 parser, JSON arguments inside <function> dropped #19650 (outside fix PR #19651); gemma4 #19549 #18649 #18390 #18354 #17882 #19273 #18275 #15445 #15315 #18468 #15670 #17568 #18861 #15573 #15719 #17562; ornith #16992 #17957; cohere #18053; qwen3-coder #18530 #16686 #12751 #18421; glm-4.7 #13820 #18658 #18659; gpt-oss #11991 #12203 #17638; laguna #17602; MLX #16279; qwen3.8 #17765 #18840; qwen3 Go template tool rendering #19529 (collaborator suggests removing the Go template as a workaround; no bug acknowledged); GGUF chat-template models, tool call cut by num_predict returns 500 #19493; Windows #19439; bolt Metal #19057; q8_0 KV ROCm #17347; #14986 (qwen3.5 /api/generate 500 on call-shaped output without tools) closed 2026-12-17 by PR #20597 in 0.40.24. Previously flagged: qwen3.5:0.8b, qwen3.5:2b, qwen3.5:4b, qwen3.5:9b, qwen3.5:27b, qwen3.5:35b-a3b, qwen3.5:122b-a10b, qwen3.6:27b, qwen3.6:35b-a3b, qwen3.8:27b, qwen3.8-flash-next, gemma4:e2b, gemma4:e4b, gemma4:12b, gemma4:26b-a4b, gemma4:31b, north-mini-code-1.0, ornith:9b, ornith:35b, gpt-oss:120b, gpt-oss:20b, qwen3-coder-next, glm-4.7-flash, ornith-1.5:122b. Flint #19191 is confirmed (collaborator dhiltgen's PR 19252) but is a renderer bug, so it's a caution, not an exclusion. #19353 (qwen3.8:27b-mlx no tool call after preamble) closed 2026-11-05: collaborator attributed it to the prompt. #19524 (qwen2.5-coder/qwen3 native tool calling) closed 2026-11-16: collaborator called qwen2.5-coder a weak tool user; no bug acknowledged. #20079 (inkling2 \"__\" tool names) closed 2026-12 as not planned: collaborator could not reproduce. #19792 (glimmer stream errors) still open; PR #20105 (milennalim, CONTRIBUTOR, merged 2026-12-02, listed in the 0.40.20 notes) adds SSE error frames for stream failures; not a maintainer confirmation of a parser bug.",
   "gs5_note": "gs5: AA HLE-Diamond 10 + GDP.pdf v1.0 all-pass 5 (scripts/aa.py GS5_WEIGHTS; v1.0 scores pinned in aa_gdp_pdf_v1_0.json from the last Wayback capture on Index v5.0.2, because Index v5.1 (2026-12-17/18) replaced GDP.pdf v1.0 with v1.1, 'not directly comparable', run on few candidates; move to v1.1 once it covers most GS5 candidates: the user's call, 2026-12-18; check_changes.py reports coverage), null when either is missing or HLE-Diamond <= 6.0 (GS5_HLE_D_FLOOR). A tier's General table uses GS5 when at least 5 models that pass its filter have one (ranking.py GS5_SWITCH), else GS (the user's call, 2026-11-27). No vendor fallback.",
-  "models_note_effort": "qwen4:35b-a3b: AA has only the Xhigh row; Ollama's qwen4 renderer defaults to high (v0.40.21 model/renderers/qwen4.go); single-row rule applies.",
+  "models_note_effort": "qwen4:35b-a3b: AA High matches Ollama's default. The separate third-party Terminal-Bench 2.1 run used Xhigh.",
   "host_table_note": "host_table_gb: size of a tag's n-gram (PLE) table, kept off the GPU and read a few rows per token: llama.cpp b13085 (Ollama 0.40.22; b12973 in 0.40.21) qwen4exp marks per_layer_token_embd lazy/CPU (input layer, mmap); Ollama v0.40.21/v0.40.22 MLX runner maps it from disk (mlxrunner/model/qwen4_exp/ple_host.go openHostPLETables, SkippedTensorNames; PR 18078 for Flash Next). Sizes from manifests (MLX table shard layers: qwen4 11.52 GB, Flash Next 28.80 GB) and GGUF tensor infos (Q5_0: qwen4 14.08 GB, Flash Next 35.20 GB). table_params: qwen4 160,003,584 x 128 = 20.48B (ISTA-DASLab card); Flash Next 51B (Ollama page). Fit counts size - host_table_gb + KV; speed reads (size - table) x active/(total - table_params). The MLX load check leaves host-backed tables out since Ollama 0.40.22 (PR 19667, mlxrunner/memory.go modelGPUBytes); the load_check_full flag (full-size fit for MLX tags) was dropped then.",
   "variants": [
     {
@@ -1542,10 +1955,9 @@
       "table_params": 20.48,
       "tags": {
         "fabricaai/qwen4-gsq:iq3_s-bf16": {
-          "size_gb": 58.0,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 40.96
+          "host_table_gb": 40.96,
+          "weight_bytes": 57574867242
         }
       },
       "parser": "qwen4",
@@ -1568,9 +1980,8 @@
       "active": 5.4,
       "tags": {
         "slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest": {
-          "size_gb": 9.8,
           "format": "gguf",
-          "kv64k_gb": 2.32
+          "weight_bytes": 9792516258
         }
       },
       "parser": "inkling2",
@@ -1602,10 +2013,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-Q2_K_XL": {
-          "size_gb": 27.7,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 11.52
+          "host_table_gb": 11.52,
+          "weight_bytes": 27681796384
         }
       },
       "recovery": 99.5,
@@ -1633,10 +2043,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-Q3_K_XL": {
-          "size_gb": 30.9,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 11.52
+          "host_table_gb": 11.52,
+          "weight_bytes": 30881001760
         }
       },
       "recovery": 98.6,
@@ -1664,10 +2073,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M": {
-          "size_gb": 35.2,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 11.52
+          "host_table_gb": 11.52,
+          "weight_bytes": 36083882186
         }
       },
       "recovery": 99.1,
@@ -1695,10 +2103,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL": {
-          "size_gb": 36.2,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 11.52
+          "host_table_gb": 11.52,
+          "weight_bytes": 37142197999
         }
       },
       "recovery": 99.7,
@@ -1726,10 +2133,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-Q5_K_XL": {
-          "size_gb": 43.2,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 15.36
+          "host_table_gb": 15.36,
+          "weight_bytes": 43198980896
         }
       },
       "recovery": 99.7,
@@ -1757,10 +2163,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-Q8_K_XL": {
-          "size_gb": 62.3,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 21.76
+          "host_table_gb": 21.76,
+          "weight_bytes": 63193491183
         }
       },
       "recovery": 99.5,
@@ -1788,10 +2193,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ1_S": {
-          "size_gb": 21.3,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 11.52
+          "host_table_gb": 11.52,
+          "weight_bytes": 21272334624
         }
       },
       "recovery": 94.0,
@@ -1819,10 +2223,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ1_M": {
-          "size_gb": 22.3,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 11.52
+          "host_table_gb": 11.52,
+          "weight_bytes": 22346076448
         }
       },
       "recovery": 98.0,
@@ -1850,10 +2253,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_XXS": {
-          "size_gb": 23.4,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 11.52
+          "host_table_gb": 11.52,
+          "weight_bytes": 23396782368
         }
       },
       "recovery": 98.2,
@@ -1881,10 +2283,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_XS": {
-          "size_gb": 24.5,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 11.52
+          "host_table_gb": 11.52,
+          "weight_bytes": 24474366240
         }
       },
       "recovery": 98.4,
@@ -1912,10 +2313,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_S": {
-          "size_gb": 25.5,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 11.52
+          "host_table_gb": 11.52,
+          "weight_bytes": 25540333856
         }
       },
       "recovery": 99.4,
@@ -1943,10 +2343,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_M": {
-          "size_gb": 26.6,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 11.52
+          "host_table_gb": 11.52,
+          "weight_bytes": 26612994336
         }
       },
       "recovery": 99.0,
@@ -1974,10 +2373,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ3_XXS": {
-          "size_gb": 28.7,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 11.52
+          "host_table_gb": 11.52,
+          "weight_bytes": 28735222048
         }
       },
       "recovery": 99.5,
@@ -2005,10 +2403,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ3_S": {
-          "size_gb": 29.8,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 11.52
+          "host_table_gb": 11.52,
+          "weight_bytes": 29809193248
         }
       },
       "recovery": 99.4,
@@ -2036,10 +2433,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS": {
-          "size_gb": 32.0,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 11.52
+          "host_table_gb": 11.52,
+          "weight_bytes": 32036540704
         }
       },
       "recovery": 99.9,
@@ -2067,10 +2463,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_NL": {
-          "size_gb": 33.1,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 11.52
+          "host_table_gb": 11.52,
+          "weight_bytes": 33102024992
         }
       },
       "recovery": 99.7,
@@ -2098,10 +2493,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_S": {
-          "size_gb": 34.2,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 11.52
+          "host_table_gb": 11.52,
+          "weight_bytes": 34175766816
         }
       },
       "recovery": 99.2,
@@ -2129,10 +2523,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-Q5_K_S": {
-          "size_gb": 41.3,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 15.36
+          "host_table_gb": 15.36,
+          "weight_bytes": 41258550048
         }
       },
       "recovery": 100.0,
@@ -2160,10 +2553,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-Q5_K_M": {
-          "size_gb": 42.4,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 15.36
+          "host_table_gb": 15.36,
+          "weight_bytes": 42378167072
         }
       },
       "recovery": 99.9,
@@ -2191,10 +2583,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-Q6_K": {
-          "size_gb": 50.9,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 21.76
+          "host_table_gb": 21.76,
+          "weight_bytes": 50947469600
         }
       },
       "recovery": 100.0,
@@ -2222,10 +2613,9 @@
       "table_params": 20.48,
       "tags": {
         "unsloth/Qwen4-35B-A3B-GGUF:UD-Q6_K_XL": {
-          "size_gb": 52.2,
           "format": "gguf",
-          "kv64k_gb": 1.34,
-          "host_table_gb": 21.76
+          "host_table_gb": 21.76,
+          "weight_bytes": 52211487008
         }
       },
       "recovery": 99.6,
@@ -2251,9 +2641,8 @@
       "install": "robit/inkling-2-mini:iq2-xxs",
       "tags": {
         "unsloth/Inkling-2-Mini-GGUF:UD-IQ2_XXS": {
-          "size_gb": 8.5,
           "format": "gguf",
-          "kv64k_gb": 2.32
+          "weight_bytes": 9128054956
         }
       },
       "top1": 90.6,
@@ -2280,9 +2669,8 @@
       "install": "robit/inkling-2-mini:q2-k-xl",
       "tags": {
         "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL": {
-          "size_gb": 9.1,
           "format": "gguf",
-          "kv64k_gb": 2.32
+          "weight_bytes": 9780533932
         }
       },
       "top1": 91.6,
@@ -2309,9 +2697,8 @@
       "install": "robit/inkling-2-mini:iq3-xxs",
       "tags": {
         "unsloth/Inkling-2-Mini-GGUF:UD-IQ3_XXS": {
-          "size_gb": 11.7,
           "format": "gguf",
-          "kv64k_gb": 2.32
+          "weight_bytes": 12305128108
         }
       },
       "top1": 94.7,
@@ -2338,9 +2725,8 @@
       "install": "robit/inkling-2-mini:q3-k-xl",
       "tags": {
         "unsloth/Inkling-2-Mini-GGUF:UD-Q3_K_XL": {
-          "size_gb": 13.6,
           "format": "gguf",
-          "kv64k_gb": 2.32
+          "weight_bytes": 14273596620
         }
       },
       "top1": 96.3,
@@ -2367,9 +2753,8 @@
       "install": "robit/inkling-2-mini:iq4-xs",
       "tags": {
         "unsloth/Inkling-2-Mini-GGUF:UD-IQ4_XS": {
-          "size_gb": 15.7,
           "format": "gguf",
-          "kv64k_gb": 2.32
+          "weight_bytes": 16375573836
         }
       },
       "top1": 97.7,
@@ -2396,9 +2781,8 @@
       "install": "robit/inkling-2-mini:q4-k-xl",
       "tags": {
         "unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL": {
-          "size_gb": 17.6,
           "format": "gguf",
-          "kv64k_gb": 2.32
+          "weight_bytes": 18271578060
         }
       },
       "top1": 98.0,
@@ -2425,9 +2809,8 @@
       "install": "fynnhaupt2/unsloth-gemma-4-12b-it-qat-gguf:UD-Q4_K_XL",
       "tags": {
         "unsloth/gemma-4-12B-it-qat-GGUF:UD-Q4_K_XL (QAT)": {
-          "size_gb": 6.7,
           "format": "gguf",
-          "kv64k_gb": 1.74
+          "weight_bytes": 6716356831
         }
       },
       "top1": 88.76,
@@ -2454,9 +2837,8 @@
       "install": "download + Modelfile",
       "tags": {
         "unsloth/gemma-4-26B-A4B-it-qat-GGUF:UD-Q4_K_XL (QAT)": {
-          "size_gb": 14.2,
           "format": "gguf",
-          "kv64k_gb": 1.76
+          "weight_bytes": 14249047104
         }
       },
       "top1": 85.63,

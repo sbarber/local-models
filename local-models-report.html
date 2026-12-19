@@ -207,7 +207,7 @@
 </head>
 <body>
 <h1 id="local-models-report">Local Models Report</h1>
-<p><strong>Updated:</strong> 2026-12-18 · <strong>Stack:</strong>
+<p><strong>Updated:</strong> 2026-12-19 · <strong>Stack:</strong>
 OpenCode 2.6.4 <a href="#ref-1">[1]</a> + Ollama 0.40.24 <a
 href="#ref-2">[2]</a></p>
 <nav class="toc">
@@ -285,18 +285,17 @@ of them), so don't compare them across tables.</li>
 <li><strong>Inkling 2 Mini is General #1 on Mac 48-96 GB and the Pro Max
 16 Plus with a 24 GB GPU, and #2 on Mac 128 GB</strong> (GS5 15.7). It's
 Thinking Machines' 26B MoE that runs 12 of its 24 layers three times per
-token <a href="#ref-12">[12]</a>. Its LMArena rating (1366 ±8) is well
-below the other picks in those tables <a href="#ref-13">[13]</a>, so for
-writing and chat the evidence is mixed.</li>
+token <a href="#ref-12">[12]</a>. Its LMArena rating (1369 ±8) is well
+below the other rated picks in those tables <a href="#ref-13">[13]</a>,
+so for writing and chat the evidence is mixed.</li>
 <li><strong>Two MoE models rank high in the larger tiers.</strong>
 Recursive's <code>flint-1.1</code> is coding #2 on Macs with 32-96 GB
-and on the Pro Max 16 Plus with an 8-16 GB GPU, and #3 on Mac 128 GB and
-with a 24 GB GPU, on its vendor's score (TB 64.5, Terminus 2) <a
-href="#ref-14">[14]</a>. Alibaba's <code>qwen4:35b-a3b</code> is General
-#2 on Mac 48-96 GB and the Pro Max 16 Plus with a 24 GB GPU and #3 on
-Mac 128 GB (GS5 12.6, scored by AA at its highest effort, above Ollama's
-default) <a href="#ref-7">[7]</a>, and a coding pick (#4-5) on Macs with
-32-96 GB and both Pro Max 16 Plus tiers on a third-party score (TB 61.8)
+and on both Pro Max 16 Plus tiers, and #3 on Mac 128 GB, on its vendor's
+score (TB 64.5, Terminus 2) <a href="#ref-14">[14]</a>. Alibaba's
+<code>qwen4:35b-a3b</code> is General #2 on Mac 48-96 GB and the Pro Max
+16 Plus with a 24 GB GPU and #3 on Mac 128 GB (GS5 11.0 at High effort)
+<a href="#ref-7">[7]</a>, and a coding pick (#4-5) on Macs with 32-96 GB
+and both Pro Max 16 Plus tiers on a third-party score (TB 61.8 at Xhigh)
 <a href="#ref-15">[15]</a>.</li>
 <li><strong>Most tiers also list up to 5 third-party quantized builds,
 as an experiment.</strong> These are other quantizers' builds of models
@@ -354,18 +353,15 @@ v5.0.2 and v5.1 <a href="#ref-19">[19]</a>. Index v5.1 (December 2026)
 upgraded GDP.pdf to v1.1, run as an agent on the original PDF and graded
 by agentic judges, and AA says its scores aren't directly comparable
 with v1.0 <a href="#ref-19">[19]</a>. AA has scored only a few of the
-models here on v1.1 so far, so GS5 uses each model's GDP.pdf v1.0 score,
-as AA published it on its last v5.0.2 leaderboard <a
-href="#ref-7">[7]</a>; this report will move to v1.1 once AA has scored
-most of these models on it. Until then, a model AA first scores on v1.1
-has no GS5. HLE-Diamond is a cleaned 1,000-question version of HLE;
-GDP.pdf is reasoning over long professional PDF documents, scored as the
-share of its 500 attempts (100 tasks, 5 runs each) that meet every
-criterion <a href="#ref-19">[19]</a>. Most models here score near the
-bottom of both: on HLE-Diamond every model here up to 14B parameters
-scores 2.8-5.1 <a href="#ref-7">[7]</a>. So a model with an HLE-Diamond
-score of 6.0 or less gets no GS5 (this report's threshold, not
-AA's).</li>
+models here on v1.1, so GS5 uses the archived GDP.pdf v1.0 results <a
+href="#ref-7">[7]</a>. A model first scored on v1.1 has no GS5.
+HLE-Diamond is a cleaned 1,000-question version of HLE; GDP.pdf is
+reasoning over long professional PDF documents, scored as the share of
+its 500 attempts (100 tasks, 5 runs each) that meet every criterion <a
+href="#ref-19">[19]</a>. Among models here up to 14B parameters with
+published HLE-Diamond results, scores range from 2.8 to 5.2 <a
+href="#ref-7">[7]</a>. A model with an HLE-Diamond score of 6.0 or less
+gets no GS5 (this report's threshold, not AA's).</li>
 <li><strong>Which one a tier uses:</strong> GS5 once at least 5 models
 that pass the tier's filters have a GS5, otherwise GS (this report's
 threshold). For the same model, GS5 is between a seventh and a third of
@@ -401,7 +397,7 @@ e.g. NVIDIA's NVFP4 Nemotron models <a href="#ref-13">[13]</a>.</li>
 AA's Terminus 2 agent <a href="#ref-19">[19]</a>. Index v5.1 uses
 Terminal-Bench 4.1 instead <a href="#ref-19">[19]</a>, but of the models
 here only <code>qwen3.8-flash-next</code> (24.2),
-<code>qwen4:35b-a3b</code> (21.2), <code>qwen3.8:27b</code> and
+<code>qwen4:35b-a3b</code> (11.1 at High), <code>qwen3.8:27b</code> and
 <code>inkling-2-mini</code> (5.6 each) score above 1 on it, and most
 score 0, so it can't separate them <a href="#ref-7">[7]</a>. AA hasn't
 scored models released since 2026-11-10 on Terminal-Bench 2.1 <a
@@ -576,9 +572,9 @@ with the same memory.</li>
 discrete GPU, or only a 6-8 GB one.</strong> Their RAM bandwidth is
 about 90-137 GB/s, versus 150-614 on Pro/Max Macs.
 <ul>
-<li>Only <strong>MoE models</strong> reach usable speed on them. MoE
-(mixture of experts) means only a few billion parameters are read for
-each token.</li>
+<li>Small dense models and larger <strong>MoE models</strong> can reach
+usable speed on them. MoE (mixture of experts) means only a few billion
+parameters are read for each token.</li>
 <li>Bandwidth figures: Apple specs <a href="#ref-33">[33]</a>; NVIDIA <a
 href="#ref-34">[34]</a>; Dell RAM speeds <a href="#ref-35">[35]</a>,
 with bandwidth computed as MT/s × 16 bytes, i.e. a 128-bit bus
@@ -591,10 +587,10 @@ from Apple's "M2 has 50% more" (unsourced).</li>
 <li><strong>The Pro Max 16 Plus tiers depend on the GPU.</strong>
 <ul>
 <li>A model runs entirely in VRAM if it's no bigger than VRAM minus 3
-GB; for coding, its 64k context must also fit in VRAM. Only the 24 GB
+GB; its selected context must also fit in VRAM beside it. Only the 24 GB
 RTX PRO 5000 can hold a 27B dense model that way.</li>
 <li><strong>Windows and Dell RAM:</strong> a model run from system RAM
-must fit in RAM minus 10 GB (estimate); for coding, that includes 64k of
+must fit in RAM minus 10 GB (estimate); that includes the selected
 context.</li>
 <li>Otherwise Ollama splits the model between the GPU and system RAM,
 and RAM speed sets the pace.</li>
@@ -652,7 +648,7 @@ deprecated</td>
 <td style="text-align: left;">3</td>
 <td style="text-align: left;"><code>granite4:1b-h-q8_0</code></td>
 <td style="text-align: left;">GS 5.7</td>
-<td style="text-align: left;">~25</td>
+<td style="text-align: left;">~26</td>
 <td style="text-align: left;">GPT-4.1 nano, deprecated</td>
 <td style="text-align: left;">—</td>
 </tr>
@@ -745,7 +741,7 @@ deprecated</td>
 <td style="text-align: left;">4</td>
 <td style="text-align: left;"><code>qwen3.5:2b-q4_K_M</code></td>
 <td style="text-align: left;">GS 8.7</td>
-<td style="text-align: left;">~32</td>
+<td style="text-align: left;">~31</td>
 <td style="text-align: left;">GPT-4.1 nano, deprecated</td>
 <td style="text-align: left;">—</td>
 </tr>
@@ -753,7 +749,7 @@ deprecated</td>
 <td style="text-align: left;">5</td>
 <td style="text-align: left;"><code>nemotron-3-nano:4b-nvfp4</code></td>
 <td style="text-align: left;">GS 10.5</td>
-<td style="text-align: left;">~21</td>
+<td style="text-align: left;">~20</td>
 <td style="text-align: left;">Grok 4 Fast (Non-reasoning),
 deprecated</td>
 <td style="text-align: left;">—</td>
@@ -838,7 +834,7 @@ deprecated</td>
 <td style="text-align: left;">3</td>
 <td style="text-align: left;"><code>granite4:1b-h-q8_0</code></td>
 <td style="text-align: left;">GS 5.7</td>
-<td style="text-align: left;">~25</td>
+<td style="text-align: left;">~26</td>
 <td style="text-align: left;">GPT-4.1 nano, deprecated</td>
 <td style="text-align: left;">—</td>
 </tr>
@@ -883,7 +879,7 @@ style="text-align: left;"><code>unsloth/Qwen4-35B-A3B-GGUF:UD-IQ1_M</code></td>
 <td style="text-align: left;"><code>qwen4:35b-a3b</code>, Unsloth
 UD-IQ1_M</td>
 <td style="text-align: left;">22.3 GB</td>
-<td style="text-align: left;">~45</td>
+<td style="text-align: left;">~44</td>
 <td style="text-align: left;">coding (64k)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">Accuracy 93.4% against 95.3% for the full
@@ -925,9 +921,9 @@ samples each; effort not stated)</td>
 style="text-align: left;"><code>unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL</code></td>
 <td style="text-align: left;"><code>inkling-2-mini</code>, Unsloth
 UD-Q2_K_XL</td>
-<td style="text-align: left;">9.1 GB</td>
-<td style="text-align: left;">~22</td>
-<td style="text-align: left;">General and coding (64k)</td>
+<td style="text-align: left;">9.8 GB</td>
+<td style="text-align: left;">~20</td>
+<td style="text-align: left;">coding (64k)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">Mean KL divergence 0.0595, top-1 agreement
 91.6% against Unsloth's full-precision reference (original NVFP4
@@ -998,7 +994,7 @@ deprecated</td>
 <td style="text-align: left;">3</td>
 <td style="text-align: left;"><code>qwen3.5:4b-q4_K_M</code></td>
 <td style="text-align: left;">GS 27.6</td>
-<td style="text-align: left;">18-56</td>
+<td style="text-align: left;">18-55</td>
 <td style="text-align: left;">GPT-5.6 Terra (Non-reasoning),
 deprecated</td>
 <td style="text-align: left;">—</td>
@@ -1007,9 +1003,9 @@ deprecated</td>
 <td style="text-align: left;">4</td>
 <td style="text-align: left;"><code>granite4.2:8b-q4_K_M</code></td>
 <td style="text-align: left;">GS 21.5</td>
-<td style="text-align: left;">11-35</td>
+<td style="text-align: left;">11-34</td>
 <td style="text-align: left;">GPT-6 Luna (Non-reasoning)</td>
-<td style="text-align: left;">1289 ±11</td>
+<td style="text-align: left;">1290 ±11</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
@@ -1061,7 +1057,7 @@ confidence</td>
 <td style="text-align: left;">4</td>
 <td style="text-align: left;"><code>qwen3.5:4b-q4_K_M</code></td>
 <td style="text-align: left;">TB 25.8</td>
-<td style="text-align: left;">18-56</td>
+<td style="text-align: left;">18-55</td>
 <td style="text-align: left;">Gemini 2.5 Pro, deprecated</td>
 </tr>
 <tr>
@@ -1094,7 +1090,7 @@ style="text-align: left;"><code>unsloth/Qwen4-35B-A3B-GGUF:UD-IQ1_M</code></td>
 <td style="text-align: left;"><code>qwen4:35b-a3b</code>, Unsloth
 UD-IQ1_M</td>
 <td style="text-align: left;">22.3 GB</td>
-<td style="text-align: left;">67-205</td>
+<td style="text-align: left;">66-204</td>
 <td style="text-align: left;">coding (64k)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">Accuracy 93.4% against 95.3% for the full
@@ -1123,7 +1119,7 @@ style="text-align: left;"><code>unsloth/Qwen4-35B-A3B-GGUF:UD-IQ1_S</code></td>
 <td style="text-align: left;"><code>qwen4:35b-a3b</code>, Unsloth
 UD-IQ1_S</td>
 <td style="text-align: left;">21.3 GB</td>
-<td style="text-align: left;">73-226</td>
+<td style="text-align: left;">74-226</td>
 <td style="text-align: left;">coding (64k)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">Accuracy 89.6% against 95.3% for the full
@@ -1151,9 +1147,9 @@ style="text-align: left;"><code>fynnhaupt2/unsloth-gemma-4-12b-it-qat-gguf:UD-Q4
 style="text-align: left;"><code>unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL</code></td>
 <td style="text-align: left;"><code>inkling-2-mini</code>, Unsloth
 UD-Q2_K_XL</td>
-<td style="text-align: left;">9.1 GB</td>
-<td style="text-align: left;">32-99</td>
-<td style="text-align: left;">General and coding (64k)</td>
+<td style="text-align: left;">9.8 GB</td>
+<td style="text-align: left;">30-92</td>
+<td style="text-align: left;">coding (64k)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">Mean KL divergence 0.0595, top-1 agreement
 91.6% against Unsloth's full-precision reference (original NVFP4
@@ -1191,7 +1187,7 @@ href="#ref-28">[28]</a>.</li>
 8-14 tok/s.</strong> <code>qwen3.5:4b-q4_K_M</code> and
 <code>qwen3:4b-thinking-2507-q4_K_M</code> are fast on every machine in
 this tier.</li>
-<li><strong>LMArena rates only Granite 4.2 8B here</strong> (1289 ±11)
+<li><strong>LMArena rates only Granite 4.2 8B here</strong> (1290 ±11)
 <a href="#ref-13">[13]</a>.</li>
 <li><strong>Both Ornith picks are ranked on vendor scores, not
 independent ones.</strong></li>
@@ -1234,19 +1230,19 @@ table. All speeds are estimates, not measurements on these machines.</p>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;"><code>qwen3.6:27b-q4_K_M</code></td>
-<td style="text-align: left;">GS 41.2</td>
-<td style="text-align: left;">4-16</td>
-<td style="text-align: left;">Claude Haiku 5.5 (Low)</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr>
-<td style="text-align: left;">3</td>
 <td style="text-align: left;"><code>muse-glimmer:30b-nvfp4</code></td>
 <td style="text-align: left;">GS 42.4</td>
 <td style="text-align: left;">4-16</td>
 <td style="text-align: left;">Claude Haiku 5.5 (Low)</td>
 <td style="text-align: left;">1425 ±10</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;"><code>qwen3.6:27b-q4_K_M</code></td>
+<td style="text-align: left;">GS 41.2</td>
+<td style="text-align: left;">4-16</td>
+<td style="text-align: left;">Claude Haiku 5.5 (Low)</td>
+<td style="text-align: left;">—</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
@@ -1282,7 +1278,7 @@ table. All speeds are estimates, not measurements on these machines.</p>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;"><code>ornith-1.5:35b</code></td>
 <td style="text-align: left;">TB 67.8 (vendor)</td>
-<td style="text-align: left;">37-140</td>
+<td style="text-align: left;">37-142</td>
 <td style="text-align: left;">GPT-5.6 Luna (High), deprecated, low
 confidence</td>
 </tr>
@@ -1298,7 +1294,7 @@ confidence</td>
 <td style="text-align: left;">3</td>
 <td style="text-align: left;"><code>ornith:35b-q4_K_M</code></td>
 <td style="text-align: left;">TB 64.2 (vendor)</td>
-<td style="text-align: left;">40-153</td>
+<td style="text-align: left;">40-152</td>
 <td style="text-align: left;">GPT-5.5 (Low), deprecated, low
 confidence</td>
 </tr>
@@ -1339,8 +1335,8 @@ confidence</td>
 style="text-align: left;"><code>fabricaai/qwen4-gsq:iq3_s-bf16</code></td>
 <td style="text-align: left;"><code>qwen4:35b-a3b</code>, GSQ-RCO IQ3_S
 (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU)</td>
-<td style="text-align: left;">58 GB</td>
-<td style="text-align: left;">51-194</td>
+<td style="text-align: left;">57.6 GB</td>
+<td style="text-align: left;">52-199</td>
 <td style="text-align: left;">General and coding (64k)</td>
 <td style="text-align: left;">TB 59.6 (third-party)</td>
 <td style="text-align: left;">Terminal-Bench 2.1 59.6 (Terminus 2, one
@@ -1354,7 +1350,7 @@ style="text-align: left;"><code>fabricaai/qwen4-gsq:iq3_s-bf16</code></td>
 style="text-align: left;"><code>unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS</code></td>
 <td style="text-align: left;"><code>qwen4:35b-a3b</code>, Unsloth
 UD-IQ4_XS</td>
-<td style="text-align: left;">32 GB</td>
+<td style="text-align: left;">32.0 GB</td>
 <td style="text-align: left;">42-161</td>
 <td style="text-align: left;">coding (64k)</td>
 <td style="text-align: left;">—</td>
@@ -1397,8 +1393,8 @@ its table)</td>
 style="text-align: left;"><code>unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL</code></td>
 <td style="text-align: left;"><code>inkling-2-mini</code>, Unsloth
 UD-Q4_K_XL</td>
-<td style="text-align: left;">17.6 GB</td>
-<td style="text-align: left;">20-77</td>
+<td style="text-align: left;">18.3 GB</td>
+<td style="text-align: left;">19-74</td>
 <td style="text-align: left;">General and coding (64k)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">Mean KL divergence 0.0107, top-1 agreement
@@ -1519,14 +1515,14 @@ style="text-align: left;"><code>inkling-2-mini:26b-a5b-nvfp4</code></td>
 <td style="text-align: left;">GS5 15.7</td>
 <td style="text-align: left;">40-89</td>
 <td style="text-align: left;">Claude Haiku 5.5 (Medium)</td>
-<td style="text-align: left;">1366 ±8</td>
+<td style="text-align: left;">1369 ±8</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
 <td style="text-align: left;"><code>qwen4:35b-a3b-nvfp4</code></td>
-<td style="text-align: left;">GS5 12.6</td>
+<td style="text-align: left;">GS5 11.0</td>
 <td style="text-align: left;">80-181</td>
-<td style="text-align: left;">Claude Haiku 5.5 (Low)</td>
+<td style="text-align: left;">Gemini 3.5 Flash-Lite</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr>
@@ -1571,7 +1567,7 @@ style="text-align: left;"><code>inkling-2-mini:26b-a5b-nvfp4</code></td>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;"><code>ornith-1.5:35b</code></td>
 <td style="text-align: left;">TB 67.8 (vendor)</td>
-<td style="text-align: left;">83-187</td>
+<td style="text-align: left;">84-190</td>
 <td style="text-align: left;">GPT-5.6 Luna (High), deprecated, low
 confidence</td>
 </tr>
@@ -1579,7 +1575,7 @@ confidence</td>
 <td style="text-align: left;">2</td>
 <td style="text-align: left;"><code>flint-1.1:40b-a2b-nvfp4</code></td>
 <td style="text-align: left;">TB 64.5 (vendor)</td>
-<td style="text-align: left;">110-249</td>
+<td style="text-align: left;">111-249</td>
 <td style="text-align: left;">GPT-5.5 (Low), deprecated, low
 confidence</td>
 </tr>
@@ -1587,7 +1583,7 @@ confidence</td>
 <td style="text-align: left;">3</td>
 <td style="text-align: left;"><code>ornith:35b-q4_K_M</code></td>
 <td style="text-align: left;">TB 64.2 (vendor)</td>
-<td style="text-align: left;">91-205</td>
+<td style="text-align: left;">90-203</td>
 <td style="text-align: left;">GPT-5.5 (Low), deprecated, low
 confidence</td>
 </tr>
@@ -1628,8 +1624,8 @@ confidence</td>
 style="text-align: left;"><code>fabricaai/qwen4-gsq:iq3_s-bf16</code></td>
 <td style="text-align: left;"><code>qwen4:35b-a3b</code>, GSQ-RCO IQ3_S
 (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU)</td>
-<td style="text-align: left;">58 GB</td>
-<td style="text-align: left;">115-259</td>
+<td style="text-align: left;">57.6 GB</td>
+<td style="text-align: left;">118-265</td>
 <td style="text-align: left;">General and coding (64k)</td>
 <td style="text-align: left;">TB 59.6 (third-party)</td>
 <td style="text-align: left;">Terminal-Bench 2.1 59.6 (Terminus 2, one
@@ -1672,8 +1668,8 @@ samples each; effort not stated)</td>
 style="text-align: left;"><code>unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL</code></td>
 <td style="text-align: left;"><code>inkling-2-mini</code>, Unsloth
 UD-Q4_K_XL</td>
-<td style="text-align: left;">17.6 GB</td>
-<td style="text-align: left;">45-102</td>
+<td style="text-align: left;">18.3 GB</td>
+<td style="text-align: left;">44-99</td>
 <td style="text-align: left;">General and coding (64k)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">Mean KL divergence 0.0107, top-1 agreement
@@ -1711,8 +1707,8 @@ quantization.</strong> A bigger quantization like <code>q8_0</code> or
 gains.</li>
 <li><strong>General is ranked on GS5 here</strong> (<a
 href="#how-to-read-this">how to read this</a>).
-<code>inkling-2-mini:26b-a5b-nvfp4</code> (GS5 15.7) leads by 3.1
-points; <code>qwen4:35b-a3b-nvfp4</code> is #2 (GS5 12.6), at 80-181
+<code>inkling-2-mini:26b-a5b-nvfp4</code> (GS5 15.7) leads by 4.7
+points; <code>qwen4:35b-a3b-nvfp4</code> is #2 (GS5 11.0), at 80-181
 tok/s; see the Mac 128 GB notes for its effort setting and cautions. The
 other picks score GS5 6.8-9.4.</li>
 <li><strong><code>inkling-2-mini</code> is Thinking Machines' 26.4B MoE
@@ -1721,7 +1717,7 @@ three times per token, which Thinking Machines counts as 5.4B effective
 active parameters <a href="#ref-12">[12]</a>; the speed estimate uses
 5.4B.
 <ul>
-<li>Its LMArena rating (1366 ±8) is clearly below Muse Glimmer and
+<li>Its LMArena rating (1369 ±8) is clearly below Muse Glimmer and
 Qwen3.8 27B (1425-1435), whose ranges don't overlap it <a
 href="#ref-13">[13]</a>.</li>
 <li>Thinking Machines warns that it sometimes gets stuck in long
@@ -1737,7 +1733,7 @@ stalls on your Mac, use the GGUF build.</li>
 <code>inkling-2-mini</code>, <code>qwen4</code> and
 <code>qwen3.6:35b-a3b-nvfp4</code> for general use (40-186 tok/s), and
 the two Ornith 35B models, Flint 1.1 and <code>qwen4</code> for coding
-(83-249).</li>
+(80-249).</li>
 <li><strong>The top three coding picks are ranked on their vendors'
 scores alone</strong> <a href="#ref-6">[6]</a><a
 href="#ref-14">[14]</a>. Ornith's vendor ran its models on vLLM with an
@@ -1791,14 +1787,14 @@ style="text-align: left;"><code>inkling-2-mini:26b-a5b-nvfp4</code></td>
 <td style="text-align: left;">GS5 15.7</td>
 <td style="text-align: left;">58-89</td>
 <td style="text-align: left;">Claude Haiku 5.5 (Medium)</td>
-<td style="text-align: left;">1366 ±8</td>
+<td style="text-align: left;">1369 ±8</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
 <td style="text-align: left;"><code>qwen4:35b-a3b-nvfp4</code></td>
-<td style="text-align: left;">GS5 12.6</td>
+<td style="text-align: left;">GS5 11.0</td>
 <td style="text-align: left;">118-181</td>
-<td style="text-align: left;">Claude Haiku 5.5 (Low)</td>
+<td style="text-align: left;">Gemini 3.5 Flash-Lite</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr>
@@ -1844,7 +1840,7 @@ style="text-align: left;"><code>qwen3.8-flash-next:125b-a6b-nvfp4</code></td>
 <td style="text-align: left;">2</td>
 <td style="text-align: left;"><code>ornith-1.5:35b</code></td>
 <td style="text-align: left;">TB 67.8 (vendor)</td>
-<td style="text-align: left;">122-187</td>
+<td style="text-align: left;">124-190</td>
 <td style="text-align: left;">GPT-5.6 Luna (High), deprecated, low
 confidence</td>
 </tr>
@@ -1860,7 +1856,7 @@ confidence</td>
 <td style="text-align: left;">4</td>
 <td style="text-align: left;"><code>ornith:35b-q4_K_M</code></td>
 <td style="text-align: left;">TB 64.2 (vendor)</td>
-<td style="text-align: left;">133-205</td>
+<td style="text-align: left;">132-203</td>
 <td style="text-align: left;">GPT-5.5 (Low), deprecated, low
 confidence</td>
 </tr>
@@ -1895,8 +1891,8 @@ confidence</td>
 style="text-align: left;"><code>fabricaai/qwen4-gsq:iq3_s-bf16</code></td>
 <td style="text-align: left;"><code>qwen4:35b-a3b</code>, GSQ-RCO IQ3_S
 (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU)</td>
-<td style="text-align: left;">58 GB</td>
-<td style="text-align: left;">169-259</td>
+<td style="text-align: left;">57.6 GB</td>
+<td style="text-align: left;">173-265</td>
 <td style="text-align: left;">General and coding (64k)</td>
 <td style="text-align: left;">TB 59.6 (third-party)</td>
 <td style="text-align: left;">Terminal-Bench 2.1 59.6 (Terminus 2, one
@@ -1939,8 +1935,8 @@ samples each; effort not stated)</td>
 style="text-align: left;"><code>unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL</code></td>
 <td style="text-align: left;"><code>inkling-2-mini</code>, Unsloth
 UD-Q4_K_XL</td>
-<td style="text-align: left;">17.6 GB</td>
-<td style="text-align: left;">67-102</td>
+<td style="text-align: left;">18.3 GB</td>
+<td style="text-align: left;">64-99</td>
 <td style="text-align: left;">General and coding (64k)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">Mean KL divergence 0.0107, top-1 agreement
@@ -1998,7 +1994,7 @@ point of <code>qwen3.8-flash-next</code> but slower (58-89 against
 66-101 tok/s). See the Mac 48-96 GB notes for its LMArena rating and
 cautions.</li>
 <li><strong><code>qwen4:35b-a3b-nvfp4</code> is General #3</strong> (GS5
-12.6) and the fastest General pick here (118-181 tok/s, estimate) <a
+11.0) and the fastest General pick here (118-181 tok/s, estimate) <a
 href="#ref-7">[7]</a>. Its third-party coding score (TB 61.8) ranks #6
 or lower here.
 <ul>
@@ -2006,10 +2002,10 @@ or lower here.
 n-gram embedding table and a 2B multi-token-prediction layer <a
 href="#ref-40">[40]</a>. Fit and speed leave the n-gram table out (<a
 href="#how-the-tiers-are-drawn">how the tiers are drawn</a>).</li>
-<li>AA has scored it only at its Xhigh reasoning effort <a
-href="#ref-7">[7]</a>. Ollama runs it at High by default <a
-href="#ref-21">[21]</a>, so expect it to score somewhat lower as
-configured (unmeasured). LMArena hasn't rated it.</li>
+<li>General uses AA's High reasoning effort row <a
+href="#ref-7">[7]</a>, matching Ollama's default <a
+href="#ref-21">[21]</a>. The third-party coding run used Xhigh <a
+href="#ref-15">[15]</a>. LMArena hasn't rated it.</li>
 <li>Two open reports, unconfirmed, describe the MLX build crashing:
 once, intermittently, during prompt processing (<a
 href="https://github.com/ollama/ollama/issues/20175">#20175</a>), and at
@@ -2069,7 +2065,7 @@ estimates, not measurements on these machines.</p>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;"><code>qwen3.5:4b-q4_K_M</code></td>
 <td style="text-align: left;">GS 27.6</td>
-<td style="text-align: left;">~19</td>
+<td style="text-align: left;">~18</td>
 <td style="text-align: left;">GPT-5.6 Terra (Non-reasoning),
 deprecated</td>
 <td style="text-align: left;">—</td>
@@ -2079,7 +2075,7 @@ deprecated</td>
 <td
 style="text-align: left;"><code>qwen3:4b-thinking-2507-q4_K_M</code></td>
 <td style="text-align: left;">GS 16.6</td>
-<td style="text-align: left;">~24</td>
+<td style="text-align: left;">~25</td>
 <td style="text-align: left;">GPT-6 Luna (Non-reasoning)</td>
 <td style="text-align: left;">—</td>
 </tr>
@@ -2087,7 +2083,7 @@ style="text-align: left;"><code>qwen3:4b-thinking-2507-q4_K_M</code></td>
 <td style="text-align: left;">3</td>
 <td style="text-align: left;"><code>granite4.2:3b-q4_K_M</code></td>
 <td style="text-align: left;">GS 12.5</td>
-<td style="text-align: left;">~28</td>
+<td style="text-align: left;">~27</td>
 <td style="text-align: left;">GPT-5.4 nano (Non-reasoning),
 deprecated</td>
 <td style="text-align: left;">1290 ±12</td>
@@ -2096,7 +2092,7 @@ deprecated</td>
 <td style="text-align: left;">4</td>
 <td style="text-align: left;"><code>qwen3.5:2b-q4_K_M</code></td>
 <td style="text-align: left;">GS 8.7</td>
-<td style="text-align: left;">~32</td>
+<td style="text-align: left;">~31</td>
 <td style="text-align: left;">GPT-4.1 nano, deprecated</td>
 <td style="text-align: left;">—</td>
 </tr>
@@ -2128,7 +2124,7 @@ deprecated</td>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;"><code>qwen3.5:4b-q4_K_M</code></td>
 <td style="text-align: left;">TB 25.8</td>
-<td style="text-align: left;">~19</td>
+<td style="text-align: left;">~18</td>
 <td style="text-align: left;">Gemini 2.5 Pro, deprecated</td>
 </tr>
 </tbody>
@@ -2172,7 +2168,7 @@ estimates, not measurements on these machines.</p>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;"><code>gemma4:26b-a4b-it-qat</code></td>
 <td style="text-align: left;">GS 34.8</td>
-<td style="text-align: left;">22-33</td>
+<td style="text-align: left;">22-34</td>
 <td style="text-align: left;">GPT-5.5 Instant (June 2026)</td>
 <td style="text-align: left;">1438 ±7</td>
 </tr>
@@ -2181,7 +2177,7 @@ estimates, not measurements on these machines.</p>
 <td
 style="text-align: left;"><code>qwen3:30b-a3b-thinking-2507-q4_K_M</code></td>
 <td style="text-align: left;">GS 27.3</td>
-<td style="text-align: left;">28-43</td>
+<td style="text-align: left;">29-44</td>
 <td style="text-align: left;">GPT-5.6 Terra (Non-reasoning),
 deprecated</td>
 <td style="text-align: left;">—</td>
@@ -2190,7 +2186,7 @@ deprecated</td>
 <td style="text-align: left;">3</td>
 <td style="text-align: left;"><code>qwen3.5:4b-q4_K_M</code></td>
 <td style="text-align: left;">GS 27.6</td>
-<td style="text-align: left;">16-70</td>
+<td style="text-align: left;">16-69</td>
 <td style="text-align: left;">GPT-5.6 Terra (Non-reasoning),
 deprecated</td>
 <td style="text-align: left;">—</td>
@@ -2200,7 +2196,7 @@ deprecated</td>
 <td
 style="text-align: left;"><code>north-mini-code-1.0:q4_K_M</code></td>
 <td style="text-align: left;">GS 19.8</td>
-<td style="text-align: left;">28-43</td>
+<td style="text-align: left;">29-44</td>
 <td style="text-align: left;">GPT-6 Luna (Non-reasoning)</td>
 <td style="text-align: left;">—</td>
 </tr>
@@ -2208,9 +2204,9 @@ style="text-align: left;"><code>north-mini-code-1.0:q4_K_M</code></td>
 <td style="text-align: left;">5</td>
 <td style="text-align: left;"><code>gpt-oss:20b</code></td>
 <td style="text-align: left;">GS 18.9</td>
-<td style="text-align: left;">22-34</td>
+<td style="text-align: left;">23-35</td>
 <td style="text-align: left;">GPT-6 Luna (Non-reasoning)</td>
-<td style="text-align: left;">1318 ±6</td>
+<td style="text-align: left;">1317 ±6</td>
 </tr>
 </tbody>
 </table>
@@ -2230,7 +2226,7 @@ style="text-align: left;"><code>north-mini-code-1.0:q4_K_M</code></td>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;"><code>gemma4:26b-a4b-it-qat</code></td>
 <td style="text-align: left;">TB 39.0</td>
-<td style="text-align: left;">22-33</td>
+<td style="text-align: left;">22-34</td>
 <td style="text-align: left;">GPT-5.6 Luna (Non-reasoning),
 deprecated</td>
 </tr>
@@ -2239,14 +2235,14 @@ deprecated</td>
 <td
 style="text-align: left;"><code>north-mini-code-1.0:q4_K_M</code></td>
 <td style="text-align: left;">TB 35.6</td>
-<td style="text-align: left;">28-43</td>
+<td style="text-align: left;">29-44</td>
 <td style="text-align: left;">GPT-5.5 Instant (June 2026)</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
 <td style="text-align: left;"><code>qwen3.5:4b-q4_K_M</code></td>
 <td style="text-align: left;">TB 25.8</td>
-<td style="text-align: left;">16-70</td>
+<td style="text-align: left;">16-69</td>
 <td style="text-align: left;">Gemini 2.5 Pro, deprecated</td>
 </tr>
 </tbody>
@@ -2271,8 +2267,8 @@ style="text-align: left;"><code>north-mini-code-1.0:q4_K_M</code></td>
 style="text-align: left;"><code>fabricaai/qwen4-gsq:iq3_s-bf16</code></td>
 <td style="text-align: left;"><code>qwen4:35b-a3b</code>, GSQ-RCO IQ3_S
 (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU)</td>
-<td style="text-align: left;">58 GB</td>
-<td style="text-align: left;">38-58</td>
+<td style="text-align: left;">57.6 GB</td>
+<td style="text-align: left;">39-59</td>
 <td style="text-align: left;">General and coding (64k)</td>
 <td style="text-align: left;">TB 59.6 (third-party)</td>
 <td style="text-align: left;">Terminal-Bench 2.1 59.6 (Terminus 2, one
@@ -2286,7 +2282,7 @@ style="text-align: left;"><code>fabricaai/qwen4-gsq:iq3_s-bf16</code></td>
 style="text-align: left;"><code>unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS</code></td>
 <td style="text-align: left;"><code>qwen4:35b-a3b</code>, Unsloth
 UD-IQ4_XS</td>
-<td style="text-align: left;">32 GB</td>
+<td style="text-align: left;">32.0 GB</td>
 <td style="text-align: left;">32-48</td>
 <td style="text-align: left;">General and coding (64k)</td>
 <td style="text-align: left;">—</td>
@@ -2316,7 +2312,7 @@ style="text-align: left;"><code>unsloth/gemma-4-26B-A4B-it-qat-GGUF:UD-Q4_K_XL (
 <td style="text-align: left;"><code>gemma4:26b-a4b</code>, Unsloth
 UD-Q4_K_XL conversion of Google's QAT release</td>
 <td style="text-align: left;">14.2 GB</td>
-<td style="text-align: left;">25-38</td>
+<td style="text-align: left;">25-37</td>
 <td style="text-align: left;">General and coding (64k)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">Mean KL divergence 0.098, top-1 agreement
@@ -2329,8 +2325,8 @@ its table)</td>
 style="text-align: left;"><code>unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL</code></td>
 <td style="text-align: left;"><code>inkling-2-mini</code>, Unsloth
 UD-Q4_K_XL</td>
-<td style="text-align: left;">17.6 GB</td>
-<td style="text-align: left;">15-23</td>
+<td style="text-align: left;">18.3 GB</td>
+<td style="text-align: left;">14-22</td>
 <td style="text-align: left;">General and coding (64k)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">Mean KL divergence 0.0107, top-1 agreement
@@ -2398,7 +2394,7 @@ table. All speeds are estimates, not measurements on these machines.</p>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;"><code>qwen3.5:35b-a3b-q4_K_M</code></td>
 <td style="text-align: left;">GS 38.0</td>
-<td style="text-align: left;">32-37</td>
+<td style="text-align: left;">32-36</td>
 <td style="text-align: left;">Gemini 3.5 Flash-Lite</td>
 <td style="text-align: left;">1394 ±4</td>
 </tr>
@@ -2423,7 +2419,7 @@ style="text-align: left;"><code>nemotron-3.5-bolt:74b-a9b-iq2</code></td>
 <td style="text-align: left;">4</td>
 <td style="text-align: left;"><code>gemma4:26b-a4b-it-qat</code></td>
 <td style="text-align: left;">GS 34.8</td>
-<td style="text-align: left;">25-28</td>
+<td style="text-align: left;">25-29</td>
 <td style="text-align: left;">GPT-5.5 Instant (June 2026)</td>
 <td style="text-align: left;">1438 ±7</td>
 </tr>
@@ -2431,7 +2427,7 @@ style="text-align: left;"><code>nemotron-3.5-bolt:74b-a9b-iq2</code></td>
 <td style="text-align: left;">5</td>
 <td style="text-align: left;"><code>qwen3.5:9b-q4_K_M</code></td>
 <td style="text-align: left;">GS 33.3</td>
-<td style="text-align: left;">9-81</td>
+<td style="text-align: left;">9-82</td>
 <td style="text-align: left;">GPT-5.4 nano (Medium), deprecated</td>
 <td style="text-align: left;">—</td>
 </tr>
@@ -2453,7 +2449,7 @@ style="text-align: left;"><code>nemotron-3.5-bolt:74b-a9b-iq2</code></td>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;"><code>ornith-1.5:35b</code></td>
 <td style="text-align: left;">TB 67.8 (vendor)</td>
-<td style="text-align: left;">31-35</td>
+<td style="text-align: left;">32-36</td>
 <td style="text-align: left;">GPT-5.6 Luna (High), deprecated, low
 confidence</td>
 </tr>
@@ -2461,7 +2457,7 @@ confidence</td>
 <td style="text-align: left;">2</td>
 <td style="text-align: left;"><code>flint-1.1:40b-a2b-q4_K_M</code></td>
 <td style="text-align: left;">TB 64.5 (vendor)</td>
-<td style="text-align: left;">41-46</td>
+<td style="text-align: left;">40-45</td>
 <td style="text-align: left;">GPT-5.5 (Low), deprecated, low
 confidence</td>
 </tr>
@@ -2485,7 +2481,7 @@ confidence</td>
 <td style="text-align: left;">5</td>
 <td style="text-align: left;"><code>flint:40b-a2b-gguf-nvfp4</code></td>
 <td style="text-align: left;">TB 53.7 (vendor)</td>
-<td style="text-align: left;">42-48</td>
+<td style="text-align: left;">43-48</td>
 <td style="text-align: left;">Gemini 3.5 Flash-Lite, low confidence</td>
 </tr>
 </tbody>
@@ -2510,8 +2506,8 @@ confidence</td>
 style="text-align: left;"><code>fabricaai/qwen4-gsq:iq3_s-bf16</code></td>
 <td style="text-align: left;"><code>qwen4:35b-a3b</code>, GSQ-RCO IQ3_S
 (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU)</td>
-<td style="text-align: left;">58 GB</td>
-<td style="text-align: left;">43-48</td>
+<td style="text-align: left;">57.6 GB</td>
+<td style="text-align: left;">44-50</td>
 <td style="text-align: left;">General and coding (64k)</td>
 <td style="text-align: left;">TB 59.6 (third-party)</td>
 <td style="text-align: left;">Terminal-Bench 2.1 59.6 (Terminus 2, one
@@ -2555,7 +2551,7 @@ style="text-align: left;"><code>unsloth/gemma-4-26B-A4B-it-qat-GGUF:UD-Q4_K_XL (
 <td style="text-align: left;"><code>gemma4:26b-a4b</code>, Unsloth
 UD-Q4_K_XL conversion of Google's QAT release</td>
 <td style="text-align: left;">14.2 GB</td>
-<td style="text-align: left;">28-32</td>
+<td style="text-align: left;">28-31</td>
 <td style="text-align: left;">General and coding (64k)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">Mean KL divergence 0.098, top-1 agreement
@@ -2568,8 +2564,8 @@ its table)</td>
 style="text-align: left;"><code>unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL</code></td>
 <td style="text-align: left;"><code>inkling-2-mini</code>, Unsloth
 UD-Q4_K_XL</td>
-<td style="text-align: left;">17.6 GB</td>
-<td style="text-align: left;">17-19</td>
+<td style="text-align: left;">18.3 GB</td>
+<td style="text-align: left;">16-18</td>
 <td style="text-align: left;">General and coding (64k)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">Mean KL divergence 0.0107, top-1 agreement
@@ -2594,18 +2590,18 @@ active it's the slowest pick (estimate).</li>
 and system RAM</strong>, so RAM bandwidth sets their speeds.</li>
 <li><strong><code>qwen3.5:9b-q4_K_M</code> is General #5</strong> (GS
 33.3). It fits in VRAM on the 12 and 16 GB GPUs, where it's the fastest
-pick (up to 81 tok/s, estimate), but runs from RAM on the 8 GB GPUs
+pick (up to 82 tok/s, estimate), but runs from RAM on the 8 GB GPUs
 (about 9 tok/s).</li>
 <li><strong><code>flint-1.1:40b-a2b-q4_K_M</code> is coding #2</strong>
 (TB 64.5, vendor), above <code>ornith:35b-q4_K_M</code> (TB 64.2)
 because they're within 3 points and Flint is faster. It runs split
 between the GPU and system RAM on every GPU in this tier; as a MoE with
-about 2.5B active it still estimates 41-46 tok/s. See the Mac 32-36 GB
+about 2.5B active it still estimates 40-45 tok/s. See the Mac 32-36 GB
 notes for its score and <a
 href="https://github.com/ollama/ollama/issues/19191">#19191</a>.</li>
 <li><strong><code>flint:40b-a2b-gguf-nvfp4</code> (Flint 1.0) is coding
 #5</strong> (TB 53.7, vendor, for that NVFP4 build <a
-href="#ref-11">[11]</a>) and the fastest coding pick here (42-48
+href="#ref-11">[11]</a>) and the fastest coding pick here (43-48
 tok/s).</li>
 <li><strong><code>qwen4:35b-a3b-q4_K_M</code> is coding #4</strong> (TB
 61.8, third-party), above Flint 1.0 because they're more than 3 points
@@ -2656,31 +2652,31 @@ style="text-align: left;"><code>inkling-2-mini:26b-a5b-iq4_NL</code></td>
 <td style="text-align: left;">GS5 15.7</td>
 <td style="text-align: left;">~138</td>
 <td style="text-align: left;">Claude Haiku 5.5 (Medium)</td>
-<td style="text-align: left;">1366 ±8</td>
+<td style="text-align: left;">1369 ±8</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
 <td style="text-align: left;"><code>qwen4:35b-a3b-q4_K_M</code></td>
-<td style="text-align: left;">GS5 12.6</td>
+<td style="text-align: left;">GS5 11.0</td>
 <td style="text-align: left;">32-36</td>
-<td style="text-align: left;">Claude Haiku 5.5 (Low)</td>
+<td style="text-align: left;">Gemini 3.5 Flash-Lite</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;"><code>muse-glimmer:30b-q4_K_M</code></td>
-<td style="text-align: left;">GS5 9.4</td>
-<td style="text-align: left;">~30</td>
-<td style="text-align: left;">GPT-6 Luna (Low)</td>
-<td style="text-align: left;">1425 ±10</td>
-</tr>
-<tr>
-<td style="text-align: left;">4</td>
 <td style="text-align: left;"><code>qwen3.8:27b-q4_K_M</code></td>
 <td style="text-align: left;">GS5 8.7</td>
 <td style="text-align: left;">~30</td>
 <td style="text-align: left;">Gemini 3.1 Flash-Lite, deprecated</td>
 <td style="text-align: left;">1435 ±4</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;"><code>muse-glimmer:30b-q4_K_M</code></td>
+<td style="text-align: left;">GS5 9.4</td>
+<td style="text-align: left;">~30</td>
+<td style="text-align: left;">GPT-6 Luna (Low)</td>
+<td style="text-align: left;">1425 ±10</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
@@ -2708,23 +2704,23 @@ style="text-align: left;"><code>inkling-2-mini:26b-a5b-iq4_NL</code></td>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;"><code>ornith-1.5:35b</code></td>
 <td style="text-align: left;">TB 67.8 (vendor)</td>
-<td style="text-align: left;">31-35</td>
+<td style="text-align: left;">32-36</td>
 <td style="text-align: left;">GPT-5.6 Luna (High), deprecated, low
 confidence</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;"><code>ornith:35b-q4_K_M</code></td>
-<td style="text-align: left;">TB 64.2 (vendor)</td>
-<td style="text-align: left;">~299</td>
+<td style="text-align: left;"><code>flint-1.1:40b-a2b-q4_K_M</code></td>
+<td style="text-align: left;">TB 64.5 (vendor)</td>
+<td style="text-align: left;">40-45</td>
 <td style="text-align: left;">GPT-5.5 (Low), deprecated, low
 confidence</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;"><code>flint-1.1:40b-a2b-q4_K_M</code></td>
-<td style="text-align: left;">TB 64.5 (vendor)</td>
-<td style="text-align: left;">41-46</td>
+<td style="text-align: left;"><code>ornith:35b-q4_K_M</code></td>
+<td style="text-align: left;">TB 64.2 (vendor)</td>
+<td style="text-align: left;">34-38</td>
 <td style="text-align: left;">GPT-5.5 (Low), deprecated, low
 confidence</td>
 </tr>
@@ -2765,8 +2761,8 @@ confidence</td>
 style="text-align: left;"><code>fabricaai/qwen4-gsq:iq3_s-bf16</code></td>
 <td style="text-align: left;"><code>qwen4:35b-a3b</code>, GSQ-RCO IQ3_S
 (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU)</td>
-<td style="text-align: left;">58 GB</td>
-<td style="text-align: left;">~378</td>
+<td style="text-align: left;">57.6 GB</td>
+<td style="text-align: left;">~387</td>
 <td style="text-align: left;">General and coding (64k)</td>
 <td style="text-align: left;">TB 59.6 (third-party)</td>
 <td style="text-align: left;">Terminal-Bench 2.1 59.6 (Terminus 2, one
@@ -2809,8 +2805,8 @@ samples each; effort not stated)</td>
 style="text-align: left;"><code>unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL</code></td>
 <td style="text-align: left;"><code>inkling-2-mini</code>, Unsloth
 UD-Q4_K_XL</td>
-<td style="text-align: left;">17.6 GB</td>
-<td style="text-align: left;">~149</td>
+<td style="text-align: left;">18.3 GB</td>
+<td style="text-align: left;">~144</td>
 <td style="text-align: left;">General and coding (64k)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">Mean KL divergence 0.0107, top-1 agreement
@@ -2838,14 +2834,14 @@ style="text-align: left;"><code>fynnhaupt2/unsloth-gemma-4-12b-it-qat-gguf:UD-Q4
 </table>
 <ul>
 <li><strong>This is the best Windows machine for local models.</strong>
-Four of the eight models picked here fit in the 24 GB of VRAM, which
+Three of the eight models picked here fit in the 24 GB of VRAM, which
 runs at 896 GB/s <a href="#ref-34">[34]</a>.
 <code>qwen4:35b-a3b-q4_K_M</code> (23 GB without its n-gram table),
 <code>qwen3.6:35b-a3b-q4_K_M</code> (24 GB), <code>ornith-1.5:35b</code>
-(23 GB) and <code>flint-1.1:40b-a2b-q4_K_M</code> (24 GB) are over the
-VRAM-minus-3 GB limit, so they run split and are estimated from system
-RAM.</li>
-<li><strong><code>flint-1.1:40b-a2b-q4_K_M</code> is coding #3</strong>,
+(23 GB), <code>ornith:35b-q4_K_M</code> (21.17 GB) and
+<code>flint-1.1:40b-a2b-q4_K_M</code> (24 GB) are over the VRAM-minus-3
+GB limit, so they run split and are estimated from system RAM.</li>
+<li><strong><code>flint-1.1:40b-a2b-q4_K_M</code> is coding #2</strong>,
 above <code>qwen3.8:27b-q4_K_M</code> (TB 65.2). The two are within 3
 points, and Flint is faster even running split. See the Mac 32-36 GB
 notes for its score.</li>
@@ -2854,29 +2850,35 @@ href="#how-to-read-this">how to read this</a>).
 <code>inkling-2-mini:26b-a5b-iq4_NL</code> is #1 (GS5 15.7); at 19 GB it
 fits in VRAM, so it's also the fastest General pick (~138 tok/s,
 estimate). See the Mac 48-96 GB notes for its LMArena rating and
-cautions. <code>qwen4:35b-a3b-q4_K_M</code> is #2 (GS5 12.6); it runs
+cautions. <code>qwen4:35b-a3b-q4_K_M</code> is #2 (GS5 11.0); it runs
 split at 32-36 tok/s. See the Mac 128 GB notes for its effort setting
 and cautions.</li>
 <li><strong>The top three coding picks are ranked on vendor scores
 alone</strong>, and <code>qwen4:35b-a3b-q4_K_M</code> (#5) on a
 third-party score; see the Mac 48-96 and Mac 128 GB notes.
-<code>ornith:35b-q4_K_M</code> (21 GB) fits in VRAM here, hence ~299
-tok/s. <code>qwen3.8:27b-q4_K_M</code> is the only pick with an AA
-score.</li>
+<code>ornith:35b-q4_K_M</code> exceeds the 21 GB weight budget by about
+0.17 GB, so the estimate uses system RAM bandwidth (34-38 tok/s).
+<code>qwen3.8:27b-q4_K_M</code> is the only pick with an AA score.</li>
 <li><strong>The third-party <code>fabricaai/qwen4-gsq:iq3_s-bf16</code>
 build fits in VRAM</strong> (17 GB without its n-gram table), hence its
-~378 tok/s estimate.</li>
+~387 tok/s estimate.</li>
 </ul>
 <hr />
 <h2 id="model-reference">Model reference</h2>
-<p>GGUF tag sizes are from each model's tags page <a
+<p>GGUF tag sizes shown here are rounded as on each model's tags page <a
 href="#ref-38">[38]</a>. MLX tag sizes are the sum of the layer sizes in
 the registry manifest, to one decimal <a href="#ref-30">[30]</a>; the
-tags page rounds them. MLX builds are marked (MLX); the tier tables show
-which build each tier uses. Issues marked "MLX" affect only the MLX
-build; every MLX build also shares the open MLX reports in <a
-href="#watched-issues">Watched issues</a>. Licenses are from the Hugging
-Face model cards <a href="#ref-48">[48]</a> unless noted.</p>
+tags page rounds them. Fit and speed calculations use unrounded registry
+layer totals for both formats, including any projector, and the sum of
+shard sizes for direct downloads. Memory budgets use decimal GB
+(1,000,000,000 bytes). Cache estimates use the GGUF architecture at each
+context size from 4k to 128k, including for MLX and experimental
+versions of that model. Actual runtime allocations may differ. MLX
+builds are marked (MLX); the tier tables show which build each tier
+uses. Issues marked "MLX" affect only the MLX build; every MLX build
+also shares the open MLX reports in <a href="#watched-issues">Watched
+issues</a>. Licenses are from the Hugging Face model cards <a
+href="#ref-48">[48]</a> unless noted.</p>
 <table>
 <thead>
 <tr>
@@ -3492,11 +3494,10 @@ fit every machine in it</td>
 <code>qwen3.5:35b-a3b-q4_K_M</code> (22 GB),
 <code>ornith:35b-q4_K_M</code> (21 GB),
 <code>flint:40b-a2b-gguf-nvfp4</code> (23 GB), dense 27B models</td>
-<td style="text-align: left;">The two 35B MoE models fit by their
-weights only, with no room for Ollama's default 4k context (General) or
-OpenCode's 64k (coding) once 10 GB is kept for Windows and apps
-(estimate). Flint is over the 22 GB budget. Dense 27B models estimate
-only 3-5 tok/s</td>
+<td style="text-align: left;">Qwen (22.07 GB) exceeds the 22 GB budget.
+Ornith (21.17 GB) fits with 4k but has no General score; adding its 64k
+cache exceeds the budget (estimate). Flint is over the 22 GB budget.
+Dense 27B models estimate only 3-5 tok/s</td>
 </tr>
 <tr>
 <td style="text-align: left;">On Mac 128 GB:
@@ -3607,6 +3608,12 @@ about 3-5 tok/s; fail the speed filter</td>
 <td style="text-align: left;">Don't fit any tier</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>inkling-2-small</code></td>
+<td style="text-align: left;">The <a
+href="https://ollama.com/library/inkling-2-small/tags">local builds</a>
+are 394–397 GB, too large for every tier.</td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>glm-5.3</code>,
 <code>glm-5.3-flash</code>, <code>glm-5.2</code>, <code>kimi-k3</code>,
 <code>kimi-k2.6</code>, <code>kimi-k2.7-code</code>,
@@ -3615,7 +3622,7 @@ about 3-5 tok/s; fail the speed filter</td>
 <code>mistral-large-4</code>, <code>nemotron-3-ultra</code>,
 <code>muse-spark-open</code>, <code>beam</code>,
 <code>minimax-m3.1-flash</code>, <code>kimi-k3.1-pro</code>,
-<code>inkling-2-small</code>, <code>hy4</code></td>
+<code>hy4</code></td>
 <td style="text-align: left;">Cloud-only in Ollama</td>
 </tr>
 <tr>
@@ -3785,7 +3792,7 @@ style="text-align: left;"><code>qwen3:4b-thinking-2507-q4_K_M</code></td>
 <td
 style="text-align: left;"><code>qwen3:30b-a3b-thinking-2507-q4_K_M</code></td>
 <td style="text-align: left;">Windows 32 GB</td>
-<td style="text-align: left;"><code>16384</code></td>
+<td style="text-align: left;"><code>32768</code></td>
 </tr>
 </tbody>
 </table>
@@ -3797,6 +3804,7 @@ FROM qwen3.8:27b-nvfp4
 PARAMETER num_ctx 131072
 
 ollama create oc-qwen3.8-27b -f Modelfile
+ollama run oc-qwen3.8-27b &quot;Reply with OK&quot;
 ollama ps        # CONTEXT should read 131072; PROCESSOR 100% GPU</code></pre>
 <p><strong>Use the full tag from the tables in
 <code>FROM</code>.</strong> On a Mac, a short tag such as
@@ -3837,7 +3845,7 @@ budget of at least 32,768 tokens for hard problems, reasoning included
 top_k 20 and presence_penalty 0,</strong> Qwen's thinking-mode values <a
 href="#ref-30">[30]</a><a href="#ref-40">[40]</a>. Ollama runs it at
 High reasoning effort unless a request asks for another level <a
-href="#ref-21">[21]</a>; AA's score is for Xhigh <a
+href="#ref-21">[21]</a>; GS5 uses AA's High row <a
 href="#ref-7">[7]</a>.</p>
 <p><strong>Ornith 1.0 tags (<code>ornith:9b-q4_K_M</code>,
 <code>ornith:35b-q4_K_M</code>) ship temperature 0.6, top_k 20 and top_p
@@ -4145,7 +4153,8 @@ href="#ref-91">[91]</a>.</li>
 </ul>
 <hr />
 <h2 id="watched-issues">Watched issues</h2>
-<p>When one of these closes, the caution it affects can be dropped.</p>
+<p>A closed issue may still affect your installation until your Ollama
+release includes the fix.</p>
 <table>
 <thead>
 <tr>
@@ -4258,13 +4267,13 @@ holds the <code>30b-nvfp4</code> weights</td>
 <li id="ref-4">Ollama v0.40.0 release notes, &ldquo;Models run on MLX on Apple Silicon by default&rdquo;: <a href="https://github.com/ollama/ollama/releases/tag/v0.40.0">https://github.com/ollama/ollama/releases/tag/v0.40.0</a></li>
 <li id="ref-5">Ollama blog, MLX performance: <a href="https://ollama.com/blog/mlx-performance">https://ollama.com/blog/mlx-performance</a></li>
 <li id="ref-6">Ornith Team, Ornith-1.5 announcement and benchmark tables: <a href="https://ornith.ai/ornith_1_5.html">https://ornith.ai/ornith_1_5.html</a></li>
-<li id="ref-7">Artificial Analysis leaderboard (per-eval scores (HLE, AA-LCR, HLE-Diamond, GDP.pdf, AA-Omniscience v1.1) and Terminal-Bench 2.1 and 4.1, read 2026-12-18; deprecated models&rsquo; scores from the same data on each deprecated model&rsquo;s own AA page, e.g. <a href="https://artificialanalysis.ai/models/qwen3-5-27b">https://artificialanalysis.ai/models/qwen3-5-27b</a>): <a href="https://artificialanalysis.ai/leaderboards/models">https://artificialanalysis.ai/leaderboards/models</a>; GDP.pdf v1.0 scores from the last Internet Archive capture of the leaderboard on Index v5.0.2 (2026-12-18 01:03 UTC), and for deprecated models from captures of their own pages: <a href="https://web.archive.org/web/20261218010324/https://artificialanalysis.ai/leaderboards/models">https://web.archive.org/web/20261218010324/https://artificialanalysis.ai/leaderboards/models</a></li>
+<li id="ref-7">Artificial Analysis leaderboard (per-eval scores (HLE, AA-LCR, HLE-Diamond, GDP.pdf, AA-Omniscience v1.1) and Terminal-Bench 2.1 and 4.1, read 2026-12-19; deprecated models&rsquo; scores from the same data on each deprecated model&rsquo;s own AA page, e.g. <a href="https://artificialanalysis.ai/models/qwen3-5-27b">https://artificialanalysis.ai/models/qwen3-5-27b</a>): <a href="https://artificialanalysis.ai/leaderboards/models">https://artificialanalysis.ai/leaderboards/models</a>; GDP.pdf v1.0 scores from the last Internet Archive capture of the leaderboard on Index v5.0.2 (2026-12-18 01:03 UTC), and for deprecated models from captures of their own pages: <a href="https://web.archive.org/web/20261218010324/https://artificialanalysis.ai/leaderboards/models">https://web.archive.org/web/20261218010324/https://artificialanalysis.ai/leaderboards/models</a></li>
 <li id="ref-8">NVIDIA, Nemotron 3.5 Bolt 74B-A9B 24GB GGUF model card (74B total, 9B active; Terminal-Bench 2.1 50.98 for the IQ2 build; OpenMDW 1.1): <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF">https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF</a></li>
 <li id="ref-9">Ollama library, nemotron-3.5-bolt (IQ2_XXS expert weights by quantization-aware distillation; &ldquo;Apple Silicon / Metal is not currently supported for 74B-A9B&rdquo;): <a href="https://ollama.com/library/nemotron-3.5-bolt">https://ollama.com/library/nemotron-3.5-bolt</a></li>
 <li id="ref-10">Artificial Analysis, Nemotron 3.5 Bolt 74B-A9B model page (weights source: the BF16 release): <a href="https://artificialanalysis.ai/models/nemotron-3-5-bolt-74b-a9b">https://artificialanalysis.ai/models/nemotron-3-5-bolt-74b-a9b</a></li>
 <li id="ref-11">Recursive, Flint model card (39.8B total, ~2.5B active; Terminal-Bench 2.1 54.9 BF16 and 53.7 NVFP4 in the evaluation chart; sampling settings; Apache 2.0): <a href="https://huggingface.co/RecursiveSI/flint">https://huggingface.co/RecursiveSI/flint</a></li>
 <li id="ref-12">Thinking Machines, Inkling 2 Mini model card (26.4B total, 3.4B active, 5.4B effective active with three passes through the looped layers; known limitations; Terminal-Bench 2.1 run in pi; Apache 2.0): <a href="https://thinkingmachines.ai/model-card/inkling-2-mini/">https://thinkingmachines.ai/model-card/inkling-2-mini/</a></li>
-<li id="ref-13">LMArena text leaderboard with style control, overall category, published 2026-12-15 (dataset config <code>text_style_control</code>, split <code>latest</code>; ratings with lower and upper bounds): <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset">https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset</a>; leaderboard: <a href="https://lmarena.ai/leaderboard/text">https://lmarena.ai/leaderboard/text</a></li>
+<li id="ref-13">LMArena text leaderboard with style control, overall category, published 2026-12-18 (dataset config <code>text_style_control</code>, split <code>latest</code>; ratings with lower and upper bounds; for duplicate names use the row with the most votes): <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset">https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset</a>; leaderboard: <a href="https://lmarena.ai/leaderboard/text">https://lmarena.ai/leaderboard/text</a></li>
 <li id="ref-14">Recursive, Flint 1.1 model card (39.8B total, ~2.5B active; Terminal-Bench 2.1 64.5 with Terminus 2, BF16, mean pass@1 over 5 attempts; NVFP4 simulated in BF16 costs 1.2 points of solve rate across six agents; temperature 1.0, top-p 0.95, top-k 20; Apache 2.0): <a href="https://huggingface.co/RecursiveSI/flint-v1.1">https://huggingface.co/RecursiveSI/flint-v1.1</a></li>
 <li id="ref-15">IST Austria DASLab, Qwen4-35B-A3B GSQ-RCO GGUF model card (results table: full BF16 model and each build on AIME25, GPQA-Diamond, LiveCodeBench v6, Terminal-Bench 2.1 with Terminus-2 and DeepSWE 1.1, one seed for the agentic benchmarks, all at reasoning effort xhigh; n-gram table kept off the GPU in llama.cpp): <a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF">https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF</a></li>
 <li id="ref-16">Ollama docs, Context length: <a href="https://docs.ollama.com/context-length">https://docs.ollama.com/context-length</a></li>
@@ -4346,20 +4355,20 @@ holds the <code>30b-nvfp4</code> weights</td>
 </ol>
 
 <!-- STATE (read by the update process; not shown on the page)
-refreshed: 2026-12-18
+refreshed: 2026-12-19
 [source versions]
-library_checked: 2026-12-18 16:20 UTC
+library_checked: 2026-12-19 04:15 UTC
 opencode_stable: v2.6.4
 ollama_stable: v0.40.24
 aa_index_version: 5.1
 aa_coding_column: terminalBench21
-aa_coding_note: terminalBench21 fixed (user decision 2026-11-27): Index v5.1 uses terminalBench41, but most candidates score 0 on it; only qwen3.8-flash-next (24.2) and qwen4:35b-a3b (21.2) reach 20 (re-ask at 5); AA runs no TB 2.1 on models released since 2026-11-10, so new models need a vendor Terminus 2 score
+aa_coding_note: terminalBench21 fixed (user decision 2026-11-27): Index v5.1 uses terminalBench41; only qwen3.8-flash-next (24.2) reaches 20 at the selected effort (re-ask at 5); qwen4:35b-a3b scores 11.1 at High.
 aa_data: leaderboard initialModels (current models; scores nested in a scores object with kebab-case eval slugs since 2026-10-26, mapped in SCORE_SLUGS) plus, since 2026-11-19, each deprecated release's own model page (its initialModels rows whose release.slug matches; release list from artificialanalysis.ai/models/releases). Model pages' models array no longer carries scores. gdp-pdf and terminalbench-4-1 slugs mapped since 2026-11-27. Paid models released since 2026-11-10 (GPT-6.2 Astra/Sol, Gemini 4 Neon/Hydrogen) have no HLE, AA-LCR or TB 2.1, so they can be Equivalent paid models only in GS5 tables
 aa_general_score: GS = hle 10, lcr 5 (both required; legacy columns after Index v5.0; AA runs neither on models released since 2026-11-10). GS5 = hleDiamond 10, gdpPdfAllPass 5 (AA v5.0.2 weights; both required; none when hleDiamond <= 6.0); a tier's General table uses GS5 when >= 5 eligible models have one, else GS; tolerance 1 point for GS5 (user decision 2026-11-27; docs/research/benchmark-selection-2026-11-27.md). Omniscience penalty dropped 2026-11-02 and rejected again 2026-11-27 (15 of 19 candidates below the refuse-all 33.3); CritPt dropped 2026-11-04 (27 of 50 candidates score 0); user decisions
 vendor_tb_rule: vendor Terminal-Bench 2.1 counts only with the Terminus 2 harness (tb_harness in candidates.json; user decision 2026-11-04); ornith-1.5:122b (Claude Code) and nemotron-3.5-bolt:74b (harness unstated) dropped from coding
 lmarena_column: General tables show LMArena text style-control rating (overall), not part of GS (user decision 2026-11-04); ratings from publish date in lmarena_publish_date
 benchmarks_research: docs/research/benchmarks.md (2026-11-04)
-lmarena_publish_date: 2026-12-15
+lmarena_publish_date: 2026-12-18
 macbook_pro_newest: MacBook Pro (14-inch PROLED XDR, M5 Pro or M5 Max)
 macbook_pro_list: MacBook Pro (14-inch PROLED XDR, M5 Pro or M5 Max); MacBook Pro (14-inch, M5 Pro or M5 Max); MacBook Pro (14-inch, M6); MacBook Pro (16-inch PROLED XDR, M5 Pro or M5 Max); MacBook Pro (16-inch, M5 Pro or M5 Max); MacBook Pro (14-inch, M5); MacBook Pro (14-inch, M4 Pro or M4 Max, 2024); MacBook Pro (14-inch, M4, 2024); MacBook Pro (16-inch, 2024); MacBook Pro (14-inch, 2023); MacBook Pro (14-inch, M3 Pro or M3 Max, Nov 2023); MacBook Pro (14-inch, M3, Nov 2023); MacBook Pro (16-inch, 2023); MacBook Pro (16-inch, Nov 2023); MacBook Pro (13-inch, M2, 2022); MacBook Pro (14-inch, 2021); MacBook Pro (16-inch, 2021); MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports); MacBook Pro (13-inch, 2020, Two Thunderbolt 3 ports); MacBook Pro (13-inch, M1, 2020); MacBook Pro (13-inch, 2019, Four Thunderbolt 3 ports); MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports); MacBook Pro (15-inch, 2019); MacBook Pro (16-inch, 2019); MacBook Pro (13-inch, 2018, Four Thunderbolt 3 Ports); MacBook Pro (15-inch, 2018); MacBook Pro (13-inch, 2017, Four Thunderbolt 3 Ports); MacBook Pro (13-inch, 2017, Two Thunderbolt 3 ports); MacBook Pro (15-inch, 2017); MacBook Pro (13-inch, 2016, Four Thunderbolt 3 Ports); MacBook Pro (13-inch, 2016, Two Thunderbolt 3 ports); MacBook Pro (15-inch, 2016); MacBook Pro (Retina, 13-inch, Early 2015); MacBook Pro (Retina, 15-inch, Mid 2015); MacBook Pro (Retina, 13-inch, Mid 2014); MacBook Pro (Retina, 15-inch, Mid 2014); MacBook Pro (Retina, 13-inch, Early 2013); MacBook Pro (Retina, 13-inch, Late 2013); MacBook Pro (Retina, 15-inch, Early 2013); MacBook Pro (Retina, 15-inch, Late 2013); MacBook Pro (13-inch, Mid 2012); MacBook Pro (15-inch, Mid 2012); MacBook Pro (Mid 2012); MacBook Pro (Retina, 13-inch, Late 2012); MacBook Pro (Retina, Mid 2012); MacBook Pro (13-inch, Early 2011); MacBook Pro (13-inch, Late 2011); MacBook Pro (15-inch, Early 2011); MacBook Pro (15-inch, Late 2011); MacBook Pro (17-inch, Early 2011); MacBook Pro (17-inch, Late 2011); MacBook Pro (13-inch, Mid 2010); MacBook Pro (15-inch, Mid 2010); MacBook Pro (17-inch, Mid 2010); MacBook Pro (13-inch, Mid 2009); MacBook Pro (15-inch, 2.53GHz, Mid 2009); MacBook Pro (15-inch, Mid 2009); MacBook Pro (17-inch, Early 2009); MacBook Pro (17-inch, Mid 2009); MacBook Pro (15-inch Early 2008); MacBook Pro (15-inch, Late 2008); MacBook Pro (17-inch, Early 2008); MacBook Pro (17-inch, Late 2008); MacBook Pro (15-inch,  2.4 2.2GHz); MacBook Pro (15-inch, Late 2007); MacBook Pro (15-inch, Mid 2007); MacBook Pro (17-inch, 2.4GHZ); MacBook Pro (17-inch, Late 2007); MacBook Pro (17-inch, Mid 2007); MacBook Pro (15-inch Core 2 Duo); MacBook Pro (15-inch Glossy); MacBook Pro (17-inch Core 2 Duo); MacBook Pro (17-inch); MacBook Pro (original)
 dell_next_gen_found: Dell Pro Precision 5 Series 16 PW516261 (added to Windows 32 GB tier 2026-10-15 at user request; link to MC16260 unconfirmed). 2026-11-02: probes pa14270, mc16260, mb16260, pw716261, pw516262 invalid; Dell Pro Precision 7 16 PW716260 exists but tops out at RTX PRO 3000 12 GB, so not an MB16250 successor (not added); Dell Pro Precision 5 16S PW516260 exists, integrated graphics only (not added). 2026-11-10: user says Dell specs don't change; Dell checks dropped (probes mc16260, mb16260, pw516262, pw716261, pa14270 still invalid)
@@ -4376,11 +4385,12 @@ homebrew_watch: also re-check github.com/Homebrew/homebrew-core/issues/329058 (H
 third_party_rules: (user decisions 2026-12-10/11) third-party Terminus 2 TB 2.1 counts, flagged (third-party) (tb_source; qwen4 61.8 from ISTA-DASLab); experimental third-party builds table per tier (candidates.json variants, variants_note, SKILL.md); host-backed n-gram tables left out of fit and speed (MLX load check fixed in 0.40.22)
 stack_0.40.22: released fixes for #20216 (PR 20261), #20173 and #19900 (PR 20280), #20177 load check (PR 19667), #19268 MLX stop (PR 20051); cautions removed, load_check_full dropped. #20177 and #19268 stay open on GitHub (PRs don't reference them; a 32 GB M6 'same problem' comment on #20177 came 13 h after the 0.40.22 tag, version not stated): re-check next Refresh
 refresh_2026-12-14: forced Refresh (Change check NO CHANGES after fixing aa.py for the releases page's isDeprecated/modelCount fields). No new library models, stack, AA, LMArena or fleet changes. Added the 15 Unsloth Qwen4 builds the 2026-12-11 Refresh hadn't recorded (all 21 rows of the guide's table now in variants). New unconfirmed reports: #20402 (qwen4 MLX, concurrent requests garble context; caution shown), #20440 #20445 (thinking split, not shown), #20451 #20462 (tool-call, tracked in tool_call_note, not shown). #20177: fischer-jan (2026-12-14) agrees PR 19667 in 0.40.22 is the fix and will close once confirmed on stock 0.40.22
-aa_gdp_pdf: GS5 uses GDP.pdf v1.0 pinned in aa_gdp_pdf_v1_0.json (Wayback capture 20261218010324 of the leaderboard, last on Index v5.0.2, plus deprecated release pages) because Index v5.1 replaced it with GDP.pdf v1.1 (not comparable) and AA re-ran v1.1 on only 4 candidates (Inkling 2 Mini, Qwen4 Xhigh, Nemotron 3.5 Super VL, North Mini Code); move to v1.1 when it covers most GS5 candidates (user decision 2026-12-18; check_changes.py reports coverage)
+aa_gdp_pdf: GDP.pdf v1.0 pinned in aa_gdp_pdf_v1_0.json (Wayback capture 20261218010324 plus deprecated releases); v1.1 coverage is measured at each model's selected effort. Review migration with the user once a majority of GS5 rows are covered.
 refresh_2026-12-18: Ollama 0.40.23 (PR 20513 max_completion_tokens honored incl. reasoning; OpenCode 2.6.x sends limit.output as max_completion_tokens, fallback 32000) and 0.40.24 (PR 20597 closes #14986; molmoweb2 tools/thinking stripped); OpenCode 2.6.0-2.6.4 no Ollama provider changes; config example limit.output 16384 -> 32768 (user decision 2026-12-18). New library: nemotron-3.5-bolt:e2b (no AA/HLE/TB), molmoweb2 (no tools), decision models clef-2 nemotron-3.5-decision d3.1-nano, embeddinggemma-biomed. ISTA Qwen4 K builds and IQ2_S/Q2_K_XL/IQ3_XXS left out (no ollama.com upload, n-gram file must be renamed; user decision 2026-12-18). New unconfirmed reports: #20594 (qwen4 MLX panic on long prefill, caution shown with #20175), #20608 #20578 #20580 #20598 #20531 (tool-call/renderer, tracked in tool_call_note, not shown)
 watched_note: open_watched_issues includes unverified tool-call reports tracked for confirmation only (not shown in the report; see candidates.json tool_call_note)
 fleet_sha256: 3204c373cf09e4896f6290db09d8ac30a3ac95797f3ed910db649f1a7d860088
-candidates_sha256: 6f3387c1532008a09c78423a0bfd32be0551dc0f4c89cb457feb472583e7fd96
+candidates_sha256: 1e48a20930f4d5a5bc7d878f3e6c6d0a1d87643f8eaab276a3bb57cb988ce513
+gdp_v10_sha256: 78a9b6ec115b669db426631f06d1ea62f667786b9b188ff2347f9ca0e3810c3a
 [picks]
 Mac M1 8 GB | general | 1 | qwen3:4b-thinking-2507-q4_K_M | GS 16.6
 Mac M1 8 GB | general | 2 | granite4.2:3b-q4_K_M | GS 12.5
@@ -4409,8 +4419,8 @@ Mac 16-24 GB | coding | 3 | qwen3.5:9b-q4_K_M | TB 29.2
 Mac 16-24 GB | coding | 4 | qwen3.5:4b-q4_K_M | TB 25.8
 Mac 16-24 GB | coding | 5 | gemma4:12b-nvfp4 | TB 27.3
 Mac 32-36 GB | general | 1 | qwen3.5:27b-int4 | GS 41.8
-Mac 32-36 GB | general | 2 | qwen3.6:27b-q4_K_M | GS 41.2
-Mac 32-36 GB | general | 3 | muse-glimmer:30b-nvfp4 | GS 42.4
+Mac 32-36 GB | general | 2 | muse-glimmer:30b-nvfp4 | GS 42.4
+Mac 32-36 GB | general | 3 | qwen3.6:27b-q4_K_M | GS 41.2
 Mac 32-36 GB | general | 4 | gemma4:26b-nvfp4 | GS 34.8
 Mac 32-36 GB | general | 5 | qwen3.5:9b-q4_K_M | GS 33.3
 Mac 32-36 GB | coding | 1 | ornith-1.5:35b | TB 67.8 vendor
@@ -4419,7 +4429,7 @@ Mac 32-36 GB | coding | 3 | ornith:35b-q4_K_M | TB 64.2 vendor
 Mac 32-36 GB | coding | 4 | qwen3.8:27b-nvfp4 | TB 65.2
 Mac 32-36 GB | coding | 5 | qwen4:35b-a3b-q4_K_M | TB 61.8 third-party
 Mac 48-96 GB | general | 1 | inkling-2-mini:26b-a5b-nvfp4 | GS5 15.7
-Mac 48-96 GB | general | 2 | qwen4:35b-a3b-nvfp4 | GS5 12.6
+Mac 48-96 GB | general | 2 | qwen4:35b-a3b-nvfp4 | GS5 11.0
 Mac 48-96 GB | general | 3 | muse-glimmer:30b-nvfp4 | GS5 9.4
 Mac 48-96 GB | general | 4 | qwen3.8:27b-nvfp4 | GS5 8.7
 Mac 48-96 GB | general | 5 | qwen3.6:35b-a3b-nvfp4 | GS5 6.8
@@ -4430,7 +4440,7 @@ Mac 48-96 GB | coding | 4 | qwen3.8:27b-nvfp4 | TB 65.2
 Mac 48-96 GB | coding | 5 | qwen4:35b-a3b-nvfp4 | TB 61.8 third-party
 Mac 128 GB | general | 1 | qwen3.8-flash-next:125b-a6b-nvfp4 | GS5 16.1
 Mac 128 GB | general | 2 | inkling-2-mini:26b-a5b-nvfp4 | GS5 15.7
-Mac 128 GB | general | 3 | qwen4:35b-a3b-nvfp4 | GS5 12.6
+Mac 128 GB | general | 3 | qwen4:35b-a3b-nvfp4 | GS5 11.0
 Mac 128 GB | general | 4 | nemotron-3.5-super:120b-a12b-nvfp4 | GS5 8.5
 Mac 128 GB | general | 5 | muse-glimmer:30b-nvfp4 | GS5 9.4
 Mac 128 GB | coding | 1 | qwen3.8-flash-next:125b-a6b-nvfp4 | TB 86.1
@@ -4463,13 +4473,13 @@ Pro Max 16 Plus, 8-16 GB GPU | coding | 3 | ornith:35b-q4_K_M | TB 64.2 vendor
 Pro Max 16 Plus, 8-16 GB GPU | coding | 4 | qwen4:35b-a3b-q4_K_M | TB 61.8 third-party
 Pro Max 16 Plus, 8-16 GB GPU | coding | 5 | flint:40b-a2b-gguf-nvfp4 | TB 53.7 vendor
 Pro Max 16 Plus, 24 GB GPU | general | 1 | inkling-2-mini:26b-a5b-iq4_NL | GS5 15.7
-Pro Max 16 Plus, 24 GB GPU | general | 2 | qwen4:35b-a3b-q4_K_M | GS5 12.6
-Pro Max 16 Plus, 24 GB GPU | general | 3 | muse-glimmer:30b-q4_K_M | GS5 9.4
-Pro Max 16 Plus, 24 GB GPU | general | 4 | qwen3.8:27b-q4_K_M | GS5 8.7
+Pro Max 16 Plus, 24 GB GPU | general | 2 | qwen4:35b-a3b-q4_K_M | GS5 11.0
+Pro Max 16 Plus, 24 GB GPU | general | 3 | qwen3.8:27b-q4_K_M | GS5 8.7
+Pro Max 16 Plus, 24 GB GPU | general | 4 | muse-glimmer:30b-q4_K_M | GS5 9.4
 Pro Max 16 Plus, 24 GB GPU | general | 5 | qwen3.6:35b-a3b-q4_K_M | GS5 6.8
 Pro Max 16 Plus, 24 GB GPU | coding | 1 | ornith-1.5:35b | TB 67.8 vendor
-Pro Max 16 Plus, 24 GB GPU | coding | 2 | ornith:35b-q4_K_M | TB 64.2 vendor
-Pro Max 16 Plus, 24 GB GPU | coding | 3 | flint-1.1:40b-a2b-q4_K_M | TB 64.5 vendor
+Pro Max 16 Plus, 24 GB GPU | coding | 2 | flint-1.1:40b-a2b-q4_K_M | TB 64.5 vendor
+Pro Max 16 Plus, 24 GB GPU | coding | 3 | ornith:35b-q4_K_M | TB 64.2 vendor
 Pro Max 16 Plus, 24 GB GPU | coding | 4 | qwen3.8:27b-q4_K_M | TB 65.2
 Pro Max 16 Plus, 24 GB GPU | coding | 5 | qwen4:35b-a3b-q4_K_M | TB 61.8 third-party
 END STATE -->

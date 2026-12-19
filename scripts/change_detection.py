@@ -1,8 +1,13 @@
 """Pure change-detection checks shared by the CLI and unit tests."""
 
 import hashlib
+import re
 
-from aa import row
+from aa import row, valid_score
+
+
+INPUTS = {"fleet_sha256": "machines.yaml", "candidates_sha256": "candidates.json",
+          "gdp_v10_sha256": "aa_gdp_pdf_v1_0.json"}
 
 
 def content_hash(path):
@@ -11,17 +16,30 @@ def content_hash(path):
 
 def score_changes(models, candidates):
     live = {m["name"]: row(m) for m in models}
+    if not live or len(live) != len(models):
+        raise ValueError("Empty or ambiguous AA leaderboard")
     reasons = []
     for candidate in candidates:
         name = candidate.get("aa_name")
         if not name:
-            continue  # vendor-only score
+            # Surface plausible new variants for manual mapping, never assign scores by fuzzy match.
+            family, _, size = candidate["name"].partition(":")
+            family = family.removesuffix("-preview")
+            def compact(value):
+                return re.sub("[^a-z0-9]", "", value.lower())
+            for label, scores in live.items():
+                if (compact(family) in compact(label) and compact(size) in compact(label)
+                        and any(scores[k] is not None for k in ("gs", "gs5", "tb21"))):
+                    reasons.append(f"Review possible AA match for {candidate['name']}: {label}")
+            continue
         if name not in live:
             reasons.append(f"AA no longer lists {name}")
             continue
         actual = live[name]
         for field, key in (("gs", "gs"), ("gs5", "gs5"), ("tb21", "tb")):
             if key == "tb" and (candidate["score_source"] == "vendor" or candidate.get("tb_source")):
+                if actual[field] is not None:
+                    reasons.append(f"AA {name} now has independent TB 2.1: {actual[field]} (published {candidate[key]})")
                 continue
             if actual[field] != candidate.get(key):
                 reasons.append(f"AA {name} {key}: {candidate[key]} -> {actual[field]}")
@@ -35,7 +53,7 @@ def gdp_v11_coverage(models, candidates):
     2026-12-18)."""
     live = {m["name"]: m for m in models}
     names = {c["aa_name"] for c in candidates if c.get("aa_name") and c.get("gs5") is not None}
-    covered = sorted(n for n in names if live.get(n, {}).get("gdpPdfAllPass") is not None)
+    covered = sorted(n for n in names if valid_score(live.get(n, {}).get("gdpPdfAllPass")))
     return covered, len(names)
 
 
@@ -50,10 +68,16 @@ def updated_models(library, refreshed):
         since, key = datetime.strptime(refreshed, "%Y-%m-%d").date(), lambda u: u.date()
     changed = []
     for model in library:
-        if not model["updated"]:
-            continue
+        if not model.get("updated"):
+            raise ValueError(f"Missing Ollama update timestamp: {model['name']}")
         updated = datetime.strptime(model["updated"].replace(" UTC", ""), "%b %d, %Y %I:%M %p")
         # A cloud badge doesn't imply cloud-only (e.g. Gemma has local tags).
         if key(updated) > since:
             changed.append(model["name"])
     return changed
+
+
+def summary(reasons, skipped):
+    code = 10 if reasons else 1 if skipped else 0
+    return code, {"status": {0: "no_changes", 1: "check_incomplete", 10: "refresh_recommended"}[code],
+                  "complete": not skipped, "changes": reasons, "failed_sources": skipped}

@@ -5,12 +5,15 @@ Reads only the header (ranged GETs), never the weights.
 Usage: scripts/gguf_kv.py <model:tag> ...   # prints GB at 64k and 128k context
 """
 import json
+import re
 import struct
 import sys
 import urllib.request
 
 REGISTRY = "https://registry.ollama.ai/v2/library"
 CONTEXT = 65536
+CONTEXTS = (4096, 8192, 16384, 32768, 65536, 131072)
+HEADER_LIMIT = 64 << 20
 # llama.cpp's per-architecture value when the GGUF omits full_attention_interval
 # (src/models/qwen3next.cpp: full_attn_interval = 4).
 DEFAULT_FULL_ATTENTION_INTERVAL = {"qwen3next": 4}
@@ -19,9 +22,11 @@ SCALARS = {0: "B", 1: "b", 2: "H", 3: "h", 4: "I", 5: "i", 6: "f", 7: "?", 10: "
 
 def manifest(tag):
     model, name = tag.split(":")
-    request = urllib.request.Request(f"{REGISTRY}/{model}/manifests/{name}",
+    registry = REGISTRY.removesuffix("/library") if "/" in model else REGISTRY
+    request = urllib.request.Request(f"{registry}/{model}/manifests/{name}",
                                      headers={"Accept": "application/vnd.docker.distribution.manifest.v2+json"})
-    return model, json.loads(urllib.request.urlopen(request, timeout=60).read())
+    with urllib.request.urlopen(request, timeout=60) as response:
+        return model, json.load(response)
 
 
 class Reader:
@@ -29,10 +34,23 @@ class Reader:
         self.url, self.buffer, self.position = url, b"", 0
 
     def read(self, size):
+        if size < 0 or self.position + size > HEADER_LIMIT:
+            raise ValueError("GGUF metadata exceeds header limit")
         while self.position + size > len(self.buffer):
             start = len(self.buffer)
-            request = urllib.request.Request(self.url, headers={"Range": f"bytes={start}-{start + max(size, 8 << 20) - 1}"})
-            self.buffer += urllib.request.urlopen(request, timeout=120).read()
+            end = min(start + (8 << 20), HEADER_LIMIT) - 1
+            request = urllib.request.Request(self.url, headers={"Range": f"bytes={start}-{end}"})
+            with urllib.request.urlopen(request, timeout=120) as response:
+                match = re.fullmatch(r"bytes (\d+)-(\d+)/(\d+)", response.headers.get("Content-Range", ""))
+                if response.status != 206 or not match:
+                    raise ValueError("GGUF server did not honor byte range")
+                first, last, total = map(int, match.groups())
+                if first != start or last != min(end, total - 1) or last < start:
+                    raise ValueError("Unexpected GGUF byte range")
+                block = response.read(last - start + 2)
+                if len(block) != last - start + 1:
+                    raise ValueError("Incomplete GGUF header response")
+                self.buffer += block
         data = self.buffer[self.position:self.position + size]
         self.position += size
         return data
@@ -76,7 +94,7 @@ def header(tag):
     return metadata
 
 
-def kv_gb(metadata, context=CONTEXT):
+def kv_bytes(metadata, context=CONTEXT):
     """f16 K+V for attention layers only; sliding-window layers hold just the window."""
     arch = metadata["general.architecture"]
     get = lambda key: metadata.get(f"{arch}.{key}")
@@ -103,7 +121,16 @@ def kv_gb(metadata, context=CONTEXT):
                 tokens = min(context, window)
         visits = loop_count if loop_start is not None and loop_start <= layer < loop_end else 1
         total += heads[layer] * (key_length + value_length) * 2 * tokens * visits
-    return total / 1e9
+    return total
+
+
+def kv_gb(metadata, context=CONTEXT):
+    return kv_bytes(metadata, context) / 1e9
+
+
+def profile(tag):
+    metadata = header(tag)
+    return {str(ctx): kv_bytes(metadata, ctx) for ctx in CONTEXTS}
 
 
 if __name__ == "__main__":

@@ -1,20 +1,41 @@
 #!/usr/bin/env python3
 """Compare live sources with the report STATE; exit 10 when a Refresh is due."""
-import json, os, re, subprocess, sys, urllib.request
+import argparse, json, os, re, subprocess, sys, urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
-from change_detection import content_hash, gdp_v11_coverage, score_changes, updated_models
+from change_detection import INPUTS, content_hash, gdp_v11_coverage, score_changes, updated_models, summary
+from verify_facts import check_equivalents, table_rows
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--json", action="store_true")
+args = parser.parse_args()
+coverage = {}
+
+
+def finish(reasons, skipped):
+    code, result = summary(reasons, skipped)
+    if args.json:
+        print(json.dumps({**result, "checked_at": datetime.now(timezone.utc).isoformat(),
+                          "gdp_v11_coverage": coverage or None}))
+    else:
+        for reason in reasons:
+            print("CHANGED:", reason)
+        for problem in skipped:
+            print("SKIPPED:", problem)
+        print(result["status"].upper().replace("_", " "))
+    sys.exit(code)
 
 REPORT = "local-models-report.html"
 if not os.path.exists(REPORT):
-    print("CHANGED: no report yet\nREFRESH RECOMMENDED"); sys.exit(10)
-report = open(REPORT).read()
+    finish(["no report yet"], ["No baseline for comparison"])
+report = Path(REPORT).read_text()
 
 # State lives in a hidden HTML comment at the end of the report:
 #   <!-- STATE ...  refreshed: / [source versions] key: value / [picks] a | b | c  ... END STATE -->
 m = re.search(r"<!-- STATE[^\n]*\n(.*?)\nEND STATE -->", report, flags=re.S)
 if not m:
-    sys.exit("Report has no <!-- STATE ... END STATE --> block; run a full Refresh.")
+    finish([], ["Report has no STATE block; run a full Refresh."])
 section, state, picks, refreshed = None, {}, [], None
 for line in m.group(1).splitlines():
     line = line.strip()
@@ -60,13 +81,20 @@ check("Stack versions", stack)
 #    and coding-column coverage (including models omitted from today's picks).
 def aa():
     fp = json.loads(subprocess.check_output([sys.executable, "scripts/aa.py", "fingerprint"]))
-    if fp["aa_index_version"] != state.get("aa_index_version"):
+    if fp["aa_index_version"] == "unknown":
+        skipped.append("AA Index version could not be parsed")
+    elif fp["aa_index_version"] != state.get("aa_index_version"):
         reasons.append(f"AA Intelligence Index {state.get('aa_index_version')} -> {fp['aa_index_version']}")
     col = state.get("aa_coding_column", "terminalBench21")
-    models = json.load(open(".cache/aa_models.json"))
-    candidates = json.load(open("candidates.json"))["models"]
+    models = json.loads(Path(".cache/aa_models.json").read_text())
+    candidates = json.loads(Path("candidates.json").read_text())["models"]
     reasons.extend(score_changes(models, candidates))
+    rows = table_rows(Path("report.md").read_text())
+    if not rows or len(rows) != len(picks):
+        raise ValueError("Paid comparison row count does not match STATE")
+    reasons.extend(dict.fromkeys(check_equivalents(rows, models)))
     covered, total = gdp_v11_coverage(models, candidates)
+    coverage.update(covered=len(covered), total=total, names=covered)
     if total and 2 * len(covered) > total:
         reasons.append(f"AA GDP.pdf v1.1 now covers {len(covered)} of {total} GS5 candidates: "
                        "ask the user whether GS5 moves to Index v5.1 (pinned GDP.pdf v1.0 until then)")
@@ -80,7 +108,12 @@ check("Artificial Analysis", aa)
 def library():
     lib = json.loads(subprocess.check_output([sys.executable, "scripts/ollama_library.py", "--json"]))
     since = state.get("library_checked", refreshed)
-    fresh = updated_models(lib, since)
+    if not lib:
+        raise ValueError("Empty Ollama library")
+    missing = [m["name"] for m in lib if not m.get("updated")]
+    if missing:
+        skipped.append(f"Ollama timestamps missing: {', '.join(missing)}")
+    fresh = updated_models([m for m in lib if m.get("updated")], since)
     if fresh:
         reasons.append("Ollama library models added/updated since " + since + ": " + ", ".join(fresh))
 check("Ollama library", library)
@@ -99,7 +132,11 @@ def issues():
         n = n.strip()
         if not n:
             continue
-        st = json.loads(get(f"https://api.github.com/repos/ollama/ollama/issues/{n}"))["state"]
+        try:
+            st = json.loads(get(f"https://api.github.com/repos/ollama/ollama/issues/{n}"))["state"]
+        except Exception as exc:
+            skipped.append(f"Ollama issue #{n}: {exc}")
+            continue
         if st != "open":
             reasons.append(f"ollama/ollama#{n} is now {st}")
 check("Watched issues", issues)
@@ -122,16 +159,10 @@ check("Apple", apple)
 # Dell isn't checked: its tiers' specs don't change (the user's call, 2026-11-10; Runbook step 4).
 
 # 7. Snapshot inputs: content hashes survive clones, touch and same-day edits.
-for label, filename in (("fleet_sha256", "machines.yaml"), ("candidates_sha256", "candidates.json")):
-    if state.get(label) != content_hash(Path(filename)):
+for label, filename in INPUTS.items():
+    if not Path(filename).is_file():
+        skipped.append(f"Missing input {filename}")
+    elif state.get(label) != content_hash(Path(filename)):
         reasons.append(f"{filename} changed since the last Refresh")
 
-for r in reasons:
-    print("CHANGED:", r)
-for s in skipped:
-    print("SKIPPED:", s)
-if reasons:
-    print("REFRESH RECOMMENDED"); sys.exit(10)
-if skipped:
-    print("CHECK INCOMPLETE"); sys.exit(1)
-print("NO CHANGES"); sys.exit(0)
+finish(reasons, skipped)

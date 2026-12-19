@@ -12,8 +12,11 @@ jobs:
   live:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Confirm GitHub Pages serves the report
         run: |
           curl --fail --location --silent --show-error \
-            https://sbarber.github.io/local-models/local-models-report.html \
-            | grep '<h1 id="local-models-report">' > /dev/null
+            https://sbarber.github.io/local-models/local-models-report.html -o published.html
+          cmp local-models-report.html published.html

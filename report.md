@@ -1,6 +1,6 @@
 # Local Models Report
 
-**Updated:** 2026-12-18 · **Stack:** OpenCode 2.6.4 [\[1\]](#ref-1) + Ollama 0.40.24 [\[2\]](#ref-2)
+**Updated:** 2026-12-19 · **Stack:** OpenCode 2.6.4 [\[1\]](#ref-1) + Ollama 0.40.24 [\[2\]](#ref-2)
 
 <nav class="toc">
 <strong>Contents</strong>
@@ -42,8 +42,8 @@
 - **For coding, `ornith-1.5:35b` ranks \#1 on Macs with 32-96 GB and on the Pro Max 16 Plus, on its vendor's own score only** (TB 67.8) [\[6\]](#ref-6). Treat Ornith's scores as rough: on models AA also tests, Ornith's own Terminal-Bench numbers can differ from AA's, e.g. 52.5 for Qwen 3.6 35B-A3B against AA's 44.9 [\[6\]](#ref-6)[\[7\]](#ref-7). On Mac 128 GB, `qwen3.8-flash-next:125b-a6b-nvfp4` leads both use cases (GS5 16.1, TB 86.1).
 - **`nemotron-3.5-bolt:74b-a9b-iq2` is General \#3 on the Pro Max 16 Plus with an 8-16 GB GPU** (GS 39.7). It's NVIDIA's own 2-bit release, trained for that precision, and runs on Windows only [\[8\]](#ref-8)[\[9\]](#ref-9); AA's GS is for the full-precision weights [\[10\]](#ref-10). `flint:40b-a2b-gguf-nvfp4` carries Recursive's TB 53.7 for its NVFP4 build [\[11\]](#ref-11).
 - **Three tiers rank General use on GS5, the rest on GS.** AA hasn't scored models released since 2026-11-10 on HLE or AA-LCR, the two evals behind GS [\[7\]](#ref-7), so GS can't rank them. GS5 uses two newer evals, HLE-Diamond and GDP.pdf, with each model's GDP.pdf v1.0 score: AA's Index v5.1 moved to GDP.pdf v1.1, which it hasn't yet run on most of these models, so a model AA scores from now on gets a GS5 only once this report moves to v1.1. A tier switches to GS5 once at least 5 of its eligible models have a GS5: Mac 48-96 GB, Mac 128 GB and the Pro Max 16 Plus with a 24 GB GPU ([how to read this](#how-to-read-this)). GS5 numbers are much lower than GS numbers for the same model (between a seventh and a third of them), so don't compare them across tables.
-- **Inkling 2 Mini is General \#1 on Mac 48-96 GB and the Pro Max 16 Plus with a 24 GB GPU, and \#2 on Mac 128 GB** (GS5 15.7). It's Thinking Machines' 26B MoE that runs 12 of its 24 layers three times per token [\[12\]](#ref-12). Its LMArena rating (1366 ±8) is well below the other picks in those tables [\[13\]](#ref-13), so for writing and chat the evidence is mixed.
-- **Two MoE models rank high in the larger tiers.** Recursive's `flint-1.1` is coding \#2 on Macs with 32-96 GB and on the Pro Max 16 Plus with an 8-16 GB GPU, and \#3 on Mac 128 GB and with a 24 GB GPU, on its vendor's score (TB 64.5, Terminus 2) [\[14\]](#ref-14). Alibaba's `qwen4:35b-a3b` is General \#2 on Mac 48-96 GB and the Pro Max 16 Plus with a 24 GB GPU and \#3 on Mac 128 GB (GS5 12.6, scored by AA at its highest effort, above Ollama's default) [\[7\]](#ref-7), and a coding pick (\#4-5) on Macs with 32-96 GB and both Pro Max 16 Plus tiers on a third-party score (TB 61.8) [\[15\]](#ref-15).
+- **Inkling 2 Mini is General \#1 on Mac 48-96 GB and the Pro Max 16 Plus with a 24 GB GPU, and \#2 on Mac 128 GB** (GS5 15.7). It's Thinking Machines' 26B MoE that runs 12 of its 24 layers three times per token [\[12\]](#ref-12). Its LMArena rating (1369 ±8) is well below the other rated picks in those tables [\[13\]](#ref-13), so for writing and chat the evidence is mixed.
+- **Two MoE models rank high in the larger tiers.** Recursive's `flint-1.1` is coding \#2 on Macs with 32-96 GB and on both Pro Max 16 Plus tiers, and \#3 on Mac 128 GB, on its vendor's score (TB 64.5, Terminus 2) [\[14\]](#ref-14). Alibaba's `qwen4:35b-a3b` is General \#2 on Mac 48-96 GB and the Pro Max 16 Plus with a 24 GB GPU and \#3 on Mac 128 GB (GS5 11.0 at High effort) [\[7\]](#ref-7), and a coding pick (\#4-5) on Macs with 32-96 GB and both Pro Max 16 Plus tiers on a third-party score (TB 61.8 at Xhigh) [\[15\]](#ref-15).
 - **Most tiers also list up to 5 third-party quantized builds, as an experiment.** These are other quantizers' builds of models picked in this report, from IST Austria's DASLab and Unsloth, with the quantizer's own published measurements for each build. They're listed beside the two main tables, not ranked against the picks ([how to read this](#how-to-read-this), [install](#config-tags)).
 - **Coding picks count the memory for 64k of context, OpenCode's minimum.** On Macs up to 36 GB they assume you raise macOS's GPU memory limit to about 80% of RAM ([section 3](#config-gpu-limit)). With that, the Ornith 35B MoE models fit the 32-36 GB coding table. A few General picks on small machines need a context below 64k ([section 2](#config-context)).
 - **Below 32 GB, local agentic coding is weak.** The best picks score near Gemini 2.5 Pro or Claude 4.5 Haiku. On base M1 Macs (8 or 16 GB), no coding candidate passes the filters, so use a cloud model for coding there.
@@ -58,13 +58,13 @@
 - **Scores** come from Artificial Analysis (AA) [\[7\]](#ref-7), which tests open and paid models with one harness:
   - General use: each tier's table uses one of two scores, never both, and the table's Score column says which.
     - **General score (GS)**, built from AA's per-eval scores: the weighted mean of **HLE 10 and AA-LCR 5**. HLE is expert-level questions across many subjects; AA-LCR is reasoning over sets of long documents (about 100k tokens). Both were non-agentic, non-coding evals in AA's Intelligence Index up to v4.3.2; Index v5.0 (October 2026) moved them to AA's legacy evaluations [\[19\]](#ref-19), and AA hasn't scored models released since 2026-11-10 on them [\[7\]](#ref-7).
-    - **GS5**: the weighted mean of **HLE-Diamond 10 and GDP.pdf 5**, AA's own weights for these two evals in Index v5.0.2 and v5.1 [\[19\]](#ref-19). Index v5.1 (December 2026) upgraded GDP.pdf to v1.1, run as an agent on the original PDF and graded by agentic judges, and AA says its scores aren't directly comparable with v1.0 [\[19\]](#ref-19). AA has scored only a few of the models here on v1.1 so far, so GS5 uses each model's GDP.pdf v1.0 score, as AA published it on its last v5.0.2 leaderboard [\[7\]](#ref-7); this report will move to v1.1 once AA has scored most of these models on it. Until then, a model AA first scores on v1.1 has no GS5. HLE-Diamond is a cleaned 1,000-question version of HLE; GDP.pdf is reasoning over long professional PDF documents, scored as the share of its 500 attempts (100 tasks, 5 runs each) that meet every criterion [\[19\]](#ref-19). Most models here score near the bottom of both: on HLE-Diamond every model here up to 14B parameters scores 2.8-5.1 [\[7\]](#ref-7). So a model with an HLE-Diamond score of 6.0 or less gets no GS5 (this report's threshold, not AA's).
+    - **GS5**: the weighted mean of **HLE-Diamond 10 and GDP.pdf 5**, AA's own weights for these two evals in Index v5.0.2 and v5.1 [\[19\]](#ref-19). Index v5.1 (December 2026) upgraded GDP.pdf to v1.1, run as an agent on the original PDF and graded by agentic judges, and AA says its scores aren't directly comparable with v1.0 [\[19\]](#ref-19). AA has scored only a few of the models here on v1.1, so GS5 uses the archived GDP.pdf v1.0 results [\[7\]](#ref-7). A model first scored on v1.1 has no GS5. HLE-Diamond is a cleaned 1,000-question version of HLE; GDP.pdf is reasoning over long professional PDF documents, scored as the share of its 500 attempts (100 tasks, 5 runs each) that meet every criterion [\[19\]](#ref-19). Among models here up to 14B parameters with published HLE-Diamond results, scores range from 2.8 to 5.2 [\[7\]](#ref-7). A model with an HLE-Diamond score of 6.0 or less gets no GS5 (this report's threshold, not AA's).
     - **Which one a tier uses:** GS5 once at least 5 models that pass the tier's filters have a GS5, otherwise GS (this report's threshold). For the same model, GS5 is between a seventh and a third of GS (e.g. `qwen3.5:122b-a10b` GS 42.3, GS5 6.0; `qwen3.8-flash-next` GS 51.9, GS5 16.1) [\[7\]](#ref-7), so never compare numbers across the two.
     - A model missing the tier's score isn't ranked in it. Paid equivalents use the same score.
   - **Left out:** AA-Omniscience, because v5.0 replaced v1 with v1.1, whose scores aren't comparable [\[19\]](#ref-19), AA's data no longer holds v1 results, and only a few of the models here have a v1.1 score yet [\[7\]](#ref-7). So neither score has a factual-recall or hallucination component. CritPt (research-level physics), because most of the models here score 0 on it [\[7\]](#ref-7).
   - Why not the full Index: v5.1 weights Knowledge Work, Coding, Science and General at 25% each, and most of it is agentic or coding evals [\[19\]](#ref-19), which the Agentic coding table already covers. GS and GS5 are on different scales from the Index, so don't compare the numbers.
   - **LMArena** (General tables only, not part of GS or GS5): the model's rating on LMArena's text leaderboard with style control, which discounts long or heavily formatted answers. It comes from people's votes on which of two anonymous answers they prefer, so it's the closest measure of how good a model feels to chat and write with. The ± is half the width of LMArena's confidence interval. Higher is better; two models whose ranges overlap aren't clearly different. A dash means LMArena hasn't rated the model, which is true of most small models here. LMArena serves some models as their own quantized builds, e.g. NVIDIA's NVFP4 Nemotron models [\[13\]](#ref-13).
-  - Agentic coding: **AA Terminal-Bench 2.1**, run with AA's Terminus 2 agent [\[19\]](#ref-19). Index v5.1 uses Terminal-Bench 4.1 instead [\[19\]](#ref-19), but of the models here only `qwen3.8-flash-next` (24.2), `qwen4:35b-a3b` (21.2), `qwen3.8:27b` and `inkling-2-mini` (5.6 each) score above 1 on it, and most score 0, so it can't separate them [\[7\]](#ref-7). AA hasn't scored models released since 2026-11-10 on Terminal-Bench 2.1 [\[7\]](#ref-7), so such models can be ranked for coding only on a vendor's or third party's Terminus 2 score.
+  - Agentic coding: **AA Terminal-Bench 2.1**, run with AA's Terminus 2 agent [\[19\]](#ref-19). Index v5.1 uses Terminal-Bench 4.1 instead [\[19\]](#ref-19), but of the models here only `qwen3.8-flash-next` (24.2), `qwen4:35b-a3b` (11.1 at High), `qwen3.8:27b` and `inkling-2-mini` (5.6 each) score above 1 on it, and most score 0, so it can't separate them [\[7\]](#ref-7). AA hasn't scored models released since 2026-11-10 on Terminal-Bench 2.1 [\[7\]](#ref-7), so such models can be ranked for coding only on a vendor's or third party's Terminus 2 score.
   - Vendor-reported scores are used only when AA has none, and are flagged **(vendor)**. A vendor's Terminal-Bench 2.1 score counts only if the vendor says it used Terminus 2, the agent AA uses; scores run with another agent, such as Claude Code or OpenCode, or with an unnamed one, aren't used. The same model can score quite differently in different agents: Liquid's runs of Qwen 3.5 4B and 9B in OpenCode came out 11-12 points below AA's [\[20\]](#ref-20)[\[7\]](#ref-7).
   - **Third-party scores** come from a credible tester other than the vendor or AA, under the same Terminus 2 condition, and are flagged **(third-party)**. Today there's one: `qwen4:35b-a3b`'s Terminal-Bench 2.1 score of 61.8, measured by IST Austria's DASLab on the full-precision model, in a single run at Xhigh reasoning effort, above the High effort Ollama runs it at [\[15\]](#ref-15)[\[21\]](#ref-21). A single run is less certain than a vendor's average over several.
   - **Effort rows:** where AA scores a model at several reasoning settings, the report uses the one Ollama runs by default: Medium for Qwen 3.8, and thinking on for Gemma 4 and the other thinking models [\[22\]](#ref-22).
@@ -96,11 +96,11 @@ Each tier heading below lists the machines it covers.
 - **18 GB and 24 GB Macs share a tier with 16 GB Macs.** A tier lists only models that fit every machine in it.
 - **Base M1 Macs (8 and 16 GB) have their own tiers.** Their bandwidth is so low that they get different picks from other Macs with the same memory.
 - **The Latitude 7350, Pro 14 Premium and Pro Max 16 have no discrete GPU, or only a 6-8 GB one.** Their RAM bandwidth is about 90-137 GB/s, versus 150-614 on Pro/Max Macs.
-  - Only **MoE models** reach usable speed on them. MoE (mixture of experts) means only a few billion parameters are read for each token.
+  - Small dense models and larger **MoE models** can reach usable speed on them. MoE (mixture of experts) means only a few billion parameters are read for each token.
   - Bandwidth figures: Apple specs [\[33\]](#ref-33); NVIDIA [\[34\]](#ref-34); Dell RAM speeds [\[35\]](#ref-35), with bandwidth computed as MT/s × 16 bytes, i.e. a 128-bit bus (estimate). Dell's manuals give the memory bus width as 64-bit; the report reads that as per channel, with two channels (unsourced). If the total bus is 64-bit, every Dell speed estimate that runs from system RAM halves. The base M1's ~67 GB/s isn't published by Apple; it's derived from Apple's "M2 has 50% more" (unsourced).
 - **The Pro Max 16 Plus tiers depend on the GPU.**
-  - A model runs entirely in VRAM if it's no bigger than VRAM minus 3 GB; for coding, its 64k context must also fit in VRAM. Only the 24 GB RTX PRO 5000 can hold a 27B dense model that way.
-  - **Windows and Dell RAM:** a model run from system RAM must fit in RAM minus 10 GB (estimate); for coding, that includes 64k of context.
+  - A model runs entirely in VRAM if it's no bigger than VRAM minus 3 GB; its selected context must also fit in VRAM beside it. Only the 24 GB RTX PRO 5000 can hold a 27B dense model that way.
+  - **Windows and Dell RAM:** a model run from system RAM must fit in RAM minus 10 GB (estimate); that includes the selected context.
   - Otherwise Ollama splits the model between the GPU and system RAM, and RAM speed sets the pace.
 
 ------------------------------------------------------------------------
@@ -119,7 +119,7 @@ Each tier has one table per use case; ranks run 1-5 within each. Windows tables 
 |:---|:---|:---|:---|:---|:---|
 | 1 | `qwen3:4b-thinking-2507-q4_K_M` | GS 16.6 | ~16 | GPT-6 Luna (Non-reasoning) | — |
 | 2 | `granite4.2:3b-q4_K_M` | GS 12.5 | ~18 | GPT-5.4 nano (Non-reasoning), deprecated | 1290 ±12 |
-| 3 | `granite4:1b-h-q8_0` | GS 5.7 | ~25 | GPT-4.1 nano, deprecated | — |
+| 3 | `granite4:1b-h-q8_0` | GS 5.7 | ~26 | GPT-4.1 nano, deprecated | — |
 | 4 | `minicpm-v4.6:q4_K_M` | GS 5.7 | ~25 | GPT-4.1 nano, deprecated | — |
 | 5 | `qwen3.5:2b-q4_K_M` | GS 8.7 | ~21 | GPT-4.1 nano, deprecated | — |
 
@@ -146,8 +146,8 @@ No pick.
 | 1 | `qwen3.5:4b-q4_K_M` | GS 27.6 | ~18 | GPT-5.6 Terra (Non-reasoning), deprecated | — |
 | 2 | `qwen3:4b-thinking-2507-q4_K_M` | GS 16.6 | ~24 | GPT-6 Luna (Non-reasoning) | — |
 | 3 | `granite4.2:3b-q4_K_M` | GS 12.5 | ~27 | GPT-5.4 nano (Non-reasoning), deprecated | 1290 ±12 |
-| 4 | `qwen3.5:2b-q4_K_M` | GS 8.7 | ~32 | GPT-4.1 nano, deprecated | — |
-| 5 | `nemotron-3-nano:4b-nvfp4` | GS 10.5 | ~21 | Grok 4 Fast (Non-reasoning), deprecated | — |
+| 4 | `qwen3.5:2b-q4_K_M` | GS 8.7 | ~31 | GPT-4.1 nano, deprecated | — |
+| 5 | `nemotron-3-nano:4b-nvfp4` | GS 10.5 | ~20 | Grok 4 Fast (Non-reasoning), deprecated | — |
 
 **Agentic coding**
 
@@ -172,7 +172,7 @@ No pick.
 |:---|:---|:---|:---|:---|:---|
 | 1 | `qwen3:4b-thinking-2507-q4_K_M` | GS 16.6 | ~16 | GPT-6 Luna (Non-reasoning) | — |
 | 2 | `granite4.2:3b-q4_K_M` | GS 12.5 | ~18 | GPT-5.4 nano (Non-reasoning), deprecated | 1290 ±12 |
-| 3 | `granite4:1b-h-q8_0` | GS 5.7 | ~25 | GPT-4.1 nano, deprecated | — |
+| 3 | `granite4:1b-h-q8_0` | GS 5.7 | ~26 | GPT-4.1 nano, deprecated | — |
 | 4 | `minicpm-v4.6:q4_K_M` | GS 5.7 | ~25 | GPT-4.1 nano, deprecated | — |
 | 5 | `qwen3.5:2b-q4_K_M` | GS 8.7 | ~21 | GPT-4.1 nano, deprecated | — |
 
@@ -184,10 +184,10 @@ No pick.
 
 | Build | Quantization of | Size | Est. tok/s | Fits | Adjusted score | Quantizer's results on this build | Install |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| `unsloth/Qwen4-35B-A3B-GGUF:UD-IQ1_M` | `qwen4:35b-a3b`, Unsloth UD-IQ1_M | 22.3 GB | ~45 | coding (64k) | — | Accuracy 93.4% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated) | download + Modelfile |
+| `unsloth/Qwen4-35B-A3B-GGUF:UD-IQ1_M` | `qwen4:35b-a3b`, Unsloth UD-IQ1_M | 22.3 GB | ~44 | coding (64k) | — | Accuracy 93.4% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated) | download + Modelfile |
 | `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` | `inkling-2-mini`, GSQ-RCO Q2_K_XL (3.0 bits) | 9.8 GB | ~20 | coding (64k) | — | 98.0% of the full model's AIME25, GPQA-Diamond and LiveCodeBench average, at Xhigh effort; no Terminal-Bench score | `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` |
 | `unsloth/Qwen4-35B-A3B-GGUF:UD-IQ1_S` | `qwen4:35b-a3b`, Unsloth UD-IQ1_S | 21.3 GB | ~49 | coding (64k) | — | Accuracy 89.6% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated) | download + Modelfile |
-| `unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL` | `inkling-2-mini`, Unsloth UD-Q2_K_XL | 9.1 GB | ~22 | General and coding (64k) | — | Mean KL divergence 0.0595, top-1 agreement 91.6% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere) | `robit/inkling-2-mini:q2-k-xl` |
+| `unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL` | `inkling-2-mini`, Unsloth UD-Q2_K_XL | 9.8 GB | ~20 | coding (64k) | — | Mean KL divergence 0.0595, top-1 agreement 91.6% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere) | `robit/inkling-2-mini:q2-k-xl` |
 
 - **Use a cloud model for agentic coding.** No coding candidate reaches both the TB 20 floor and 15 tok/s on this chip. The fastest one, `qwen3.5:4b-q4_K_M`, estimates about 12 tok/s.
 - **This machine has its own tier because the base M1 is slow** (~67 GB/s, unsourced).
@@ -206,8 +206,8 @@ No pick.
 |:---|:---|:---|:---|:---|:---|
 | 1 | `qwen3.5:9b-q4_K_M` | GS 33.3 | 9-28 | GPT-5.4 nano (Medium), deprecated | — |
 | 2 | `gemma4:12b-nvfp4` | GS 31.7 | 8-24 | Claude 4.5 Haiku (Reasoning), deprecated | — |
-| 3 | `qwen3.5:4b-q4_K_M` | GS 27.6 | 18-56 | GPT-5.6 Terra (Non-reasoning), deprecated | — |
-| 4 | `granite4.2:8b-q4_K_M` | GS 21.5 | 11-35 | GPT-6 Luna (Non-reasoning) | 1289 ±11 |
+| 3 | `qwen3.5:4b-q4_K_M` | GS 27.6 | 18-55 | GPT-5.6 Terra (Non-reasoning), deprecated | — |
+| 4 | `granite4.2:8b-q4_K_M` | GS 21.5 | 11-34 | GPT-6 Luna (Non-reasoning) | 1290 ±11 |
 | 5 | `qwen3:4b-thinking-2507-q4_K_M` | GS 16.6 | 24-74 | GPT-6 Luna (Non-reasoning) | — |
 
 **Agentic coding**
@@ -217,25 +217,25 @@ No pick.
 | 1 | `ornith-1.5:9b` | TB 46.2 (vendor) | 9-28 | Claude 4.5 Haiku (Reasoning), deprecated, low confidence |
 | 2 | `ornith:9b-q4_K_M` | TB 43.1 (vendor) | 11-33 | GPT-5.6 Luna (Low), deprecated, low confidence |
 | 3 | `qwen3.5:9b-q4_K_M` | TB 29.2 | 9-28 | Gemini 2.5 Pro, deprecated |
-| 4 | `qwen3.5:4b-q4_K_M` | TB 25.8 | 18-56 | Gemini 2.5 Pro, deprecated |
+| 4 | `qwen3.5:4b-q4_K_M` | TB 25.8 | 18-55 | Gemini 2.5 Pro, deprecated |
 | 5 | `gemma4:12b-nvfp4` | TB 27.3 | 8-24 | Gemini 2.5 Pro, deprecated |
 
 **Third-party quantized builds (experimental)**
 
 | Build | Quantization of | Size | Est. tok/s | Fits | Adjusted score | Quantizer's results on this build | Install |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| `unsloth/Qwen4-35B-A3B-GGUF:UD-IQ1_M` | `qwen4:35b-a3b`, Unsloth UD-IQ1_M | 22.3 GB | 67-205 | coding (64k) | — | Accuracy 93.4% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated) | download + Modelfile |
+| `unsloth/Qwen4-35B-A3B-GGUF:UD-IQ1_M` | `qwen4:35b-a3b`, Unsloth UD-IQ1_M | 22.3 GB | 66-204 | coding (64k) | — | Accuracy 93.4% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated) | download + Modelfile |
 | `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` | `inkling-2-mini`, GSQ-RCO Q2_K_XL (3.0 bits) | 9.8 GB | 30-92 | coding (64k) | — | 98.0% of the full model's AIME25, GPQA-Diamond and LiveCodeBench average, at Xhigh effort; no Terminal-Bench score | `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` |
-| `unsloth/Qwen4-35B-A3B-GGUF:UD-IQ1_S` | `qwen4:35b-a3b`, Unsloth UD-IQ1_S | 21.3 GB | 73-226 | coding (64k) | — | Accuracy 89.6% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated) | download + Modelfile |
+| `unsloth/Qwen4-35B-A3B-GGUF:UD-IQ1_S` | `qwen4:35b-a3b`, Unsloth UD-IQ1_S | 21.3 GB | 74-226 | coding (64k) | — | Accuracy 89.6% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated) | download + Modelfile |
 | `unsloth/gemma-4-12B-it-qat-GGUF:UD-Q4_K_XL (QAT)` | `gemma4:12b`, Unsloth UD-Q4_K_XL conversion of Google's QAT release | 6.7 GB | 9-27 | General and coding (64k) | — | Mean KL divergence 0.133, top-1 agreement 88.8% against Google's BF16 QAT checkpoint (named in Unsloth's text, not its table) | `fynnhaupt2/unsloth-gemma-4-12b-it-qat-gguf:UD-Q4_K_XL` |
-| `unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL` | `inkling-2-mini`, Unsloth UD-Q2_K_XL | 9.1 GB | 32-99 | General and coding (64k) | — | Mean KL divergence 0.0595, top-1 agreement 91.6% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere) | `robit/inkling-2-mini:q2-k-xl` |
+| `unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL` | `inkling-2-mini`, Unsloth UD-Q2_K_XL | 9.8 GB | 30-92 | coding (64k) | — | Mean KL divergence 0.0595, top-1 agreement 91.6% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere) | `robit/inkling-2-mini:q2-k-xl` |
 
 - **`gemma4:12b-nvfp4` is an MLX build**, 7.7 GB against 7.2 GB for its GGUF build `gemma4:12b-it-qat`. They're within 10%, so the MLX build is listed; the estimate is up to about 2 tok/s lower than the GGUF build's. The GGUF build is a plain Q4_0 conversion of Google's QAT release; see the Windows 32 GB notes.
 - **`qwen3.5:9b-q4_K_M` is listed as its GGUF build** (6.6 GB). Its MLX build `qwen3.5:9b-nvfp4` (7.2 GB) is within 10%, but on the M6 with 24 GB it would estimate under 15 tok/s, where the GGUF build estimates just over 15. One report says `gemma4:12b-mlx` (the same weights as `12b-nvfp4`) generates more slowly than the larger `gemma4:26b-mlx` ([\#17362](https://github.com/ollama/ollama/issues/17362), unconfirmed); if Gemma 12B is slow on your Mac, use `gemma4:12b-it-qat`.
 - **`qwen3.5:9b-q4_K_M` is \#1 for General** (GS 33.3), and `gemma4:12b-nvfp4` is \#2 (GS 31.7), more than 3 points ahead of the faster `qwen3.5:4b-q4_K_M` (GS 27.6).
 - **`qwen3:4b-thinking-2507-q4_K_M` is General \#5** (GS 16.6). `granite4.2:8b-q4_K_M` (\#4) has a tool-calling chat template but no `tools` badge [\[28\]](#ref-28).
 - **On base M2/M3/M4 chips, the 8B, 9B and 12B models estimate 8-14 tok/s.** `qwen3.5:4b-q4_K_M` and `qwen3:4b-thinking-2507-q4_K_M` are fast on every machine in this tier.
-- **LMArena rates only Granite 4.2 8B here** (1289 ±11) [\[13\]](#ref-13).
+- **LMArena rates only Granite 4.2 8B here** (1290 ±11) [\[13\]](#ref-13).
 - **Both Ornith picks are ranked on vendor scores, not independent ones.**
 - **Unsloth's 1-bit Qwen4 builds (`UD-IQ1_M`, `UD-IQ1_S`) keep their 11.5 GB n-gram table on disk** [\[24\]](#ref-24). With the weights, that's more than the RAM of the 16 and 18 GB Macs, so many of the per-token table reads may go to the SSD there; how much that slows them is unmeasured. Unsloth found such small builds sometimes loop and advises `min_p` 0.01 and `presence_penalty` 1.5 for them [\[24\]](#ref-24): add `PARAMETER min_p 0.01` and `PARAMETER presence_penalty 1.5` to the Modelfile.
 
@@ -250,8 +250,8 @@ No pick.
 | \# | Model | Score | Est. tok/s | Equivalent paid model | LMArena |
 |:---|:---|:---|:---|:---|:---|
 | 1 | `qwen3.5:27b-int4` | GS 41.8 | 4-17 | Claude Haiku 5.5 (Low) | 1409 ±4 |
-| 2 | `qwen3.6:27b-q4_K_M` | GS 41.2 | 4-16 | Claude Haiku 5.5 (Low) | — |
-| 3 | `muse-glimmer:30b-nvfp4` | GS 42.4 | 4-16 | Claude Haiku 5.5 (Low) | 1425 ±10 |
+| 2 | `muse-glimmer:30b-nvfp4` | GS 42.4 | 4-16 | Claude Haiku 5.5 (Low) | 1425 ±10 |
+| 3 | `qwen3.6:27b-q4_K_M` | GS 41.2 | 4-16 | Claude Haiku 5.5 (Low) | — |
 | 4 | `gemma4:26b-nvfp4` | GS 34.8 | 29-111 | GPT-5.5 Instant (June 2026) | 1438 ±7 |
 | 5 | `qwen3.5:9b-q4_K_M` | GS 33.3 | 11-42 | GPT-5.4 nano (Medium), deprecated | — |
 
@@ -259,9 +259,9 @@ No pick.
 
 | \# | Model | Score | Est. tok/s | Equivalent paid model |
 |:---|:---|:---|:---|:---|
-| 1 | `ornith-1.5:35b` | TB 67.8 (vendor) | 37-140 | GPT-5.6 Luna (High), deprecated, low confidence |
+| 1 | `ornith-1.5:35b` | TB 67.8 (vendor) | 37-142 | GPT-5.6 Luna (High), deprecated, low confidence |
 | 2 | `flint-1.1:40b-a2b-nvfp4` | TB 64.5 (vendor) | 49-186 | GPT-5.5 (Low), deprecated, low confidence |
-| 3 | `ornith:35b-q4_K_M` | TB 64.2 (vendor) | 40-153 | GPT-5.5 (Low), deprecated, low confidence |
+| 3 | `ornith:35b-q4_K_M` | TB 64.2 (vendor) | 40-152 | GPT-5.5 (Low), deprecated, low confidence |
 | 4 | `qwen3.8:27b-nvfp4` | TB 65.2 | 4-15 | GPT-5.5 (Low), deprecated |
 | 5 | `qwen4:35b-a3b-q4_K_M` | TB 61.8 (third-party) | 38-144 | GPT-5.6 Terra (Low), deprecated, low confidence |
 
@@ -269,11 +269,11 @@ No pick.
 
 | Build | Quantization of | Size | Est. tok/s | Fits | Adjusted score | Quantizer's results on this build | Install |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| `fabricaai/qwen4-gsq:iq3_s-bf16` | `qwen4:35b-a3b`, GSQ-RCO IQ3_S (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU) | 58 GB | 51-194 | General and coding (64k) | TB 59.6 (third-party) | Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average; all at Xhigh effort | `fabricaai/qwen4-gsq:iq3_s-bf16` |
-| `unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS` | `qwen4:35b-a3b`, Unsloth UD-IQ4_XS | 32 GB | 42-161 | coding (64k) | — | Accuracy 95.2% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated) | download + Modelfile |
+| `fabricaai/qwen4-gsq:iq3_s-bf16` | `qwen4:35b-a3b`, GSQ-RCO IQ3_S (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU) | 57.6 GB | 52-199 | General and coding (64k) | TB 59.6 (third-party) | Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average; all at Xhigh effort | `fabricaai/qwen4-gsq:iq3_s-bf16` |
+| `unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS` | `qwen4:35b-a3b`, Unsloth UD-IQ4_XS | 32.0 GB | 42-161 | coding (64k) | — | Accuracy 95.2% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated) | download + Modelfile |
 | `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` | `inkling-2-mini`, GSQ-RCO Q2_K_XL (3.0 bits) | 9.8 GB | 36-138 | General and coding (64k) | — | 98.0% of the full model's AIME25, GPQA-Diamond and LiveCodeBench average, at Xhigh effort; no Terminal-Bench score | `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` |
 | `unsloth/gemma-4-26B-A4B-it-qat-GGUF:UD-Q4_K_XL (QAT)` | `gemma4:26b-a4b`, Unsloth UD-Q4_K_XL conversion of Google's QAT release | 14.2 GB | 33-126 | General and coding (64k) | — | Mean KL divergence 0.098, top-1 agreement 85.6% against Google's BF16 QAT checkpoint (named in Unsloth's text, not its table) | download + Modelfile |
-| `unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL` | `inkling-2-mini`, Unsloth UD-Q4_K_XL | 17.6 GB | 20-77 | General and coding (64k) | — | Mean KL divergence 0.0107, top-1 agreement 98.0% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere) | `robit/inkling-2-mini:q4-k-xl` |
+| `unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL` | `inkling-2-mini`, Unsloth UD-Q4_K_XL | 18.3 GB | 19-74 | General and coding (64k) | — | Mean KL divergence 0.0107, top-1 agreement 98.0% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere) | `robit/inkling-2-mini:q4-k-xl` |
 
 - **`qwen3.5:9b-q4_K_M` is General \#5** (GS 33.3). It estimates 11-42 tok/s, faster than the dense 27B and 30B picks. It's listed as its GGUF build because on the M6 with 32 GB the GGUF build estimates just over 15 tok/s and the MLX build `qwen3.5:9b-nvfp4` just under.
 - **`flint-1.1:40b-a2b-nvfp4` (coding \#2) is Recursive's Flint 1.1**, the same 39.8B MoE base as Flint 1.0 with new post-training for coding and tool use [\[14\]](#ref-14). It's a MoE with about 2.5B active, so it's fast on every machine here (49-186 tok/s), unlike the dense coding picks. It ranks above `ornith:35b-q4_K_M` (TB 64.2) because they're within 3 points and Flint is faster.
@@ -299,8 +299,8 @@ No pick.
 
 | \# | Model | Score | Est. tok/s | Equivalent paid model | LMArena |
 |:---|:---|:---|:---|:---|:---|
-| 1 | `inkling-2-mini:26b-a5b-nvfp4` | GS5 15.7 | 40-89 | Claude Haiku 5.5 (Medium) | 1366 ±8 |
-| 2 | `qwen4:35b-a3b-nvfp4` | GS5 12.6 | 80-181 | Claude Haiku 5.5 (Low) | — |
+| 1 | `inkling-2-mini:26b-a5b-nvfp4` | GS5 15.7 | 40-89 | Claude Haiku 5.5 (Medium) | 1369 ±8 |
+| 2 | `qwen4:35b-a3b-nvfp4` | GS5 11.0 | 80-181 | Gemini 3.5 Flash-Lite | — |
 | 3 | `muse-glimmer:30b-nvfp4` | GS5 9.4 | 9-21 | GPT-6 Luna (Low) | 1425 ±10 |
 | 4 | `qwen3.8:27b-nvfp4` | GS5 8.7 | 9-20 | Gemini 3.1 Flash-Lite, deprecated | 1435 ±4 |
 | 5 | `qwen3.6:35b-a3b-nvfp4` | GS5 6.8 | 83-186 | GPT-6 Luna (Non-reasoning) | — |
@@ -309,9 +309,9 @@ No pick.
 
 | \# | Model | Score | Est. tok/s | Equivalent paid model |
 |:---|:---|:---|:---|:---|
-| 1 | `ornith-1.5:35b` | TB 67.8 (vendor) | 83-187 | GPT-5.6 Luna (High), deprecated, low confidence |
-| 2 | `flint-1.1:40b-a2b-nvfp4` | TB 64.5 (vendor) | 110-249 | GPT-5.5 (Low), deprecated, low confidence |
-| 3 | `ornith:35b-q4_K_M` | TB 64.2 (vendor) | 91-205 | GPT-5.5 (Low), deprecated, low confidence |
+| 1 | `ornith-1.5:35b` | TB 67.8 (vendor) | 84-190 | GPT-5.6 Luna (High), deprecated, low confidence |
+| 2 | `flint-1.1:40b-a2b-nvfp4` | TB 64.5 (vendor) | 111-249 | GPT-5.5 (Low), deprecated, low confidence |
+| 3 | `ornith:35b-q4_K_M` | TB 64.2 (vendor) | 90-203 | GPT-5.5 (Low), deprecated, low confidence |
 | 4 | `qwen3.8:27b-nvfp4` | TB 65.2 | 9-20 | GPT-5.5 (Low), deprecated |
 | 5 | `qwen4:35b-a3b-nvfp4` | TB 61.8 (third-party) | 80-181 | GPT-5.6 Terra (Low), deprecated, low confidence |
 
@@ -319,22 +319,22 @@ No pick.
 
 | Build | Quantization of | Size | Est. tok/s | Fits | Adjusted score | Quantizer's results on this build | Install |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| `fabricaai/qwen4-gsq:iq3_s-bf16` | `qwen4:35b-a3b`, GSQ-RCO IQ3_S (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU) | 58 GB | 115-259 | General and coding (64k) | TB 59.6 (third-party) | Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average; all at Xhigh effort | `fabricaai/qwen4-gsq:iq3_s-bf16` |
+| `fabricaai/qwen4-gsq:iq3_s-bf16` | `qwen4:35b-a3b`, GSQ-RCO IQ3_S (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU) | 57.6 GB | 118-265 | General and coding (64k) | TB 59.6 (third-party) | Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average; all at Xhigh effort | `fabricaai/qwen4-gsq:iq3_s-bf16` |
 | `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` | `inkling-2-mini`, GSQ-RCO Q2_K_XL (3.0 bits) | 9.8 GB | 82-184 | General and coding (64k) | — | 98.0% of the full model's AIME25, GPQA-Diamond and LiveCodeBench average, at Xhigh effort; no Terminal-Bench score | `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` |
 | `unsloth/Qwen4-35B-A3B-GGUF:UD-Q5_K_S` | `qwen4:35b-a3b`, Unsloth UD-Q5_K_S | 41.3 GB | 76-170 | General and coding (64k) | — | Accuracy 95.3% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated) | download + Modelfile |
-| `unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL` | `inkling-2-mini`, Unsloth UD-Q4_K_XL | 17.6 GB | 45-102 | General and coding (64k) | — | Mean KL divergence 0.0107, top-1 agreement 98.0% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere) | `robit/inkling-2-mini:q4-k-xl` |
+| `unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL` | `inkling-2-mini`, Unsloth UD-Q4_K_XL | 18.3 GB | 44-99 | General and coding (64k) | — | Mean KL divergence 0.0107, top-1 agreement 98.0% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere) | `robit/inkling-2-mini:q4-k-xl` |
 | `unsloth/gemma-4-12B-it-qat-GGUF:UD-Q4_K_XL (QAT)` | `gemma4:12b`, Unsloth UD-Q4_K_XL conversion of Google's QAT release | 6.7 GB | 24-55 | General and coding (64k) | — | Mean KL divergence 0.133, top-1 agreement 88.8% against Google's BF16 QAT checkpoint (named in Unsloth's text, not its table) | `fynnhaupt2/unsloth-gemma-4-12b-it-qat-gguf:UD-Q4_K_XL` |
 
 - **Every pick here is an MLX build where the model has one.** The Ornith 35B models have no MLX build.
 - **`flint-1.1:40b-a2b-nvfp4` (coding \#2) is the fastest coding pick here.** Its score is the vendor's for the BF16 model; see the Mac 32-36 GB notes.
 - **Use the extra memory for a 128k context window, not a bigger quantization.** A bigger quantization like `q8_0` or `mxfp8` is slower, and AA has no scores that show what it gains.
-- **General is ranked on GS5 here** ([how to read this](#how-to-read-this)). `inkling-2-mini:26b-a5b-nvfp4` (GS5 15.7) leads by 3.1 points; `qwen4:35b-a3b-nvfp4` is \#2 (GS5 12.6), at 80-181 tok/s; see the Mac 128 GB notes for its effort setting and cautions. The other picks score GS5 6.8-9.4.
+- **General is ranked on GS5 here** ([how to read this](#how-to-read-this)). `inkling-2-mini:26b-a5b-nvfp4` (GS5 15.7) leads by 4.7 points; `qwen4:35b-a3b-nvfp4` is \#2 (GS5 11.0), at 80-181 tok/s; see the Mac 128 GB notes for its effort setting and cautions. The other picks score GS5 6.8-9.4.
 - **`inkling-2-mini` is Thinking Machines' 26.4B MoE with 3.4B active parameters per pass.** 12 of its 24 layers run three times per token, which Thinking Machines counts as 5.4B effective active parameters [\[12\]](#ref-12); the speed estimate uses 5.4B.
-  - Its LMArena rating (1366 ±8) is clearly below Muse Glimmer and Qwen3.8 27B (1425-1435), whose ranges don't overlap it [\[13\]](#ref-13).
+  - Its LMArena rating (1369 ±8) is clearly below Muse Glimmer and Qwen3.8 27B (1425-1435), whose ranges don't overlap it [\[13\]](#ref-13).
   - Thinking Machines warns that it sometimes gets stuck in long reasoning loops, particularly when debugging code, and recommends limits on output tokens and agent turns [\[12\]](#ref-12).
   - The MLX build (20.2 GB) is listed because it's within 10% of the GGUF build `inkling-2-mini:26b-a5b-iq4_NL` (19 GB). If it stalls on your Mac, use the GGUF build.
 - **The dense General picks (Muse Glimmer, Qwen3.8 27B) estimate 15+ tok/s only on the M4 Max and M5 Max.**
-- **The MoE picks are the fast options:** `inkling-2-mini`, `qwen4` and `qwen3.6:35b-a3b-nvfp4` for general use (40-186 tok/s), and the two Ornith 35B models, Flint 1.1 and `qwen4` for coding (83-249).
+- **The MoE picks are the fast options:** `inkling-2-mini`, `qwen4` and `qwen3.6:35b-a3b-nvfp4` for general use (40-186 tok/s), and the two Ornith 35B models, Flint 1.1 and `qwen4` for coding (80-249).
 - **The top three coding picks are ranked on their vendors' scores alone** [\[6\]](#ref-6)[\[14\]](#ref-14). Ornith's vendor ran its models on vLLM with an adjusted chat template, not on Ollama [\[6\]](#ref-6). `qwen3.8:27b-nvfp4` is the top pick with an independent score.
 - **`ornith:35b-q4_K_M` ranks above `qwen3.8:27b-nvfp4`** because they're within 3 points and the MoE is much faster.
 - **Two open reports concern `qwen3.6:35b-a3b` on MLX, neither confirmed:** [\#17426](https://github.com/ollama/ollama/issues/17426) (hangs while thinking on an M5 Pro, Ollama 0.32) and [\#15880](https://github.com/ollama/ollama/issues/15880) (thinking loop on an earlier build of `35b-a3b-nvfp4`; the tag has been rebuilt since, most recently on 2026-10-30, when it shrank to 23.1 GB [\[38\]](#ref-38)[\[30\]](#ref-30)). If it stalls, use `qwen3.6:35b-a3b-q4_K_M`.
@@ -350,8 +350,8 @@ No pick.
 | \# | Model | Score | Est. tok/s | Equivalent paid model | LMArena |
 |:---|:---|:---|:---|:---|:---|
 | 1 | `qwen3.8-flash-next:125b-a6b-nvfp4` | GS5 16.1 | 66-101 | Claude Haiku 5.5 (Medium) | — |
-| 2 | `inkling-2-mini:26b-a5b-nvfp4` | GS5 15.7 | 58-89 | Claude Haiku 5.5 (Medium) | 1366 ±8 |
-| 3 | `qwen4:35b-a3b-nvfp4` | GS5 12.6 | 118-181 | Claude Haiku 5.5 (Low) | — |
+| 2 | `inkling-2-mini:26b-a5b-nvfp4` | GS5 15.7 | 58-89 | Claude Haiku 5.5 (Medium) | 1369 ±8 |
+| 3 | `qwen4:35b-a3b-nvfp4` | GS5 11.0 | 118-181 | Gemini 3.5 Flash-Lite | — |
 | 4 | `nemotron-3.5-super:120b-a12b-nvfp4` | GS5 8.5 | 30-46 | Gemini 3.1 Flash-Lite, deprecated | 1415 ±10 |
 | 5 | `muse-glimmer:30b-nvfp4` | GS5 9.4 | 14-21 | GPT-6 Luna (Low) | 1425 ±10 |
 
@@ -360,19 +360,19 @@ No pick.
 | \# | Model | Score | Est. tok/s | Equivalent paid model |
 |:---|:---|:---|:---|:---|
 | 1 | `qwen3.8-flash-next:125b-a6b-nvfp4` | TB 86.1 | 66-101 | Claude Opus 5 (Medium), deprecated |
-| 2 | `ornith-1.5:35b` | TB 67.8 (vendor) | 122-187 | GPT-5.6 Luna (High), deprecated, low confidence |
+| 2 | `ornith-1.5:35b` | TB 67.8 (vendor) | 124-190 | GPT-5.6 Luna (High), deprecated, low confidence |
 | 3 | `flint-1.1:40b-a2b-nvfp4` | TB 64.5 (vendor) | 162-249 | GPT-5.5 (Low), deprecated, low confidence |
-| 4 | `ornith:35b-q4_K_M` | TB 64.2 (vendor) | 133-205 | GPT-5.5 (Low), deprecated, low confidence |
+| 4 | `ornith:35b-q4_K_M` | TB 64.2 (vendor) | 132-203 | GPT-5.5 (Low), deprecated, low confidence |
 | 5 | `nemotron-3.5-super:120b-a12b-q4_K_M` | TB 66.7 (vendor) | 27-41 | GPT-5.5 (Low), deprecated, low confidence |
 
 **Third-party quantized builds (experimental)**
 
 | Build | Quantization of | Size | Est. tok/s | Fits | Adjusted score | Quantizer's results on this build | Install |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| `fabricaai/qwen4-gsq:iq3_s-bf16` | `qwen4:35b-a3b`, GSQ-RCO IQ3_S (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU) | 58 GB | 169-259 | General and coding (64k) | TB 59.6 (third-party) | Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average; all at Xhigh effort | `fabricaai/qwen4-gsq:iq3_s-bf16` |
+| `fabricaai/qwen4-gsq:iq3_s-bf16` | `qwen4:35b-a3b`, GSQ-RCO IQ3_S (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU) | 57.6 GB | 173-265 | General and coding (64k) | TB 59.6 (third-party) | Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average; all at Xhigh effort | `fabricaai/qwen4-gsq:iq3_s-bf16` |
 | `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` | `inkling-2-mini`, GSQ-RCO Q2_K_XL (3.0 bits) | 9.8 GB | 120-184 | General and coding (64k) | — | 98.0% of the full model's AIME25, GPQA-Diamond and LiveCodeBench average, at Xhigh effort; no Terminal-Bench score | `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` |
 | `unsloth/Qwen4-35B-A3B-GGUF:UD-Q5_K_S` | `qwen4:35b-a3b`, Unsloth UD-Q5_K_S | 41.3 GB | 111-170 | General and coding (64k) | — | Accuracy 95.3% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated) | download + Modelfile |
-| `unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL` | `inkling-2-mini`, Unsloth UD-Q4_K_XL | 17.6 GB | 67-102 | General and coding (64k) | — | Mean KL divergence 0.0107, top-1 agreement 98.0% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere) | `robit/inkling-2-mini:q4-k-xl` |
+| `unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL` | `inkling-2-mini`, Unsloth UD-Q4_K_XL | 18.3 GB | 64-99 | General and coding (64k) | — | Mean KL divergence 0.0107, top-1 agreement 98.0% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere) | `robit/inkling-2-mini:q4-k-xl` |
 | `unsloth/gemma-4-12B-it-qat-GGUF:UD-Q4_K_XL (QAT)` | `gemma4:12b`, Unsloth UD-Q4_K_XL conversion of Google's QAT release | 6.7 GB | 36-55 | General and coding (64k) | — | Mean KL divergence 0.133, top-1 agreement 88.8% against Google's BF16 QAT checkpoint (named in Unsloth's text, not its table) | `fynnhaupt2/unsloth-gemma-4-12b-it-qat-gguf:UD-Q4_K_XL` |
 
 - **`qwen3.8-flash-next:125b-a6b-nvfp4` is \#1 for both use cases** (GS5 16.1, TB 86.1) [\[7\]](#ref-7). LMArena hasn't rated it.
@@ -380,9 +380,9 @@ No pick.
   - It's an MLX build. Its GGUF build (120 GB, 85 GB without the n-gram table) also fits but estimates about 10% slower.
   - Watch [\#17778](https://github.com/ollama/ollama/issues/17778): `qwen3.8` models return HTTP 500 "no user query found in messages", mostly when the conversation overflows the context. An Ollama collaborator points to Ollama's server-side message pruning and suggests a larger context as the workaround. A fix from an outside contributor ([PR 17894](https://github.com/ollama/ollama/pull/17894)) is open, and an Ollama collaborator has opened [PR 19058](https://github.com/ollama/ollama/pull/19058) to keep the last user message when Ollama trims a long conversation; it isn't linked to the issue.
 - **General is ranked on GS5 here** ([how to read this](#how-to-read-this)). `inkling-2-mini:26b-a5b-nvfp4` is \#2 (GS5 15.7), within 1 point of `qwen3.8-flash-next` but slower (58-89 against 66-101 tok/s). See the Mac 48-96 GB notes for its LMArena rating and cautions.
-- **`qwen4:35b-a3b-nvfp4` is General \#3** (GS5 12.6) and the fastest General pick here (118-181 tok/s, estimate) [\[7\]](#ref-7). Its third-party coding score (TB 61.8) ranks \#6 or lower here.
+- **`qwen4:35b-a3b-nvfp4` is General \#3** (GS5 11.0) and the fastest General pick here (118-181 tok/s, estimate) [\[7\]](#ref-7). Its third-party coding score (TB 61.8) ranks \#6 or lower here.
   - It's Alibaba's Qwen4-35B-A3B: a 35B MoE with 3B active, plus a 20B n-gram embedding table and a 2B multi-token-prediction layer [\[40\]](#ref-40). Fit and speed leave the n-gram table out ([how the tiers are drawn](#how-the-tiers-are-drawn)).
-  - AA has scored it only at its Xhigh reasoning effort [\[7\]](#ref-7). Ollama runs it at High by default [\[21\]](#ref-21), so expect it to score somewhat lower as configured (unmeasured). LMArena hasn't rated it.
+  - General uses AA's High reasoning effort row [\[7\]](#ref-7), matching Ollama's default [\[21\]](#ref-21). The third-party coding run used Xhigh [\[15\]](#ref-15). LMArena hasn't rated it.
   - Two open reports, unconfirmed, describe the MLX build crashing: once, intermittently, during prompt processing ([\#20175](https://github.com/ollama/ollama/issues/20175)), and at the end of processing a 42k-token prompt on a 128 GB Mac (0.40.22, [\#20594](https://github.com/ollama/ollama/issues/20594)). If it crashes on your Mac, use the GGUF build `qwen4:35b-a3b-q4_K_M` (37 GB).
   - Another unconfirmed report describes the MLX build misreading its own context when several requests run at once, with `OLLAMA_NUM_PARALLEL=4`; one request at a time answered correctly, as did Unsloth's GGUF build of the model ([\#20402](https://github.com/ollama/ollama/issues/20402)). Keep `OLLAMA_NUM_PARALLEL=1` ([section 1](#config-server)).
 - **`nemotron-3.5-super` uses a different build for each use case.**
@@ -400,17 +400,17 @@ No pick.
 
 | \# | Model | Score | Est. tok/s | Equivalent paid model | LMArena |
 |:---|:---|:---|:---|:---|:---|
-| 1 | `qwen3.5:4b-q4_K_M` | GS 27.6 | ~19 | GPT-5.6 Terra (Non-reasoning), deprecated | — |
-| 2 | `qwen3:4b-thinking-2507-q4_K_M` | GS 16.6 | ~24 | GPT-6 Luna (Non-reasoning) | — |
-| 3 | `granite4.2:3b-q4_K_M` | GS 12.5 | ~28 | GPT-5.4 nano (Non-reasoning), deprecated | 1290 ±12 |
-| 4 | `qwen3.5:2b-q4_K_M` | GS 8.7 | ~32 | GPT-4.1 nano, deprecated | — |
+| 1 | `qwen3.5:4b-q4_K_M` | GS 27.6 | ~18 | GPT-5.6 Terra (Non-reasoning), deprecated | — |
+| 2 | `qwen3:4b-thinking-2507-q4_K_M` | GS 16.6 | ~25 | GPT-6 Luna (Non-reasoning) | — |
+| 3 | `granite4.2:3b-q4_K_M` | GS 12.5 | ~27 | GPT-5.4 nano (Non-reasoning), deprecated | 1290 ±12 |
+| 4 | `qwen3.5:2b-q4_K_M` | GS 8.7 | ~31 | GPT-4.1 nano, deprecated | — |
 | 5 | `nemotron-3-nano:4b-q4_K_M` | GS 10.5 | ~22 | Grok 4 Fast (Non-reasoning), deprecated | — |
 
 **Agentic coding**
 
 | \# | Model | Score | Est. tok/s | Equivalent paid model |
 |:---|:---|:---|:---|:---|
-| 1 | `qwen3.5:4b-q4_K_M` | TB 25.8 | ~19 | Gemini 2.5 Pro, deprecated |
+| 1 | `qwen3.5:4b-q4_K_M` | TB 25.8 | ~18 | Gemini 2.5 Pro, deprecated |
 
 - **Agentic coding is weak here.** `qwen3.5:4b-q4_K_M` is the only model that passes both the TB 20 floor and the speed filter (≈ Gemini 2.5 Pro). Consider a cloud model for serious coding work.
 - **`qwen3.5:4b-q4_K_M` is \#1 for General** (GS 27.6), more than 10 points ahead of the rest. Picks 2-5 score GS 8.7-16.6.
@@ -427,29 +427,29 @@ No pick.
 
 | \# | Model | Score | Est. tok/s | Equivalent paid model | LMArena |
 |:---|:---|:---|:---|:---|:---|
-| 1 | `gemma4:26b-a4b-it-qat` | GS 34.8 | 22-33 | GPT-5.5 Instant (June 2026) | 1438 ±7 |
-| 2 | `qwen3:30b-a3b-thinking-2507-q4_K_M` | GS 27.3 | 28-43 | GPT-5.6 Terra (Non-reasoning), deprecated | — |
-| 3 | `qwen3.5:4b-q4_K_M` | GS 27.6 | 16-70 | GPT-5.6 Terra (Non-reasoning), deprecated | — |
-| 4 | `north-mini-code-1.0:q4_K_M` | GS 19.8 | 28-43 | GPT-6 Luna (Non-reasoning) | — |
-| 5 | `gpt-oss:20b` | GS 18.9 | 22-34 | GPT-6 Luna (Non-reasoning) | 1318 ±6 |
+| 1 | `gemma4:26b-a4b-it-qat` | GS 34.8 | 22-34 | GPT-5.5 Instant (June 2026) | 1438 ±7 |
+| 2 | `qwen3:30b-a3b-thinking-2507-q4_K_M` | GS 27.3 | 29-44 | GPT-5.6 Terra (Non-reasoning), deprecated | — |
+| 3 | `qwen3.5:4b-q4_K_M` | GS 27.6 | 16-69 | GPT-5.6 Terra (Non-reasoning), deprecated | — |
+| 4 | `north-mini-code-1.0:q4_K_M` | GS 19.8 | 29-44 | GPT-6 Luna (Non-reasoning) | — |
+| 5 | `gpt-oss:20b` | GS 18.9 | 23-35 | GPT-6 Luna (Non-reasoning) | 1317 ±6 |
 
 **Agentic coding**
 
 | \# | Model | Score | Est. tok/s | Equivalent paid model |
 |:---|:---|:---|:---|:---|
-| 1 | `gemma4:26b-a4b-it-qat` | TB 39.0 | 22-33 | GPT-5.6 Luna (Non-reasoning), deprecated |
-| 2 | `north-mini-code-1.0:q4_K_M` | TB 35.6 | 28-43 | GPT-5.5 Instant (June 2026) |
-| 3 | `qwen3.5:4b-q4_K_M` | TB 25.8 | 16-70 | Gemini 2.5 Pro, deprecated |
+| 1 | `gemma4:26b-a4b-it-qat` | TB 39.0 | 22-34 | GPT-5.6 Luna (Non-reasoning), deprecated |
+| 2 | `north-mini-code-1.0:q4_K_M` | TB 35.6 | 29-44 | GPT-5.5 Instant (June 2026) |
+| 3 | `qwen3.5:4b-q4_K_M` | TB 25.8 | 16-69 | Gemini 2.5 Pro, deprecated |
 
 **Third-party quantized builds (experimental)**
 
 | Build | Quantization of | Size | Est. tok/s | Fits | Adjusted score | Quantizer's results on this build | Install |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| `fabricaai/qwen4-gsq:iq3_s-bf16` | `qwen4:35b-a3b`, GSQ-RCO IQ3_S (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU) | 58 GB | 38-58 | General and coding (64k) | TB 59.6 (third-party) | Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average; all at Xhigh effort | `fabricaai/qwen4-gsq:iq3_s-bf16` |
-| `unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS` | `qwen4:35b-a3b`, Unsloth UD-IQ4_XS | 32 GB | 32-48 | General and coding (64k) | — | Accuracy 95.2% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated) | download + Modelfile |
+| `fabricaai/qwen4-gsq:iq3_s-bf16` | `qwen4:35b-a3b`, GSQ-RCO IQ3_S (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU) | 57.6 GB | 39-59 | General and coding (64k) | TB 59.6 (third-party) | Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average; all at Xhigh effort | `fabricaai/qwen4-gsq:iq3_s-bf16` |
+| `unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS` | `qwen4:35b-a3b`, Unsloth UD-IQ4_XS | 32.0 GB | 32-48 | General and coding (64k) | — | Accuracy 95.2% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated) | download + Modelfile |
 | `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` | `inkling-2-mini`, GSQ-RCO Q2_K_XL (3.0 bits) | 9.8 GB | 27-41 | General and coding (64k) | — | 98.0% of the full model's AIME25, GPQA-Diamond and LiveCodeBench average, at Xhigh effort; no Terminal-Bench score | `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` |
-| `unsloth/gemma-4-26B-A4B-it-qat-GGUF:UD-Q4_K_XL (QAT)` | `gemma4:26b-a4b`, Unsloth UD-Q4_K_XL conversion of Google's QAT release | 14.2 GB | 25-38 | General and coding (64k) | — | Mean KL divergence 0.098, top-1 agreement 85.6% against Google's BF16 QAT checkpoint (named in Unsloth's text, not its table) | download + Modelfile |
-| `unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL` | `inkling-2-mini`, Unsloth UD-Q4_K_XL | 17.6 GB | 15-23 | General and coding (64k) | — | Mean KL divergence 0.0107, top-1 agreement 98.0% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere) | `robit/inkling-2-mini:q4-k-xl` |
+| `unsloth/gemma-4-26B-A4B-it-qat-GGUF:UD-Q4_K_XL (QAT)` | `gemma4:26b-a4b`, Unsloth UD-Q4_K_XL conversion of Google's QAT release | 14.2 GB | 25-37 | General and coding (64k) | — | Mean KL divergence 0.098, top-1 agreement 85.6% against Google's BF16 QAT checkpoint (named in Unsloth's text, not its table) | download + Modelfile |
+| `unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL` | `inkling-2-mini`, Unsloth UD-Q4_K_XL | 18.3 GB | 14-22 | General and coding (64k) | — | Mean KL divergence 0.0107, top-1 agreement 98.0% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere) | `robit/inkling-2-mini:q4-k-xl` |
 
 - **`gemma4:26b-a4b-it-qat` is \#1 for both use cases** (GS 34.8, TB 39.0), and it also rates highest of these picks on LMArena (1438 ±7) [\[13\]](#ref-13).
 - **`north-mini-code-1.0:q4_K_M` (\#4) and `gpt-oss:20b` (\#5) are the other General picks**. `gpt-oss:20b` is OpenAI's 21B MoE with 3.6B active [\[44\]](#ref-44), in 4-bit MXFP4 (14 GB) [\[30\]](#ref-30).
@@ -468,38 +468,38 @@ No pick.
 
 | \# | Model | Score | Est. tok/s | Equivalent paid model | LMArena |
 |:---|:---|:---|:---|:---|:---|
-| 1 | `qwen3.5:35b-a3b-q4_K_M` | GS 38.0 | 32-37 | Gemini 3.5 Flash-Lite | 1394 ±4 |
+| 1 | `qwen3.5:35b-a3b-q4_K_M` | GS 38.0 | 32-36 | Gemini 3.5 Flash-Lite | 1394 ±4 |
 | 2 | `qwen3.6:35b-a3b-q4_K_M` | GS 38.7 | 30-34 | o3 | — |
 | 3 | `nemotron-3.5-bolt:74b-a9b-iq2` | GS 39.7 | 20-23 | o3 | — |
-| 4 | `gemma4:26b-a4b-it-qat` | GS 34.8 | 25-28 | GPT-5.5 Instant (June 2026) | 1438 ±7 |
-| 5 | `qwen3.5:9b-q4_K_M` | GS 33.3 | 9-81 | GPT-5.4 nano (Medium), deprecated | — |
+| 4 | `gemma4:26b-a4b-it-qat` | GS 34.8 | 25-29 | GPT-5.5 Instant (June 2026) | 1438 ±7 |
+| 5 | `qwen3.5:9b-q4_K_M` | GS 33.3 | 9-82 | GPT-5.4 nano (Medium), deprecated | — |
 
 **Agentic coding**
 
 | \# | Model | Score | Est. tok/s | Equivalent paid model |
 |:---|:---|:---|:---|:---|
-| 1 | `ornith-1.5:35b` | TB 67.8 (vendor) | 31-35 | GPT-5.6 Luna (High), deprecated, low confidence |
-| 2 | `flint-1.1:40b-a2b-q4_K_M` | TB 64.5 (vendor) | 41-46 | GPT-5.5 (Low), deprecated, low confidence |
+| 1 | `ornith-1.5:35b` | TB 67.8 (vendor) | 32-36 | GPT-5.6 Luna (High), deprecated, low confidence |
+| 2 | `flint-1.1:40b-a2b-q4_K_M` | TB 64.5 (vendor) | 40-45 | GPT-5.5 (Low), deprecated, low confidence |
 | 3 | `ornith:35b-q4_K_M` | TB 64.2 (vendor) | 34-38 | GPT-5.5 (Low), deprecated, low confidence |
 | 4 | `qwen4:35b-a3b-q4_K_M` | TB 61.8 (third-party) | 32-36 | GPT-5.6 Terra (Low), deprecated, low confidence |
-| 5 | `flint:40b-a2b-gguf-nvfp4` | TB 53.7 (vendor) | 42-48 | Gemini 3.5 Flash-Lite, low confidence |
+| 5 | `flint:40b-a2b-gguf-nvfp4` | TB 53.7 (vendor) | 43-48 | Gemini 3.5 Flash-Lite, low confidence |
 
 **Third-party quantized builds (experimental)**
 
 | Build | Quantization of | Size | Est. tok/s | Fits | Adjusted score | Quantizer's results on this build | Install |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| `fabricaai/qwen4-gsq:iq3_s-bf16` | `qwen4:35b-a3b`, GSQ-RCO IQ3_S (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU) | 58 GB | 43-48 | General and coding (64k) | TB 59.6 (third-party) | Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average; all at Xhigh effort | `fabricaai/qwen4-gsq:iq3_s-bf16` |
+| `fabricaai/qwen4-gsq:iq3_s-bf16` | `qwen4:35b-a3b`, GSQ-RCO IQ3_S (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU) | 57.6 GB | 44-50 | General and coding (64k) | TB 59.6 (third-party) | Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average; all at Xhigh effort | `fabricaai/qwen4-gsq:iq3_s-bf16` |
 | `unsloth/Qwen4-35B-A3B-GGUF:UD-Q5_K_S` | `qwen4:35b-a3b`, Unsloth UD-Q5_K_S | 41.3 GB | 28-32 | General and coding (64k) | — | Accuracy 95.3% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated) | download + Modelfile |
 | `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` | `inkling-2-mini`, GSQ-RCO Q2_K_XL (3.0 bits) | 9.8 GB | 31-268 | General and coding (64k) | — | 98.0% of the full model's AIME25, GPQA-Diamond and LiveCodeBench average, at Xhigh effort; no Terminal-Bench score | `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` |
-| `unsloth/gemma-4-26B-A4B-it-qat-GGUF:UD-Q4_K_XL (QAT)` | `gemma4:26b-a4b`, Unsloth UD-Q4_K_XL conversion of Google's QAT release | 14.2 GB | 28-32 | General and coding (64k) | — | Mean KL divergence 0.098, top-1 agreement 85.6% against Google's BF16 QAT checkpoint (named in Unsloth's text, not its table) | download + Modelfile |
-| `unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL` | `inkling-2-mini`, Unsloth UD-Q4_K_XL | 17.6 GB | 17-19 | General and coding (64k) | — | Mean KL divergence 0.0107, top-1 agreement 98.0% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere) | `robit/inkling-2-mini:q4-k-xl` |
+| `unsloth/gemma-4-26B-A4B-it-qat-GGUF:UD-Q4_K_XL (QAT)` | `gemma4:26b-a4b`, Unsloth UD-Q4_K_XL conversion of Google's QAT release | 14.2 GB | 28-31 | General and coding (64k) | — | Mean KL divergence 0.098, top-1 agreement 85.6% against Google's BF16 QAT checkpoint (named in Unsloth's text, not its table) | download + Modelfile |
+| `unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL` | `inkling-2-mini`, Unsloth UD-Q4_K_XL | 18.3 GB | 16-18 | General and coding (64k) | — | Mean KL divergence 0.0107, top-1 agreement 98.0% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere) | `robit/inkling-2-mini:q4-k-xl` |
 
 - **General: `qwen3.5:35b-a3b-q4_K_M` is \#1** (GS 38.0), ahead of `qwen3.6:35b-a3b-q4_K_M` (GS 38.7) because they're within 3 points and it's slightly faster.
 - **`nemotron-3.5-bolt:74b-a9b-iq2` is General \#3.** It scores highest for General here (GS 39.7), but both Qwen 35B models are within 3 points and faster. Its GS is AA's score for the full-precision weights ([summary](#summary)). At 25 GB it runs split between the GPU and system RAM on every GPU here; with 9B active it's the slowest pick (estimate).
 - **The 35B, 74B and 26B General picks run split between the GPU and system RAM**, so RAM bandwidth sets their speeds.
-- **`qwen3.5:9b-q4_K_M` is General \#5** (GS 33.3). It fits in VRAM on the 12 and 16 GB GPUs, where it's the fastest pick (up to 81 tok/s, estimate), but runs from RAM on the 8 GB GPUs (about 9 tok/s).
-- **`flint-1.1:40b-a2b-q4_K_M` is coding \#2** (TB 64.5, vendor), above `ornith:35b-q4_K_M` (TB 64.2) because they're within 3 points and Flint is faster. It runs split between the GPU and system RAM on every GPU in this tier; as a MoE with about 2.5B active it still estimates 41-46 tok/s. See the Mac 32-36 GB notes for its score and [\#19191](https://github.com/ollama/ollama/issues/19191).
-- **`flint:40b-a2b-gguf-nvfp4` (Flint 1.0) is coding \#5** (TB 53.7, vendor, for that NVFP4 build [\[11\]](#ref-11)) and the fastest coding pick here (42-48 tok/s).
+- **`qwen3.5:9b-q4_K_M` is General \#5** (GS 33.3). It fits in VRAM on the 12 and 16 GB GPUs, where it's the fastest pick (up to 82 tok/s, estimate), but runs from RAM on the 8 GB GPUs (about 9 tok/s).
+- **`flint-1.1:40b-a2b-q4_K_M` is coding \#2** (TB 64.5, vendor), above `ornith:35b-q4_K_M` (TB 64.2) because they're within 3 points and Flint is faster. It runs split between the GPU and system RAM on every GPU in this tier; as a MoE with about 2.5B active it still estimates 40-45 tok/s. See the Mac 32-36 GB notes for its score and [\#19191](https://github.com/ollama/ollama/issues/19191).
+- **`flint:40b-a2b-gguf-nvfp4` (Flint 1.0) is coding \#5** (TB 53.7, vendor, for that NVFP4 build [\[11\]](#ref-11)) and the fastest coding pick here (43-48 tok/s).
 - **`qwen4:35b-a3b-q4_K_M` is coding \#4** (TB 61.8, third-party), above Flint 1.0 because they're more than 3 points apart. It runs split between the GPU and system RAM on every GPU here. See the Mac 128 GB notes for its effort setting and cautions.
 - **None of the five coding picks has an AA score.** Four are ranked on vendor scores (the two Ornith models and both Flint versions), all run with Terminus 2, AA's agent [\[6\]](#ref-6)[\[11\]](#ref-11)[\[14\]](#ref-14), and `qwen4` on a third-party score [\[15\]](#ref-15). Treat the coding ranks here as rough.
 - **Gemma 4's QAT tags are plain Q4_0 conversions.** `gemma4:26b-a4b-it-qat` and `gemma4:12b-it-qat` are byte-identical to Google's Q4_0 GGUF files as first released [\[47\]](#ref-47)[\[30\]](#ref-30). Unsloth reports that a plain Q4_0 conversion matches Google's QAT checkpoint poorly (its table doesn't name the reference; its text compares against the BF16 QAT checkpoint): top-1 agreement 70.2% for the 26B and 74.1% for the 12B, against 85.6% and 88.8% for its own conversion [\[26\]](#ref-26). Its files are the same size as these tags, but it doesn't name the file it measured. AA's scores are for Google's full model, not for this build [\[7\]](#ref-7). Unsloth's conversion is in this tier's third-party table.
@@ -514,19 +514,19 @@ No pick.
 
 | \# | Model | Score | Est. tok/s | Equivalent paid model | LMArena |
 |:---|:---|:---|:---|:---|:---|
-| 1 | `inkling-2-mini:26b-a5b-iq4_NL` | GS5 15.7 | ~138 | Claude Haiku 5.5 (Medium) | 1366 ±8 |
-| 2 | `qwen4:35b-a3b-q4_K_M` | GS5 12.6 | 32-36 | Claude Haiku 5.5 (Low) | — |
-| 3 | `muse-glimmer:30b-q4_K_M` | GS5 9.4 | ~30 | GPT-6 Luna (Low) | 1425 ±10 |
-| 4 | `qwen3.8:27b-q4_K_M` | GS5 8.7 | ~30 | Gemini 3.1 Flash-Lite, deprecated | 1435 ±4 |
+| 1 | `inkling-2-mini:26b-a5b-iq4_NL` | GS5 15.7 | ~138 | Claude Haiku 5.5 (Medium) | 1369 ±8 |
+| 2 | `qwen4:35b-a3b-q4_K_M` | GS5 11.0 | 32-36 | Gemini 3.5 Flash-Lite | — |
+| 3 | `qwen3.8:27b-q4_K_M` | GS5 8.7 | ~30 | Gemini 3.1 Flash-Lite, deprecated | 1435 ±4 |
+| 4 | `muse-glimmer:30b-q4_K_M` | GS5 9.4 | ~30 | GPT-6 Luna (Low) | 1425 ±10 |
 | 5 | `qwen3.6:35b-a3b-q4_K_M` | GS5 6.8 | 30-34 | GPT-6 Luna (Non-reasoning) | — |
 
 **Agentic coding**
 
 | \# | Model | Score | Est. tok/s | Equivalent paid model |
 |:---|:---|:---|:---|:---|
-| 1 | `ornith-1.5:35b` | TB 67.8 (vendor) | 31-35 | GPT-5.6 Luna (High), deprecated, low confidence |
-| 2 | `ornith:35b-q4_K_M` | TB 64.2 (vendor) | ~299 | GPT-5.5 (Low), deprecated, low confidence |
-| 3 | `flint-1.1:40b-a2b-q4_K_M` | TB 64.5 (vendor) | 41-46 | GPT-5.5 (Low), deprecated, low confidence |
+| 1 | `ornith-1.5:35b` | TB 67.8 (vendor) | 32-36 | GPT-5.6 Luna (High), deprecated, low confidence |
+| 2 | `flint-1.1:40b-a2b-q4_K_M` | TB 64.5 (vendor) | 40-45 | GPT-5.5 (Low), deprecated, low confidence |
+| 3 | `ornith:35b-q4_K_M` | TB 64.2 (vendor) | 34-38 | GPT-5.5 (Low), deprecated, low confidence |
 | 4 | `qwen3.8:27b-q4_K_M` | TB 65.2 | ~30 | GPT-5.5 (Low), deprecated |
 | 5 | `qwen4:35b-a3b-q4_K_M` | TB 61.8 (third-party) | 32-36 | GPT-5.6 Terra (Low), deprecated, low confidence |
 
@@ -534,23 +534,23 @@ No pick.
 
 | Build | Quantization of | Size | Est. tok/s | Fits | Adjusted score | Quantizer's results on this build | Install |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| `fabricaai/qwen4-gsq:iq3_s-bf16` | `qwen4:35b-a3b`, GSQ-RCO IQ3_S (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU) | 58 GB | ~378 | General and coding (64k) | TB 59.6 (third-party) | Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average; all at Xhigh effort | `fabricaai/qwen4-gsq:iq3_s-bf16` |
+| `fabricaai/qwen4-gsq:iq3_s-bf16` | `qwen4:35b-a3b`, GSQ-RCO IQ3_S (3.5 bits), plus the n-gram table at BF16 (41 GB, kept off the GPU) | 57.6 GB | ~387 | General and coding (64k) | TB 59.6 (third-party) | Terminal-Bench 2.1 59.6 (Terminus 2, one run) against 61.8 for the full model; 98.4% of the full model's five-benchmark average; all at Xhigh effort | `fabricaai/qwen4-gsq:iq3_s-bf16` |
 | `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` | `inkling-2-mini`, GSQ-RCO Q2_K_XL (3.0 bits) | 9.8 GB | ~268 | General and coding (64k) | — | 98.0% of the full model's AIME25, GPQA-Diamond and LiveCodeBench average, at Xhigh effort; no Terminal-Bench score | `slimlim/Inkling-2-Mini-GSQ-RCO-Q2_K_XL:latest` |
 | `unsloth/Qwen4-35B-A3B-GGUF:UD-Q5_K_S` | `qwen4:35b-a3b`, Unsloth UD-Q5_K_S | 41.3 GB | 28-32 | General and coding (64k) | — | Accuracy 95.3% against 95.3% for the full model on GSM8K, MATH-500, CRUXEval-O and MMLU-Pro (300 questions, 4 samples each; effort not stated) | download + Modelfile |
-| `unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL` | `inkling-2-mini`, Unsloth UD-Q4_K_XL | 17.6 GB | ~149 | General and coding (64k) | — | Mean KL divergence 0.0107, top-1 agreement 98.0% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere) | `robit/inkling-2-mini:q4-k-xl` |
+| `unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL` | `inkling-2-mini`, Unsloth UD-Q4_K_XL | 18.3 GB | ~144 | General and coding (64k) | — | Mean KL divergence 0.0107, top-1 agreement 98.0% against Unsloth's full-precision reference (original NVFP4 experts, BF16 elsewhere) | `robit/inkling-2-mini:q4-k-xl` |
 | `unsloth/gemma-4-12B-it-qat-GGUF:UD-Q4_K_XL (QAT)` | `gemma4:12b`, Unsloth UD-Q4_K_XL conversion of Google's QAT release | 6.7 GB | ~80 | General and coding (64k) | — | Mean KL divergence 0.133, top-1 agreement 88.8% against Google's BF16 QAT checkpoint (named in Unsloth's text, not its table) | `fynnhaupt2/unsloth-gemma-4-12b-it-qat-gguf:UD-Q4_K_XL` |
 
-- **This is the best Windows machine for local models.** Four of the eight models picked here fit in the 24 GB of VRAM, which runs at 896 GB/s [\[34\]](#ref-34). `qwen4:35b-a3b-q4_K_M` (23 GB without its n-gram table), `qwen3.6:35b-a3b-q4_K_M` (24 GB), `ornith-1.5:35b` (23 GB) and `flint-1.1:40b-a2b-q4_K_M` (24 GB) are over the VRAM-minus-3 GB limit, so they run split and are estimated from system RAM.
-- **`flint-1.1:40b-a2b-q4_K_M` is coding \#3**, above `qwen3.8:27b-q4_K_M` (TB 65.2). The two are within 3 points, and Flint is faster even running split. See the Mac 32-36 GB notes for its score.
-- **General is ranked on GS5 here** ([how to read this](#how-to-read-this)). `inkling-2-mini:26b-a5b-iq4_NL` is \#1 (GS5 15.7); at 19 GB it fits in VRAM, so it's also the fastest General pick (~138 tok/s, estimate). See the Mac 48-96 GB notes for its LMArena rating and cautions. `qwen4:35b-a3b-q4_K_M` is \#2 (GS5 12.6); it runs split at 32-36 tok/s. See the Mac 128 GB notes for its effort setting and cautions.
-- **The top three coding picks are ranked on vendor scores alone**, and `qwen4:35b-a3b-q4_K_M` (\#5) on a third-party score; see the Mac 48-96 and Mac 128 GB notes. `ornith:35b-q4_K_M` (21 GB) fits in VRAM here, hence ~299 tok/s. `qwen3.8:27b-q4_K_M` is the only pick with an AA score.
-- **The third-party `fabricaai/qwen4-gsq:iq3_s-bf16` build fits in VRAM** (17 GB without its n-gram table), hence its ~378 tok/s estimate.
+- **This is the best Windows machine for local models.** Three of the eight models picked here fit in the 24 GB of VRAM, which runs at 896 GB/s [\[34\]](#ref-34). `qwen4:35b-a3b-q4_K_M` (23 GB without its n-gram table), `qwen3.6:35b-a3b-q4_K_M` (24 GB), `ornith-1.5:35b` (23 GB), `ornith:35b-q4_K_M` (21.17 GB) and `flint-1.1:40b-a2b-q4_K_M` (24 GB) are over the VRAM-minus-3 GB limit, so they run split and are estimated from system RAM.
+- **`flint-1.1:40b-a2b-q4_K_M` is coding \#2**, above `qwen3.8:27b-q4_K_M` (TB 65.2). The two are within 3 points, and Flint is faster even running split. See the Mac 32-36 GB notes for its score.
+- **General is ranked on GS5 here** ([how to read this](#how-to-read-this)). `inkling-2-mini:26b-a5b-iq4_NL` is \#1 (GS5 15.7); at 19 GB it fits in VRAM, so it's also the fastest General pick (~138 tok/s, estimate). See the Mac 48-96 GB notes for its LMArena rating and cautions. `qwen4:35b-a3b-q4_K_M` is \#2 (GS5 11.0); it runs split at 32-36 tok/s. See the Mac 128 GB notes for its effort setting and cautions.
+- **The top three coding picks are ranked on vendor scores alone**, and `qwen4:35b-a3b-q4_K_M` (\#5) on a third-party score; see the Mac 48-96 and Mac 128 GB notes. `ornith:35b-q4_K_M` exceeds the 21 GB weight budget by about 0.17 GB, so the estimate uses system RAM bandwidth (34-38 tok/s). `qwen3.8:27b-q4_K_M` is the only pick with an AA score.
+- **The third-party `fabricaai/qwen4-gsq:iq3_s-bf16` build fits in VRAM** (17 GB without its n-gram table), hence its ~387 tok/s estimate.
 
 ------------------------------------------------------------------------
 
 ## Model reference
 
-GGUF tag sizes are from each model's tags page [\[38\]](#ref-38). MLX tag sizes are the sum of the layer sizes in the registry manifest, to one decimal [\[30\]](#ref-30); the tags page rounds them. MLX builds are marked (MLX); the tier tables show which build each tier uses. Issues marked "MLX" affect only the MLX build; every MLX build also shares the open MLX reports in [Watched issues](#watched-issues). Licenses are from the Hugging Face model cards [\[48\]](#ref-48) unless noted.
+GGUF tag sizes shown here are rounded as on each model's tags page [\[38\]](#ref-38). MLX tag sizes are the sum of the layer sizes in the registry manifest, to one decimal [\[30\]](#ref-30); the tags page rounds them. Fit and speed calculations use unrounded registry layer totals for both formats, including any projector, and the sum of shard sizes for direct downloads. Memory budgets use decimal GB (1,000,000,000 bytes). Cache estimates use the GGUF architecture at each context size from 4k to 128k, including for MLX and experimental versions of that model. Actual runtime allocations may differ. MLX builds are marked (MLX); the tier tables show which build each tier uses. Issues marked "MLX" affect only the MLX build; every MLX build also shares the open MLX reports in [Watched issues](#watched-issues). Licenses are from the Hugging Face model cards [\[48\]](#ref-48) unless noted.
 
 | Model (tags) | Params | Size | License · origin | Known Ollama issues |
 |:---|:---|:---|:---|:---|
@@ -616,7 +616,7 @@ GGUF tag sizes are from each model's tags page [\[38\]](#ref-38). MLX tag sizes 
 | `qwen3.8:27b-nvfp4` (General, Mac 32-36 GB) | General \#6 (GS 35.9, LMArena 1435 ±4): within 3 points of `gemma4:26b-nvfp4` but estimates only 4-15 tok/s there. It's a coding pick in that tier |
 | `qwen3.5:4b-q4_K_M` on base M1 Macs | Estimates about 12 tok/s on the M1's ~67 GB/s (unsourced bandwidth), under the 15 tok/s filter |
 | `gemma4:26b-nvfp4` (coding, Mac 16-24 GB) | Fits 24 GB Macs for coding with the raised GPU limit, but not the 16 and 18 GB ones; a tier lists only models that fit every machine in it |
-| On Windows 32 GB: `qwen3.5:35b-a3b-q4_K_M` (22 GB), `ornith:35b-q4_K_M` (21 GB), `flint:40b-a2b-gguf-nvfp4` (23 GB), dense 27B models | The two 35B MoE models fit by their weights only, with no room for Ollama's default 4k context (General) or OpenCode's 64k (coding) once 10 GB is kept for Windows and apps (estimate). Flint is over the 22 GB budget. Dense 27B models estimate only 3-5 tok/s |
+| On Windows 32 GB: `qwen3.5:35b-a3b-q4_K_M` (22 GB), `ornith:35b-q4_K_M` (21 GB), `flint:40b-a2b-gguf-nvfp4` (23 GB), dense 27B models | Qwen (22.07 GB) exceeds the 22 GB budget. Ornith (21.17 GB) fits with 4k but has no General score; adding its 64k cache exceeds the budget (estimate). Flint is over the 22 GB budget. Dense 27B models estimate only 3-5 tok/s |
 | On Mac 128 GB: `qwen3.6:35b-a3b-nvfp4`, `gemma4:31b-nvfp4`, `qwen3.5:122b-a10b-q4_K_M` (General, GS5 6.0-6.8), `qwen3.8:27b-nvfp4` (both use cases); `qwen3.6:27b-nvfp4`, `flint`, `gpt-oss:120b`, `qwen3.5:122b-a10b` (coding) | Fit but rank \#6 or lower |
 | `nemotron-3.5-bolt:74b-a9b-iq2` (coding; all Macs) | Coding: NVIDIA's Terminal-Bench 2.1 score (51.0) doesn't name the agent it was run with [\[8\]](#ref-8), and AA has no Terminal-Bench score for it. Macs: Ollama says the 74B doesn't run on Apple silicon [\[9\]](#ref-9). It's a General pick on the Pro Max 16 Plus |
 | `laguna-s-2.1`, `laguna-xs-2.1` | No AA score; can't be ranked |
@@ -632,7 +632,8 @@ GGUF tag sizes are from each model's tags page [\[38\]](#ref-38). MLX tag sizes 
 | `lfm2.5:24b` | No AA score and no vendor Terminal-Bench score; can't be ranked |
 | `mistral-medium-3.5`, `devstral-2` | Fit only Mac 128 GB, where they estimate about 3-5 tok/s; fail the speed filter |
 | `ornith-1.5:397b`, `cogito-2.1`, `deepseek-v4.1-flash` | Don't fit any tier |
-| `glm-5.3`, `glm-5.3-flash`, `glm-5.2`, `kimi-k3`, `kimi-k2.6`, `kimi-k2.7-code`, `deepseek-v4-pro`, `minimax-m3`, `minimax-m2.7`, `mistral-large-3`, `mistral-large-4`, `nemotron-3-ultra`, `muse-spark-open`, `beam`, `minimax-m3.1-flash`, `kimi-k3.1-pro`, `inkling-2-small`, `hy4` | Cloud-only in Ollama |
+| `inkling-2-small` | The [local builds](https://ollama.com/library/inkling-2-small/tags) are 394–397 GB, too large for every tier. |
+| `glm-5.3`, `glm-5.3-flash`, `glm-5.2`, `kimi-k3`, `kimi-k2.6`, `kimi-k2.7-code`, `deepseek-v4-pro`, `minimax-m3`, `minimax-m2.7`, `mistral-large-3`, `mistral-large-4`, `nemotron-3-ultra`, `muse-spark-open`, `beam`, `minimax-m3.1-flash`, `kimi-k3.1-pro`, `hy4` | Cloud-only in Ollama |
 | `nimble`, `nimble-v3`, `tev1`, `clef`, `clef-flash`, `clef-2`, `laya`, `kev`, `strands-decider`, `pplx-decider`, `pplx-decider-flash`, `autotrust-jev`, `d1`, `d1-omni`, `d3`, `d3.1-nano`, `nemotron-3.5-decision` | Decision models: they turn a state and typed questions into decisions (classification, routing, scoring). Not general chat or coding models [\[68\]](#ref-68) |
 
 ------------------------------------------------------------------------
@@ -679,7 +680,7 @@ OpenCode talks to Ollama's `/v1` endpoint, which can't set the context size per 
 | `granite4.2:3b-q4_K_M` | Mac M1 8 GB, Mac 8 GB, Latitude 7350 | `32768` |
 | `qwen3:4b-thinking-2507-q4_K_M` | Mac M1 8 GB, Mac 8 GB, Latitude 7350 | `16384` |
 | `granite4.2:8b-q4_K_M` | Mac 16-24 GB | `32768` |
-| `qwen3:30b-a3b-thinking-2507-q4_K_M` | Windows 32 GB | `16384` |
+| `qwen3:30b-a3b-thinking-2507-q4_K_M` | Windows 32 GB | `32768` |
 
 These are too small for OpenCode, which needs 64k [\[17\]](#ref-17); none of these models is a coding pick in those tiers.
 
@@ -688,6 +689,7 @@ These are too small for OpenCode, which needs 64k [\[17\]](#ref-17); none of the
     PARAMETER num_ctx 131072
 
     ollama create oc-qwen3.8-27b -f Modelfile
+    ollama run oc-qwen3.8-27b "Reply with OK"
     ollama ps        # CONTEXT should read 131072; PROCESSOR 100% GPU
 
 **Use the full tag from the tables in `FROM`.** On a Mac, a short tag such as `FROM qwen3.8:27b` resolves to the MLX build, and on Windows to the GGUF build; the full tag tells you which one you get ([tag choice](#config-tags)).
@@ -701,7 +703,7 @@ These are too small for OpenCode, which needs 64k [\[17\]](#ref-17); none of the
 
 **Flint (`flint-1.1` and `flint` tags) ships temperature 1, top_k 20 and top_p 0.95,** the values Recursive used for its scores [\[30\]](#ref-30)[\[14\]](#ref-14)[\[11\]](#ref-11). It needs only the `num_ctx` line. For Flint 1.0 Recursive suggests an output budget of at least 32,768 tokens for hard problems, reasoning included [\[11\]](#ref-11).
 
-**`qwen4:35b-a3b` ships temperature 1, top_p 0.95, top_k 20 and presence_penalty 0,** Qwen's thinking-mode values [\[30\]](#ref-30)[\[40\]](#ref-40). Ollama runs it at High reasoning effort unless a request asks for another level [\[21\]](#ref-21); AA's score is for Xhigh [\[7\]](#ref-7).
+**`qwen4:35b-a3b` ships temperature 1, top_p 0.95, top_k 20 and presence_penalty 0,** Qwen's thinking-mode values [\[30\]](#ref-30)[\[40\]](#ref-40). Ollama runs it at High reasoning effort unless a request asks for another level [\[21\]](#ref-21); GS5 uses AA's High row [\[7\]](#ref-7).
 
 **Ornith 1.0 tags (`ornith:9b-q4_K_M`, `ornith:35b-q4_K_M`) ship temperature 0.6, top_k 20 and top_p 0.95** [\[30\]](#ref-30), but the Terminal-Bench scores in the tables were run at temperature 1.0 and top_p 1.0 [\[6\]](#ref-6). To match them, add `PARAMETER temperature 1` and `PARAMETER top_p 1` to the Modelfile.
 
@@ -799,7 +801,7 @@ The value is in MB. It must be larger than the model and smaller than total RAM 
 
 ## Watched issues
 
-When one of these closes, the caution it affects can be dropped.
+A closed issue may still affect your installation until your Ollama release includes the fix.
 
 | Issue | Affects | Effect when closed |
 |:---|:---|:---|
@@ -826,13 +828,13 @@ When one of these closes, the caution it affects can be dropped.
 <li id="ref-4">Ollama v0.40.0 release notes, &ldquo;Models run on MLX on Apple Silicon by default&rdquo;: <a href="https://github.com/ollama/ollama/releases/tag/v0.40.0">https://github.com/ollama/ollama/releases/tag/v0.40.0</a></li>
 <li id="ref-5">Ollama blog, MLX performance: <a href="https://ollama.com/blog/mlx-performance">https://ollama.com/blog/mlx-performance</a></li>
 <li id="ref-6">Ornith Team, Ornith-1.5 announcement and benchmark tables: <a href="https://ornith.ai/ornith_1_5.html">https://ornith.ai/ornith_1_5.html</a></li>
-<li id="ref-7">Artificial Analysis leaderboard (per-eval scores (HLE, AA-LCR, HLE-Diamond, GDP.pdf, AA-Omniscience v1.1) and Terminal-Bench 2.1 and 4.1, read 2026-12-18; deprecated models&rsquo; scores from the same data on each deprecated model&rsquo;s own AA page, e.g. <a href="https://artificialanalysis.ai/models/qwen3-5-27b">https://artificialanalysis.ai/models/qwen3-5-27b</a>): <a href="https://artificialanalysis.ai/leaderboards/models">https://artificialanalysis.ai/leaderboards/models</a>; GDP.pdf v1.0 scores from the last Internet Archive capture of the leaderboard on Index v5.0.2 (2026-12-18 01:03 UTC), and for deprecated models from captures of their own pages: <a href="https://web.archive.org/web/20261218010324/https://artificialanalysis.ai/leaderboards/models">https://web.archive.org/web/20261218010324/https://artificialanalysis.ai/leaderboards/models</a></li>
+<li id="ref-7">Artificial Analysis leaderboard (per-eval scores (HLE, AA-LCR, HLE-Diamond, GDP.pdf, AA-Omniscience v1.1) and Terminal-Bench 2.1 and 4.1, read 2026-12-19; deprecated models&rsquo; scores from the same data on each deprecated model&rsquo;s own AA page, e.g. <a href="https://artificialanalysis.ai/models/qwen3-5-27b">https://artificialanalysis.ai/models/qwen3-5-27b</a>): <a href="https://artificialanalysis.ai/leaderboards/models">https://artificialanalysis.ai/leaderboards/models</a>; GDP.pdf v1.0 scores from the last Internet Archive capture of the leaderboard on Index v5.0.2 (2026-12-18 01:03 UTC), and for deprecated models from captures of their own pages: <a href="https://web.archive.org/web/20261218010324/https://artificialanalysis.ai/leaderboards/models">https://web.archive.org/web/20261218010324/https://artificialanalysis.ai/leaderboards/models</a></li>
 <li id="ref-8">NVIDIA, Nemotron 3.5 Bolt 74B-A9B 24GB GGUF model card (74B total, 9B active; Terminal-Bench 2.1 50.98 for the IQ2 build; OpenMDW 1.1): <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF">https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF</a></li>
 <li id="ref-9">Ollama library, nemotron-3.5-bolt (IQ2_XXS expert weights by quantization-aware distillation; &ldquo;Apple Silicon / Metal is not currently supported for 74B-A9B&rdquo;): <a href="https://ollama.com/library/nemotron-3.5-bolt">https://ollama.com/library/nemotron-3.5-bolt</a></li>
 <li id="ref-10">Artificial Analysis, Nemotron 3.5 Bolt 74B-A9B model page (weights source: the BF16 release): <a href="https://artificialanalysis.ai/models/nemotron-3-5-bolt-74b-a9b">https://artificialanalysis.ai/models/nemotron-3-5-bolt-74b-a9b</a></li>
 <li id="ref-11">Recursive, Flint model card (39.8B total, ~2.5B active; Terminal-Bench 2.1 54.9 BF16 and 53.7 NVFP4 in the evaluation chart; sampling settings; Apache 2.0): <a href="https://huggingface.co/RecursiveSI/flint">https://huggingface.co/RecursiveSI/flint</a></li>
 <li id="ref-12">Thinking Machines, Inkling 2 Mini model card (26.4B total, 3.4B active, 5.4B effective active with three passes through the looped layers; known limitations; Terminal-Bench 2.1 run in pi; Apache 2.0): <a href="https://thinkingmachines.ai/model-card/inkling-2-mini/">https://thinkingmachines.ai/model-card/inkling-2-mini/</a></li>
-<li id="ref-13">LMArena text leaderboard with style control, overall category, published 2026-12-15 (dataset config <code>text_style_control</code>, split <code>latest</code>; ratings with lower and upper bounds): <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset">https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset</a>; leaderboard: <a href="https://lmarena.ai/leaderboard/text">https://lmarena.ai/leaderboard/text</a></li>
+<li id="ref-13">LMArena text leaderboard with style control, overall category, published 2026-12-18 (dataset config <code>text_style_control</code>, split <code>latest</code>; ratings with lower and upper bounds; for duplicate names use the row with the most votes): <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset">https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset</a>; leaderboard: <a href="https://lmarena.ai/leaderboard/text">https://lmarena.ai/leaderboard/text</a></li>
 <li id="ref-14">Recursive, Flint 1.1 model card (39.8B total, ~2.5B active; Terminal-Bench 2.1 64.5 with Terminus 2, BF16, mean pass@1 over 5 attempts; NVFP4 simulated in BF16 costs 1.2 points of solve rate across six agents; temperature 1.0, top-p 0.95, top-k 20; Apache 2.0): <a href="https://huggingface.co/RecursiveSI/flint-v1.1">https://huggingface.co/RecursiveSI/flint-v1.1</a></li>
 <li id="ref-15">IST Austria DASLab, Qwen4-35B-A3B GSQ-RCO GGUF model card (results table: full BF16 model and each build on AIME25, GPQA-Diamond, LiveCodeBench v6, Terminal-Bench 2.1 with Terminus-2 and DeepSWE 1.1, one seed for the agentic benchmarks, all at reasoning effort xhigh; n-gram table kept off the GPU in llama.cpp): <a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF">https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF</a></li>
 <li id="ref-16">Ollama docs, Context length: <a href="https://docs.ollama.com/context-length">https://docs.ollama.com/context-length</a></li>
@@ -914,20 +916,20 @@ When one of these closes, the caution it affects can be dropped.
 </ol>
 
 <!-- STATE (read by the update process; not shown on the page)
-refreshed: 2026-12-18
+refreshed: 2026-12-19
 [source versions]
-library_checked: 2026-12-18 16:20 UTC
+library_checked: 2026-12-19 04:15 UTC
 opencode_stable: v2.6.4
 ollama_stable: v0.40.24
 aa_index_version: 5.1
 aa_coding_column: terminalBench21
-aa_coding_note: terminalBench21 fixed (user decision 2026-11-27): Index v5.1 uses terminalBench41, but most candidates score 0 on it; only qwen3.8-flash-next (24.2) and qwen4:35b-a3b (21.2) reach 20 (re-ask at 5); AA runs no TB 2.1 on models released since 2026-11-10, so new models need a vendor Terminus 2 score
+aa_coding_note: terminalBench21 fixed (user decision 2026-11-27): Index v5.1 uses terminalBench41; only qwen3.8-flash-next (24.2) reaches 20 at the selected effort (re-ask at 5); qwen4:35b-a3b scores 11.1 at High.
 aa_data: leaderboard initialModels (current models; scores nested in a scores object with kebab-case eval slugs since 2026-10-26, mapped in SCORE_SLUGS) plus, since 2026-11-19, each deprecated release's own model page (its initialModels rows whose release.slug matches; release list from artificialanalysis.ai/models/releases). Model pages' models array no longer carries scores. gdp-pdf and terminalbench-4-1 slugs mapped since 2026-11-27. Paid models released since 2026-11-10 (GPT-6.2 Astra/Sol, Gemini 4 Neon/Hydrogen) have no HLE, AA-LCR or TB 2.1, so they can be Equivalent paid models only in GS5 tables
 aa_general_score: GS = hle 10, lcr 5 (both required; legacy columns after Index v5.0; AA runs neither on models released since 2026-11-10). GS5 = hleDiamond 10, gdpPdfAllPass 5 (AA v5.0.2 weights; both required; none when hleDiamond <= 6.0); a tier's General table uses GS5 when >= 5 eligible models have one, else GS; tolerance 1 point for GS5 (user decision 2026-11-27; docs/research/benchmark-selection-2026-11-27.md). Omniscience penalty dropped 2026-11-02 and rejected again 2026-11-27 (15 of 19 candidates below the refuse-all 33.3); CritPt dropped 2026-11-04 (27 of 50 candidates score 0); user decisions
 vendor_tb_rule: vendor Terminal-Bench 2.1 counts only with the Terminus 2 harness (tb_harness in candidates.json; user decision 2026-11-04); ornith-1.5:122b (Claude Code) and nemotron-3.5-bolt:74b (harness unstated) dropped from coding
 lmarena_column: General tables show LMArena text style-control rating (overall), not part of GS (user decision 2026-11-04); ratings from publish date in lmarena_publish_date
 benchmarks_research: docs/research/benchmarks.md (2026-11-04)
-lmarena_publish_date: 2026-12-15
+lmarena_publish_date: 2026-12-18
 macbook_pro_newest: MacBook Pro (14-inch PROLED XDR, M5 Pro or M5 Max)
 macbook_pro_list: MacBook Pro (14-inch PROLED XDR, M5 Pro or M5 Max); MacBook Pro (14-inch, M5 Pro or M5 Max); MacBook Pro (14-inch, M6); MacBook Pro (16-inch PROLED XDR, M5 Pro or M5 Max); MacBook Pro (16-inch, M5 Pro or M5 Max); MacBook Pro (14-inch, M5); MacBook Pro (14-inch, M4 Pro or M4 Max, 2024); MacBook Pro (14-inch, M4, 2024); MacBook Pro (16-inch, 2024); MacBook Pro (14-inch, 2023); MacBook Pro (14-inch, M3 Pro or M3 Max, Nov 2023); MacBook Pro (14-inch, M3, Nov 2023); MacBook Pro (16-inch, 2023); MacBook Pro (16-inch, Nov 2023); MacBook Pro (13-inch, M2, 2022); MacBook Pro (14-inch, 2021); MacBook Pro (16-inch, 2021); MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports); MacBook Pro (13-inch, 2020, Two Thunderbolt 3 ports); MacBook Pro (13-inch, M1, 2020); MacBook Pro (13-inch, 2019, Four Thunderbolt 3 ports); MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports); MacBook Pro (15-inch, 2019); MacBook Pro (16-inch, 2019); MacBook Pro (13-inch, 2018, Four Thunderbolt 3 Ports); MacBook Pro (15-inch, 2018); MacBook Pro (13-inch, 2017, Four Thunderbolt 3 Ports); MacBook Pro (13-inch, 2017, Two Thunderbolt 3 ports); MacBook Pro (15-inch, 2017); MacBook Pro (13-inch, 2016, Four Thunderbolt 3 Ports); MacBook Pro (13-inch, 2016, Two Thunderbolt 3 ports); MacBook Pro (15-inch, 2016); MacBook Pro (Retina, 13-inch, Early 2015); MacBook Pro (Retina, 15-inch, Mid 2015); MacBook Pro (Retina, 13-inch, Mid 2014); MacBook Pro (Retina, 15-inch, Mid 2014); MacBook Pro (Retina, 13-inch, Early 2013); MacBook Pro (Retina, 13-inch, Late 2013); MacBook Pro (Retina, 15-inch, Early 2013); MacBook Pro (Retina, 15-inch, Late 2013); MacBook Pro (13-inch, Mid 2012); MacBook Pro (15-inch, Mid 2012); MacBook Pro (Mid 2012); MacBook Pro (Retina, 13-inch, Late 2012); MacBook Pro (Retina, Mid 2012); MacBook Pro (13-inch, Early 2011); MacBook Pro (13-inch, Late 2011); MacBook Pro (15-inch, Early 2011); MacBook Pro (15-inch, Late 2011); MacBook Pro (17-inch, Early 2011); MacBook Pro (17-inch, Late 2011); MacBook Pro (13-inch, Mid 2010); MacBook Pro (15-inch, Mid 2010); MacBook Pro (17-inch, Mid 2010); MacBook Pro (13-inch, Mid 2009); MacBook Pro (15-inch, 2.53GHz, Mid 2009); MacBook Pro (15-inch, Mid 2009); MacBook Pro (17-inch, Early 2009); MacBook Pro (17-inch, Mid 2009); MacBook Pro (15-inch Early 2008); MacBook Pro (15-inch, Late 2008); MacBook Pro (17-inch, Early 2008); MacBook Pro (17-inch, Late 2008); MacBook Pro (15-inch,  2.4 2.2GHz); MacBook Pro (15-inch, Late 2007); MacBook Pro (15-inch, Mid 2007); MacBook Pro (17-inch, 2.4GHZ); MacBook Pro (17-inch, Late 2007); MacBook Pro (17-inch, Mid 2007); MacBook Pro (15-inch Core 2 Duo); MacBook Pro (15-inch Glossy); MacBook Pro (17-inch Core 2 Duo); MacBook Pro (17-inch); MacBook Pro (original)
 dell_next_gen_found: Dell Pro Precision 5 Series 16 PW516261 (added to Windows 32 GB tier 2026-10-15 at user request; link to MC16260 unconfirmed). 2026-11-02: probes pa14270, mc16260, mb16260, pw716261, pw516262 invalid; Dell Pro Precision 7 16 PW716260 exists but tops out at RTX PRO 3000 12 GB, so not an MB16250 successor (not added); Dell Pro Precision 5 16S PW516260 exists, integrated graphics only (not added). 2026-11-10: user says Dell specs don't change; Dell checks dropped (probes mc16260, mb16260, pw516262, pw716261, pa14270 still invalid)
@@ -944,11 +946,12 @@ homebrew_watch: also re-check github.com/Homebrew/homebrew-core/issues/329058 (H
 third_party_rules: (user decisions 2026-12-10/11) third-party Terminus 2 TB 2.1 counts, flagged (third-party) (tb_source; qwen4 61.8 from ISTA-DASLab); experimental third-party builds table per tier (candidates.json variants, variants_note, SKILL.md); host-backed n-gram tables left out of fit and speed (MLX load check fixed in 0.40.22)
 stack_0.40.22: released fixes for #20216 (PR 20261), #20173 and #19900 (PR 20280), #20177 load check (PR 19667), #19268 MLX stop (PR 20051); cautions removed, load_check_full dropped. #20177 and #19268 stay open on GitHub (PRs don't reference them; a 32 GB M6 'same problem' comment on #20177 came 13 h after the 0.40.22 tag, version not stated): re-check next Refresh
 refresh_2026-12-14: forced Refresh (Change check NO CHANGES after fixing aa.py for the releases page's isDeprecated/modelCount fields). No new library models, stack, AA, LMArena or fleet changes. Added the 15 Unsloth Qwen4 builds the 2026-12-11 Refresh hadn't recorded (all 21 rows of the guide's table now in variants). New unconfirmed reports: #20402 (qwen4 MLX, concurrent requests garble context; caution shown), #20440 #20445 (thinking split, not shown), #20451 #20462 (tool-call, tracked in tool_call_note, not shown). #20177: fischer-jan (2026-12-14) agrees PR 19667 in 0.40.22 is the fix and will close once confirmed on stock 0.40.22
-aa_gdp_pdf: GS5 uses GDP.pdf v1.0 pinned in aa_gdp_pdf_v1_0.json (Wayback capture 20261218010324 of the leaderboard, last on Index v5.0.2, plus deprecated release pages) because Index v5.1 replaced it with GDP.pdf v1.1 (not comparable) and AA re-ran v1.1 on only 4 candidates (Inkling 2 Mini, Qwen4 Xhigh, Nemotron 3.5 Super VL, North Mini Code); move to v1.1 when it covers most GS5 candidates (user decision 2026-12-18; check_changes.py reports coverage)
+aa_gdp_pdf: GDP.pdf v1.0 pinned in aa_gdp_pdf_v1_0.json (Wayback capture 20261218010324 plus deprecated releases); v1.1 coverage is measured at each model's selected effort. Review migration with the user once a majority of GS5 rows are covered.
 refresh_2026-12-18: Ollama 0.40.23 (PR 20513 max_completion_tokens honored incl. reasoning; OpenCode 2.6.x sends limit.output as max_completion_tokens, fallback 32000) and 0.40.24 (PR 20597 closes #14986; molmoweb2 tools/thinking stripped); OpenCode 2.6.0-2.6.4 no Ollama provider changes; config example limit.output 16384 -> 32768 (user decision 2026-12-18). New library: nemotron-3.5-bolt:e2b (no AA/HLE/TB), molmoweb2 (no tools), decision models clef-2 nemotron-3.5-decision d3.1-nano, embeddinggemma-biomed. ISTA Qwen4 K builds and IQ2_S/Q2_K_XL/IQ3_XXS left out (no ollama.com upload, n-gram file must be renamed; user decision 2026-12-18). New unconfirmed reports: #20594 (qwen4 MLX panic on long prefill, caution shown with #20175), #20608 #20578 #20580 #20598 #20531 (tool-call/renderer, tracked in tool_call_note, not shown)
 watched_note: open_watched_issues includes unverified tool-call reports tracked for confirmation only (not shown in the report; see candidates.json tool_call_note)
 fleet_sha256: 3204c373cf09e4896f6290db09d8ac30a3ac95797f3ed910db649f1a7d860088
-candidates_sha256: 6f3387c1532008a09c78423a0bfd32be0551dc0f4c89cb457feb472583e7fd96
+candidates_sha256: 1e48a20930f4d5a5bc7d878f3e6c6d0a1d87643f8eaab276a3bb57cb988ce513
+gdp_v10_sha256: 78a9b6ec115b669db426631f06d1ea62f667786b9b188ff2347f9ca0e3810c3a
 [picks]
 Mac M1 8 GB | general | 1 | qwen3:4b-thinking-2507-q4_K_M | GS 16.6
 Mac M1 8 GB | general | 2 | granite4.2:3b-q4_K_M | GS 12.5
@@ -977,8 +980,8 @@ Mac 16-24 GB | coding | 3 | qwen3.5:9b-q4_K_M | TB 29.2
 Mac 16-24 GB | coding | 4 | qwen3.5:4b-q4_K_M | TB 25.8
 Mac 16-24 GB | coding | 5 | gemma4:12b-nvfp4 | TB 27.3
 Mac 32-36 GB | general | 1 | qwen3.5:27b-int4 | GS 41.8
-Mac 32-36 GB | general | 2 | qwen3.6:27b-q4_K_M | GS 41.2
-Mac 32-36 GB | general | 3 | muse-glimmer:30b-nvfp4 | GS 42.4
+Mac 32-36 GB | general | 2 | muse-glimmer:30b-nvfp4 | GS 42.4
+Mac 32-36 GB | general | 3 | qwen3.6:27b-q4_K_M | GS 41.2
 Mac 32-36 GB | general | 4 | gemma4:26b-nvfp4 | GS 34.8
 Mac 32-36 GB | general | 5 | qwen3.5:9b-q4_K_M | GS 33.3
 Mac 32-36 GB | coding | 1 | ornith-1.5:35b | TB 67.8 vendor
@@ -987,7 +990,7 @@ Mac 32-36 GB | coding | 3 | ornith:35b-q4_K_M | TB 64.2 vendor
 Mac 32-36 GB | coding | 4 | qwen3.8:27b-nvfp4 | TB 65.2
 Mac 32-36 GB | coding | 5 | qwen4:35b-a3b-q4_K_M | TB 61.8 third-party
 Mac 48-96 GB | general | 1 | inkling-2-mini:26b-a5b-nvfp4 | GS5 15.7
-Mac 48-96 GB | general | 2 | qwen4:35b-a3b-nvfp4 | GS5 12.6
+Mac 48-96 GB | general | 2 | qwen4:35b-a3b-nvfp4 | GS5 11.0
 Mac 48-96 GB | general | 3 | muse-glimmer:30b-nvfp4 | GS5 9.4
 Mac 48-96 GB | general | 4 | qwen3.8:27b-nvfp4 | GS5 8.7
 Mac 48-96 GB | general | 5 | qwen3.6:35b-a3b-nvfp4 | GS5 6.8
@@ -998,7 +1001,7 @@ Mac 48-96 GB | coding | 4 | qwen3.8:27b-nvfp4 | TB 65.2
 Mac 48-96 GB | coding | 5 | qwen4:35b-a3b-nvfp4 | TB 61.8 third-party
 Mac 128 GB | general | 1 | qwen3.8-flash-next:125b-a6b-nvfp4 | GS5 16.1
 Mac 128 GB | general | 2 | inkling-2-mini:26b-a5b-nvfp4 | GS5 15.7
-Mac 128 GB | general | 3 | qwen4:35b-a3b-nvfp4 | GS5 12.6
+Mac 128 GB | general | 3 | qwen4:35b-a3b-nvfp4 | GS5 11.0
 Mac 128 GB | general | 4 | nemotron-3.5-super:120b-a12b-nvfp4 | GS5 8.5
 Mac 128 GB | general | 5 | muse-glimmer:30b-nvfp4 | GS5 9.4
 Mac 128 GB | coding | 1 | qwen3.8-flash-next:125b-a6b-nvfp4 | TB 86.1
@@ -1031,13 +1034,13 @@ Pro Max 16 Plus, 8-16 GB GPU | coding | 3 | ornith:35b-q4_K_M | TB 64.2 vendor
 Pro Max 16 Plus, 8-16 GB GPU | coding | 4 | qwen4:35b-a3b-q4_K_M | TB 61.8 third-party
 Pro Max 16 Plus, 8-16 GB GPU | coding | 5 | flint:40b-a2b-gguf-nvfp4 | TB 53.7 vendor
 Pro Max 16 Plus, 24 GB GPU | general | 1 | inkling-2-mini:26b-a5b-iq4_NL | GS5 15.7
-Pro Max 16 Plus, 24 GB GPU | general | 2 | qwen4:35b-a3b-q4_K_M | GS5 12.6
-Pro Max 16 Plus, 24 GB GPU | general | 3 | muse-glimmer:30b-q4_K_M | GS5 9.4
-Pro Max 16 Plus, 24 GB GPU | general | 4 | qwen3.8:27b-q4_K_M | GS5 8.7
+Pro Max 16 Plus, 24 GB GPU | general | 2 | qwen4:35b-a3b-q4_K_M | GS5 11.0
+Pro Max 16 Plus, 24 GB GPU | general | 3 | qwen3.8:27b-q4_K_M | GS5 8.7
+Pro Max 16 Plus, 24 GB GPU | general | 4 | muse-glimmer:30b-q4_K_M | GS5 9.4
 Pro Max 16 Plus, 24 GB GPU | general | 5 | qwen3.6:35b-a3b-q4_K_M | GS5 6.8
 Pro Max 16 Plus, 24 GB GPU | coding | 1 | ornith-1.5:35b | TB 67.8 vendor
-Pro Max 16 Plus, 24 GB GPU | coding | 2 | ornith:35b-q4_K_M | TB 64.2 vendor
-Pro Max 16 Plus, 24 GB GPU | coding | 3 | flint-1.1:40b-a2b-q4_K_M | TB 64.5 vendor
+Pro Max 16 Plus, 24 GB GPU | coding | 2 | flint-1.1:40b-a2b-q4_K_M | TB 64.5 vendor
+Pro Max 16 Plus, 24 GB GPU | coding | 3 | ornith:35b-q4_K_M | TB 64.2 vendor
 Pro Max 16 Plus, 24 GB GPU | coding | 4 | qwen3.8:27b-q4_K_M | TB 65.2
 Pro Max 16 Plus, 24 GB GPU | coding | 5 | qwen4:35b-a3b-q4_K_M | TB 61.8 third-party
 END STATE -->
