@@ -1,5 +1,5 @@
 {
-  "source_date": "2026-12-19",
+  "source_date": "2026-12-20",
   "models": [
     {
       "name": "qwen3.5:0.8b",
@@ -551,6 +551,105 @@
         "32768": 517996544,
         "65536": 954204160,
         "131072": 1826619392
+      }
+    },
+    {
+      "name": "muse-glimmer-1.5:30b",
+      "total": 29.6,
+      "active": null,
+      "gs": null,
+      "gs5": null,
+      "tb": null,
+      "flag": false,
+      "tags": {
+        "muse-glimmer-1.5:30b-q4_K": {
+          "format": "gguf",
+          "weight_bytes": 19234564456
+        },
+        "muse-glimmer-1.5:30b-nvfp4": {
+          "format": "mlx",
+          "weight_bytes": 19300096979
+        }
+      },
+      "tag_tb": {},
+      "score_source": "AA (2026-12-20): no GS, pinned GDP.pdf v1.0 or TB 2.1; TB 4.1 only for coding",
+      "aa_name": "Muse Glimmer 1.5 (Xhigh)",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "library": "https://ollama.com/library/muse-glimmer-1.5",
+      "kv_bytes": {
+        "4096": 136314880,
+        "8192": 190840832,
+        "16384": 299892736,
+        "32768": 517996544,
+        "65536": 954204160,
+        "131072": 1826619392
+      }
+    },
+    {
+      "name": "mistral-5-nano",
+      "total": 95.2,
+      "active": 6.7,
+      "gs": null,
+      "gs5": 24.3,
+      "tb": null,
+      "flag": false,
+      "tags": {
+        "mistral-5-nano:95b-a7b-q4_K_M": {
+          "format": "gguf",
+          "weight_bytes": 53016193764
+        },
+        "mistral-5-nano:95b-a7b-nvfp4": {
+          "format": "mlx",
+          "weight_bytes": 53809117513
+        }
+      },
+      "tag_tb": {},
+      "score_source": "AA (2026-12-20)",
+      "aa_name": "Mistral 5 Nano (Max)",
+      "license": "Mistral 5 Ecosystem Open-Weight License",
+      "source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "library": "https://ollama.com/library/mistral-5-nano",
+      "kv_bytes": {
+        "4096": 37748736,
+        "8192": 75497472,
+        "16384": 150994944,
+        "32768": 301989888,
+        "65536": 603979776,
+        "131072": 1207959552
+      }
+    },
+    {
+      "name": "mistral-5-flash",
+      "total": 422.1,
+      "active": 24.1,
+      "gs": null,
+      "gs5": 30.8,
+      "tb": null,
+      "flag": false,
+      "tags": {
+        "mistral-5-flash:422b-a24b-q4_K_M": {
+          "format": "gguf",
+          "weight_bytes": 232270786602
+        },
+        "mistral-5-flash:422b-a24b-nvfp4": {
+          "format": "mlx",
+          "weight_bytes": 233823023202
+        }
+      },
+      "tag_tb": {},
+      "score_source": "AA (2026-12-20)",
+      "aa_name": "Mistral 5 Flash (Max)",
+      "license": "Mistral 5 Ecosystem Open-Weight License",
+      "source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "library": "https://ollama.com/library/mistral-5-flash",
+      "kv_bytes": {
+        "4096": 54525952,
+        "8192": 109051904,
+        "16384": 218103808,
+        "32768": 436207616,
+        "65536": 872415232,
+        "131072": 1744830464
       }
     },
     {
@@ -2846,6 +2945,147 @@
       "quant": "Unsloth UD-Q4_K_XL conversion of Google's QAT release",
       "results": "Mean KL divergence 0.098, top-1 agreement 85.6% against Google's BF16 QAT checkpoint (named in Unsloth's text, not its table)",
       "provenance": "Unsloth's own file"
+    },
+    {
+      "name": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF:UD-IQ2_XXS",
+      "base": "mistral-5-nano",
+      "quantizer": "Unsloth",
+      "total": 95.2,
+      "active": 6.7,
+      "parser": "nemochonk",
+      "renderer": "nemochonk",
+      "repo": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+      "files": [
+        "NemoChonk-Nano-95B-A7B-Preview-UD-IQ2_XXS.gguf"
+      ],
+      "split": false,
+      "stat_kind": "similarity",
+      "card": "https://unsloth.ai/docs/models/mistral-5-nemochonk#gguf-kld-benchmarks",
+      "install": "download + Modelfile",
+      "tags": {
+        "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF:UD-IQ2_XXS": {
+          "format": "gguf",
+          "weight_bytes": 26760020512
+        }
+      },
+      "top1": 81.84,
+      "kld": 0.2286,
+      "quant": "Unsloth UD-IQ2_XXS",
+      "results": "Mean KL divergence 0.2286, top-1 agreement 81.84% against Unsloth's lossless `UD-Q8_K_XL` reference (MXFP4 experts, BF16 elsewhere)",
+      "provenance": "Unsloth's own files"
+    },
+    {
+      "name": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF:UD-Q2_K_XL",
+      "base": "mistral-5-nano",
+      "quantizer": "Unsloth",
+      "total": 95.2,
+      "active": 6.7,
+      "parser": "nemochonk",
+      "renderer": "nemochonk",
+      "repo": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+      "files": [
+        "NemoChonk-Nano-95B-A7B-Preview-UD-Q2_K_XL.gguf"
+      ],
+      "split": false,
+      "stat_kind": "similarity",
+      "card": "https://unsloth.ai/docs/models/mistral-5-nemochonk#gguf-kld-benchmarks",
+      "install": "download + Modelfile",
+      "tags": {
+        "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF:UD-Q2_K_XL": {
+          "format": "gguf",
+          "weight_bytes": 38325811744
+        }
+      },
+      "top1": 91.27,
+      "kld": 0.0512,
+      "quant": "Unsloth UD-Q2_K_XL",
+      "results": "Mean KL divergence 0.0512, top-1 agreement 91.27% against Unsloth's lossless `UD-Q8_K_XL` reference (MXFP4 experts, BF16 elsewhere)",
+      "provenance": "Unsloth's own files"
+    },
+    {
+      "name": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF:UD-IQ3_XXS",
+      "base": "mistral-5-nano",
+      "quantizer": "Unsloth",
+      "total": 95.2,
+      "active": 6.7,
+      "parser": "nemochonk",
+      "renderer": "nemochonk",
+      "repo": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+      "files": [
+        "NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf"
+      ],
+      "split": false,
+      "stat_kind": "similarity",
+      "card": "https://unsloth.ai/docs/models/mistral-5-nemochonk#gguf-kld-benchmarks",
+      "install": "download + Modelfile",
+      "tags": {
+        "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF:UD-IQ3_XXS": {
+          "format": "gguf",
+          "weight_bytes": 41400149536
+        }
+      },
+      "top1": 92.19,
+      "kld": 0.0418,
+      "quant": "Unsloth UD-IQ3_XXS",
+      "results": "Mean KL divergence 0.0418, top-1 agreement 92.19% against Unsloth's lossless `UD-Q8_K_XL` reference (MXFP4 experts, BF16 elsewhere)",
+      "provenance": "Unsloth's own files"
+    },
+    {
+      "name": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF:UD-Q3_K_XL",
+      "base": "mistral-5-nano",
+      "quantizer": "Unsloth",
+      "total": 95.2,
+      "active": 6.7,
+      "parser": "nemochonk",
+      "renderer": "nemochonk",
+      "repo": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+      "files": [
+        "NemoChonk-Nano-95B-A7B-Preview-UD-Q3_K_XL.gguf"
+      ],
+      "split": false,
+      "stat_kind": "similarity",
+      "card": "https://unsloth.ai/docs/models/mistral-5-nemochonk#gguf-kld-benchmarks",
+      "install": "download + Modelfile",
+      "tags": {
+        "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF:UD-Q3_K_XL": {
+          "format": "gguf",
+          "weight_bytes": 49906151968
+        }
+      },
+      "top1": 96.28,
+      "kld": 0.0081,
+      "quant": "Unsloth UD-Q3_K_XL",
+      "results": "Mean KL divergence 0.0081, top-1 agreement 96.28% against Unsloth's lossless `UD-Q8_K_XL` reference (MXFP4 experts, BF16 elsewhere)",
+      "provenance": "Unsloth's own files"
+    },
+    {
+      "name": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF:UD-Q4_K_XL",
+      "base": "mistral-5-nano",
+      "quantizer": "Unsloth",
+      "total": 95.2,
+      "active": 6.7,
+      "parser": "nemochonk",
+      "renderer": "nemochonk",
+      "repo": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+      "files": [
+        "UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf",
+        "UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00002-of-00002.gguf"
+      ],
+      "split": true,
+      "stat_kind": "similarity",
+      "card": "https://unsloth.ai/docs/models/mistral-5-nemochonk#gguf-kld-benchmarks",
+      "install": "download + Modelfile",
+      "tags": {
+        "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF:UD-Q4_K_XL": {
+          "format": "gguf",
+          "weight_bytes": 53382844864
+        }
+      },
+      "top1": 98.28,
+      "kld": 0.0016,
+      "quant": "Unsloth UD-Q4_K_XL",
+      "results": "Mean KL divergence 0.0016, top-1 agreement 98.28% against Unsloth's lossless `UD-Q8_K_XL` reference (MXFP4 experts, BF16 elsewhere)",
+      "provenance": "Unsloth's own files"
     }
   ],
   "variants_note": "Third-party quantized builds, experimental table per tier (user decisions 2026-12-10, 2026-12-11; current rules in SKILL.md 'Third-party quantized builds'): builds of picked models from the quantizers' own repos (IST Austria DASLab, Unsloth); qualify with a table of task results on the build vs a re-measured full model (run/sample counts), or KL divergence/top-1 vs a full-precision reference named in the table or its surrounding text; task before similarity; at most 2 per base model, 5 per tier; adjusted score from TB 2.1 Terminus 2 (tb_build/tb_full). Install: exact ollama.com re-upload (or for fabricaai/qwen4-gsq a merged file with matching tensors) as shortcut, else download + Modelfile (FROM wildcard for split GGUFs, library RENDERER/PARSER and PARAMETERs). Left out 2026-12-11: Unsloth Flash-Next (table names no reference), Qwen3.5 35B-A3B (table covers pre-Mar-5 files), Qwen3.8 27B and Flint 1.1 (charts only); IST Austria Qwen3.8-27B (no run counts; incu6us, sparksammy exact uploads); logicbeat (rewritten), aiconjured (converted), fabricaai/qwen4-unsloth:ud-iq3_s-q8 (unmeasured table precision); Left out 2026-12-14: SmallLLM/Qwen3.5-4B-UD-Q4_K_XL, SmallLLM/Qwen3.5-4B-Q4_K_M, SmallLLM/Qwen3.5-9B-UD-Q4_K_XL (exact Unsloth files, but no qualifying Unsloth table for Qwen3.5 4B/9B); SmallLLM -Non_Thinking (metadata edited); smtek/Qwen4-35B-A3B (Unsloth UD-IQ4_XS part 1 from before the 2026-12-07 MTP update, so not the current file; ships its own sampling, temperature 0.6, top_p 0.8, presence_penalty 1.5); fabricaai/swift-qwen4-gsq (UkisAI fine-tune); fabricaai/qwen4-quasar (QUASAR-QAT, not a tracked quantizer); rudiball/qwen4-256k/-512k and flint-1.1-128k (re-tags, no quantizer match). hf.co pulls (template/stop settings injected, no split GGUFs: #17636, #17743, #20074). Left out 2026-12-18 (the user's call): IST Austria Qwen4 IQ2_S, Q2_K_XL, IQ3_XXS and K builds Q3_K_XXS, Q3_K, Q3_K_XL, Q4_K_S (card 2026-12-16; K builds 96.9-100.6% of a 4-benchmark average, no TB 2.1): no ollama.com upload, and the split layout needs the shared ngram/ file renamed to -00002-of-00002, which the install rule (original names + wildcard) doesn't cover. pierreprudh/qwen4-35b-a3b-mtp:q4_k_m (single file, no LFS sha match to Unsloth or ISTA)."
