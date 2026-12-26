@@ -1,6 +1,6 @@
 # Local Models Report
 
-**Updated:** 2026-12-25 · **Stack:** OpenCode 2.6.7 [\[1\]](#ref-1) + Ollama 0.40.26 [\[2\]](#ref-2)
+**Updated:** 2026-12-26 · **Stack:** OpenCode 2.6.7 [\[1\]](#ref-1) + Ollama 0.40.26 [\[2\]](#ref-2)
 
 <nav class="toc">
 <strong>Contents</strong>
@@ -31,6 +31,7 @@
 <li><a href="#config-tags">4. Tag choice</a></li>
 <li><a href="#config-opencode">5. OpenCode 2.x</a></li>
 </ul></li>
+<li><a href="#neutrino-2">Neutrino-2 (unranked)</a></li>
 <li><a href="#watched-issues">Watched issues</a></li>
 <li><a href="#sources">Sources</a></li>
 </ul>
@@ -42,7 +43,7 @@
 - **For coding, `ornith-1.5:35b` ranks \#1 on Macs with 32-96 GB and on the Pro Max 16 Plus, on its vendor's own score only** (TB 67.8) [\[6\]](#ref-6). Treat Ornith's scores as rough: on models AA also tests, Ornith's own Terminal-Bench numbers can differ from AA's, e.g. 52.5 for Qwen 3.6 35B-A3B against AA's 44.9 [\[6\]](#ref-6)[\[7\]](#ref-7). On Mac 128 GB, `qwen3.8-flash-next:125b-a6b-nvfp4` leads coding (TB 86.1).
 - **Mistral 5 Nano leads General use on Mac 128 GB and both Pro Max 16 Plus tiers** (GS5 24.3). AA tested Max reasoning effort; Ollama defaults to High [\[7\]](#ref-7)[\[8\]](#ref-8). **Check the license before deployment:** Mistral requires a separate commercial license if you or an affiliate operate a Model as a Service business or combined revenue exceeds US$1 billion in any consecutive 12 months. Temporary internal testing and evaluation without third-party access are exempt [\[9\]](#ref-9).
 - **Four tiers rank General use on GS5, the rest on GS.** AA hasn't scored models released since 2026-11-10 on HLE or AA-LCR, the two evals behind GS [\[7\]](#ref-7), so GS can't rank them. GS5 requires both HLE-Diamond and GDP.pdf v1.0. A model with only GDP.pdf v1.1 lacks a GS5. Four tiers have at least 5 eligible models with a GS5: Mac 48-96 GB, Mac 128 GB and both Pro Max 16 Plus tiers ([how to read this](#how-to-read-this)). GS and GS5 use different scales, so don't compare them across tables.
-- **Inkling 2 Mini is General \#1 on Mac 48-96 GB, \#2 on both Pro Max 16 Plus tiers and \#3 on Mac 128 GB** (GS5 15.7). It's Thinking Machines' 26B MoE that runs 12 of its 24 layers three times per token [\[10\]](#ref-10). Its LMArena rating (1369 ±7) is below the ratings of Muse Glimmer and Qwen3.8 27B [\[11\]](#ref-11), so for writing and chat the evidence is mixed.
+- **Inkling 2 Mini is General \#1 on Mac 48-96 GB, \#2 on both Pro Max 16 Plus tiers and \#3 on Mac 128 GB** (GS5 15.7). It's Thinking Machines' 26B MoE that runs 12 of its 24 layers three times per token [\[10\]](#ref-10). Its LMArena rating (1368 ±7) is below the ratings of Muse Glimmer and Qwen3.8 27B [\[11\]](#ref-11), so for writing and chat the evidence is mixed.
 - **Two MoE models rank high in the larger tiers.** Recursive's `flint-1.1` is coding \#2 on Macs with 32-96 GB and on both Pro Max 16 Plus tiers, and \#3 on Mac 128 GB, on its vendor's score (TB 64.5, Terminus 2) [\[12\]](#ref-12). Alibaba's `qwen4:35b-a3b` is General \#2 on Mac 48-96 GB, \#3 on both Pro Max 16 Plus tiers and \#4 on Mac 128 GB (GS5 11.0 at High effort) [\[7\]](#ref-7), and a coding pick (\#4-5) on Macs with 32-96 GB and both Pro Max 16 Plus tiers on a third-party score (TB 61.8 at Xhigh) [\[13\]](#ref-13).
 - **Most tiers also list up to 5 third-party quantized builds, as an experiment.** These are other quantizers' builds of models picked in this report, from IST Austria's DASLab and Unsloth, with the quantizer's own published measurements for each build. They're listed beside the two main tables, not ranked against the picks ([how to read this](#how-to-read-this), [install](#config-tags)).
 - **Coding picks count the memory for 64k of context, OpenCode's minimum.** On Macs up to 36 GB they assume you raise macOS's GPU memory limit to about 80% of RAM ([section 3](#config-gpu-limit)). With that, the Ornith 35B MoE models fit the 32-36 GB coding table. A few General picks on small machines need a context below 64k ([section 2](#config-context)).
@@ -251,7 +252,7 @@ No pick.
 | \# | Model | Score | Est. tok/s | Equivalent paid model | LMArena |
 |:---|:---|:---|:---|:---|:---|
 | 1 | `qwen3.5:27b-int4` | GS 41.8 | 4-17 | Claude Haiku 5.5 (Low) | 1409 ±4 |
-| 2 | `muse-glimmer:30b-nvfp4` | GS 42.4 | 4-16 | Claude Haiku 5.5 (Low) | 1426 ±10 |
+| 2 | `muse-glimmer:30b-nvfp4` | GS 42.4 | 4-16 | Claude Haiku 5.5 (Low) | 1425 ±10 |
 | 3 | `qwen3.6:27b-q4_K_M` | GS 41.2 | 4-16 | Claude Haiku 5.5 (Low) | — |
 | 4 | `gemma4:26b-nvfp4` | GS 34.8 | 29-111 | GPT-5.5 Instant (June 2026) | 1438 ±7 |
 | 5 | `qwen3.5:9b-q4_K_M` | GS 33.3 | 11-42 | GPT-5.4 nano (Medium), deprecated | — |
@@ -281,7 +282,7 @@ No pick.
 - **Flint 1.1's score is its vendor's, for the full-precision model:** TB 64.5 with Terminus 2, AA's agent [\[12\]](#ref-12). Recursive publishes no Terminal-Bench score for a 4-bit build. It reports that NVFP4 (simulated in BF16) cost 1.2 points of solve rate, averaged over six coding agents, against 3.4 points for Flint 1.0 [\[12\]](#ref-12). Its weights plus 64k of context (25.5 GB, estimate) only just fit 80% of a 32 GB Mac, so they need the raised GPU memory limit ([section 3](#config-gpu-limit)); its GGUF build `flint-1.1:40b-a2b-q4_K_M` (24 GB) plus context doesn't fit (estimate).
 - **Watch [\#19191](https://github.com/ollama/ollama/issues/19191) with Flint.** In the report, after one tool call with a whole-number argument (a timeout in milliseconds), later calls return that argument as a string, `"30000.0"`, and an agent that checks arguments against the tool's schema rejects every such call. The reporter traces it to Ollama's `flint` renderer, which writes earlier arguments back into the prompt as decimals. An Ollama collaborator has opened a fix that says it fixes this report ([PR 19252](https://github.com/ollama/ollama/pull/19252), not merged as of 2026-12-11). Flint 1.1 uses the same `flint` renderer [\[29\]](#ref-29). Until a release ships the fix, test Flint in OpenCode before relying on it.
 - **General: `qwen3.5:27b-int4` is \#1** (GS 41.8). This MLX build is 16 GB, smaller than the 17-18 GB of the other dense picks, so it's slightly faster, and it ranks above `qwen3.6:27b-q4_K_M` (GS 41.2) and `muse-glimmer:30b-nvfp4` (GS 42.4), which are within 3 points.
-- **On LMArena, `gemma4:26b-nvfp4` rates as well as the top General picks** (1438 ±7; Muse 1426 ±10, close to it; `qwen3.5:27b` 1409 ±4, clearly lower), though its GS is lower [\[11\]](#ref-11). For writing and chat it's a strong choice, and it's the fast one.
+- **On LMArena, `gemma4:26b-nvfp4` rates as well as the top General picks** (1438 ±7; Muse 1425 ±10, close to it; `qwen3.5:27b` 1409 ±4, clearly lower), though its GS is lower [\[11\]](#ref-11). For writing and chat it's a strong choice, and it's the fast one.
 - **`qwen3.6:27b` is listed as its GGUF build here.** Its MLX build `qwen3.6:27b-nvfp4` (19 GB) would estimate under 15 tok/s on every machine in this tier.
 - **The dense 27B and 30B picks estimate 15+ tok/s only on the M5 Max, and `qwen3.5:27b-int4` also on the M4 Max.** Expect about 4-15 on the other chips.
 - **Coding picks here assume the raised GPU memory limit** ([section 3](#config-gpu-limit)): each needs its weights plus 64k of context, 21-26 GB (estimate), within 80% of RAM. With that limit, the two Ornith 35B MoE models and Flint 1.1 fit and lead coding on their vendors' scores [\[6\]](#ref-6)[\[12\]](#ref-12). They're the fast options (37-186 tok/s).
@@ -301,9 +302,9 @@ No pick.
 
 | \# | Model | Score | Est. tok/s | Equivalent paid model | LMArena |
 |:---|:---|:---|:---|:---|:---|
-| 1 | `inkling-2-mini:26b-a5b-nvfp4` | GS5 15.7 | 40-89 | Claude Haiku 5.5 (Medium) | 1369 ±7 |
+| 1 | `inkling-2-mini:26b-a5b-nvfp4` | GS5 15.7 | 40-89 | Claude Haiku 5.5 (Medium) | 1368 ±7 |
 | 2 | `qwen4:35b-a3b-nvfp4` | GS5 11.0 | 80-181 | Gemini 3.5 Flash-Lite | — |
-| 3 | `muse-glimmer:30b-nvfp4` | GS5 9.4 | 9-21 | GPT-6 Luna (Low) | 1426 ±10 |
+| 3 | `muse-glimmer:30b-nvfp4` | GS5 9.4 | 9-21 | GPT-6 Luna (Low) | 1425 ±10 |
 | 4 | `qwen3.8:27b-nvfp4` | GS5 8.7 | 9-20 | Gemini 3.1 Flash-Lite, deprecated | 1435 ±4 |
 | 5 | `qwen3.6:35b-a3b-nvfp4` | GS5 6.8 | 83-186 | GPT-6 Luna (Non-reasoning) | — |
 
@@ -332,7 +333,7 @@ No pick.
 - **Use the extra memory for a 128k context window, not a bigger quantization.** A bigger quantization like `q8_0` or `mxfp8` is slower, and AA has no scores that show what it gains.
 - **General is ranked on GS5 here** ([how to read this](#how-to-read-this)). `inkling-2-mini:26b-a5b-nvfp4` (GS5 15.7) leads by 4.7 points; `qwen4:35b-a3b-nvfp4` is \#2 (GS5 11.0), at 80-181 tok/s; see the Mac 128 GB notes for its effort setting and cautions. The other picks score GS5 6.8-9.4.
 - **`inkling-2-mini` is Thinking Machines' 26.4B MoE with 3.4B active parameters per pass.** 12 of its 24 layers run three times per token, which Thinking Machines counts as 5.4B effective active parameters [\[10\]](#ref-10); the speed estimate uses 5.4B.
-  - Its LMArena rating (1369 ±7) is clearly below Muse Glimmer and Qwen3.8 27B (1426-1435), whose ranges don't overlap it [\[11\]](#ref-11).
+  - Its LMArena rating (1368 ±7) is clearly below Muse Glimmer and Qwen3.8 27B (1425-1435), whose ranges don't overlap it [\[11\]](#ref-11).
   - Thinking Machines warns that it sometimes gets stuck in long reasoning loops, particularly when debugging code, and recommends limits on output tokens and agent turns [\[10\]](#ref-10).
   - The MLX build (20.2 GB) is listed because it's within 10% of the GGUF build `inkling-2-mini:26b-a5b-iq4_NL` (19 GB). If it stalls on your Mac, use the GGUF build.
 - **The dense General picks (Muse Glimmer, Qwen3.8 27B) estimate 15+ tok/s only on the M4 Max and M5 Max.**
@@ -351,9 +352,9 @@ No pick.
 
 | \# | Model | Score | Est. tok/s | Equivalent paid model | LMArena |
 |:---|:---|:---|:---|:---|:---|
-| 1 | `mistral-5-nano:95b-a7b-nvfp4` | GS5 24.3 | 63-97 | GPT-6.1 Terra (Low) | 1421 ±11 |
+| 1 | `mistral-5-nano:95b-a7b-nvfp4` | GS5 24.3 | 63-97 | GPT-6.1 Terra (Low) | 1419 ±10 |
 | 2 | `qwen3.8-flash-next:125b-a6b-nvfp4` | GS5 16.1 | 66-101 | Claude Haiku 5.5 (Medium) | — |
-| 3 | `inkling-2-mini:26b-a5b-nvfp4` | GS5 15.7 | 58-89 | Claude Haiku 5.5 (Medium) | 1369 ±7 |
+| 3 | `inkling-2-mini:26b-a5b-nvfp4` | GS5 15.7 | 58-89 | Claude Haiku 5.5 (Medium) | 1368 ±7 |
 | 4 | `qwen4:35b-a3b-nvfp4` | GS5 11.0 | 118-181 | Gemini 3.5 Flash-Lite | — |
 | 5 | `nemotron-3.5-super:120b-a12b-nvfp4` | GS5 8.5 | 30-46 | Gemini 3.1 Flash-Lite, deprecated | 1415 ±10 |
 
@@ -472,8 +473,8 @@ No pick.
 
 | \# | Model | Score | Est. tok/s | Equivalent paid model | LMArena |
 |:---|:---|:---|:---|:---|:---|
-| 1 | `mistral-5-nano:95b-a7b-q4_K_M` | GS5 24.3 | 16-18 | GPT-6.1 Terra (Low) | 1421 ±11 |
-| 2 | `inkling-2-mini:26b-a5b-iq4_NL` | GS5 15.7 | 16-18 | Claude Haiku 5.5 (Medium) | 1369 ±7 |
+| 1 | `mistral-5-nano:95b-a7b-q4_K_M` | GS5 24.3 | 16-18 | GPT-6.1 Terra (Low) | 1419 ±10 |
+| 2 | `inkling-2-mini:26b-a5b-iq4_NL` | GS5 15.7 | 16-18 | Claude Haiku 5.5 (Medium) | 1368 ±7 |
 | 3 | `qwen4:35b-a3b-q4_K_M` | GS5 11.0 | 32-36 | Gemini 3.5 Flash-Lite | — |
 | 4 | `qwen3.6:35b-a3b-q4_K_M` | GS5 6.8 | 30-34 | GPT-6 Luna (Non-reasoning) | — |
 | 5 | `gemma4:26b-a4b-it-qat` | GS5 5.0 | 25-29 | GPT-6 Luna (Non-reasoning) | 1438 ±7 |
@@ -517,11 +518,11 @@ No pick.
 
 | \# | Model | Score | Est. tok/s | Equivalent paid model | LMArena |
 |:---|:---|:---|:---|:---|:---|
-| 1 | `mistral-5-nano:95b-a7b-q4_K_M` | GS5 24.3 | 16-18 | GPT-6.1 Terra (Low) | 1421 ±11 |
-| 2 | `inkling-2-mini:26b-a5b-iq4_NL` | GS5 15.7 | ~138 | Claude Haiku 5.5 (Medium) | 1369 ±7 |
+| 1 | `mistral-5-nano:95b-a7b-q4_K_M` | GS5 24.3 | 16-18 | GPT-6.1 Terra (Low) | 1419 ±10 |
+| 2 | `inkling-2-mini:26b-a5b-iq4_NL` | GS5 15.7 | ~138 | Claude Haiku 5.5 (Medium) | 1368 ±7 |
 | 3 | `qwen4:35b-a3b-q4_K_M` | GS5 11.0 | 32-36 | Gemini 3.5 Flash-Lite | — |
 | 4 | `qwen3.8:27b-q4_K_M` | GS5 8.7 | ~30 | Gemini 3.1 Flash-Lite, deprecated | 1435 ±4 |
-| 5 | `muse-glimmer:30b-q4_K_M` | GS5 9.4 | ~30 | GPT-6 Luna (Low) | 1426 ±10 |
+| 5 | `muse-glimmer:30b-q4_K_M` | GS5 9.4 | ~30 | GPT-6 Luna (Low) | 1425 ±10 |
 
 **Agentic coding**
 
@@ -806,6 +807,22 @@ The value is in MB. It must be larger than the model and smaller than total RAM 
 
 ------------------------------------------------------------------------
 
+## Neutrino-2 (unranked) {#neutrino-2}
+
+**For 16 GB Macs, Fermion Research’s Neutrino-2 is worth watching.** It compresses Inkling 2 Mini to 4.84 GB on Apple silicon and 4.80 GB on NVIDIA. Fermion distributes `.weights` files for its own runtime. Its local API supports OpenAI-compatible chat, but OpenCode tool calling is unverified. The builds fall outside the Ollama rankings [\[97\]](#ref-97).
+
+| What Fermion measured | Vendor result [\[97\]](#ref-97) |
+|:---|:---|
+| Decode speed on a 16 GB M5 MacBook Air | 44.4 tok/s without speculative decoding; 102.1 tok/s with the 131 MB draft head |
+| Memory on a 16 GB MacBook Air at 131,072 tokens | 6.3 GB with Fermion-KV Compact; 9.9 GB with the FP16 cache |
+| Average accuracy across nine benchmarks | 86.97% versus 88.01% for Inkling 2 Mini, or 98.8% of the original average |
+
+These results do not establish fit on an 8 GB Mac or predict speed on other chips. The nine benchmarks omit Terminal-Bench 2.1. On Windows, Fermion specifies a Turing or newer NVIDIA GPU. With Fermion-KV’s 4-bit cache, it lists 32K context with 8 GB of VRAM and 131K with at least 16 GB [\[97\]](#ref-97).
+
+**Check the license before internal business use.** The Fermion Community License 1.1 small-business terms require both prior fiscal year gross revenue and total funding to be below US$1 million each, including affiliates. Commercial use under those terms requires free registration. Organizations outside the license’s free-use categories need a commercial license [\[98\]](#ref-98).
+
+------------------------------------------------------------------------
+
 ## Watched issues
 
 A closed issue may still affect your installation until your Ollama release includes the fix.
@@ -836,11 +853,11 @@ A closed issue may still affect your installation until your Ollama release incl
 <li id="ref-4">Ollama v0.40.0 release notes, &ldquo;Models run on MLX on Apple Silicon by default&rdquo;: <a href="https://github.com/ollama/ollama/releases/tag/v0.40.0">https://github.com/ollama/ollama/releases/tag/v0.40.0</a></li>
 <li id="ref-5">Ollama blog, MLX performance: <a href="https://ollama.com/blog/mlx-performance">https://ollama.com/blog/mlx-performance</a></li>
 <li id="ref-6">Ornith Team, Ornith-1.5 announcement and benchmark tables: <a href="https://ornith.ai/ornith_1_5.html">https://ornith.ai/ornith_1_5.html</a></li>
-<li id="ref-7">Artificial Analysis leaderboard (per-eval scores and Terminal-Bench 2.1 and 4.1, read 2026-12-25): <a href="https://artificialanalysis.ai/leaderboards/models">leaderboard</a> · <a href="https://artificialanalysis.ai/models/muse-glimmer-1-5">Muse Glimmer 1.5</a>. Deprecated models&rsquo; scores come from their own AA pages, e.g. <a href="https://artificialanalysis.ai/models/qwen3-5-27b">Qwen3.5 27B</a>. GDP.pdf v1.0 scores come from the <a href="https://web.archive.org/web/20261218010324/https://artificialanalysis.ai/leaderboards/models">last archived leaderboard on Index v5.0.2</a> (2026-12-18 01:03 UTC) and archived pages for deprecated models.</li>
+<li id="ref-7">Artificial Analysis leaderboard (per-eval scores and Terminal-Bench 2.1 and 4.1, read 2026-12-26): <a href="https://artificialanalysis.ai/leaderboards/models">leaderboard</a> · <a href="https://artificialanalysis.ai/models/muse-glimmer-1-5">Muse Glimmer 1.5</a>. Deprecated models&rsquo; scores come from their own AA pages, e.g. <a href="https://artificialanalysis.ai/models/qwen3-5-27b">Qwen3.5 27B</a>. GDP.pdf v1.0 scores come from the <a href="https://web.archive.org/web/20261218010324/https://artificialanalysis.ai/leaderboards/models">last archived leaderboard on Index v5.0.2</a> (2026-12-18 01:03 UTC) and archived pages for deprecated models.</li>
 <li id="ref-8">Mistral 5 Nano model card, Ollama defaults and tag configs: <a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview</a> · <a href="https://raw.githubusercontent.com/ollama/ollama/v0.40.25/model/renderers/nemochonk.go">https://raw.githubusercontent.com/ollama/ollama/v0.40.25/model/renderers/nemochonk.go</a> · <a href="https://registry.ollama.ai/v2/library/mistral-5-nano/blobs/sha256:c61fc9619927529036c9cc4b5c9979c11500184365713d177894029c5cb47c4e">https://registry.ollama.ai/v2/library/mistral-5-nano/blobs/sha256:c61fc9619927529036c9cc4b5c9979c11500184365713d177894029c5cb47c4e</a> · <a href="https://registry.ollama.ai/v2/library/mistral-5-nano/blobs/sha256:7e6f4139cc496aaff45769ba56f453038e52780b488ea87b24a414b8c5c29bca">https://registry.ollama.ai/v2/library/mistral-5-nano/blobs/sha256:7e6f4139cc496aaff45769ba56f453038e52780b488ea87b24a414b8c5c29bca</a></li>
 <li id="ref-9">Mistral 5 Ecosystem Open-Weight License, sections 2 and 3: <a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md">https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md</a></li>
 <li id="ref-10">Thinking Machines, Inkling 2 Mini model card (26.4B total, 3.4B active, 5.4B effective active with three passes through the looped layers; known limitations; Terminal-Bench 2.1 run in pi; Apache 2.0): <a href="https://thinkingmachines.ai/model-card/inkling-2-mini/">https://thinkingmachines.ai/model-card/inkling-2-mini/</a></li>
-<li id="ref-11">LMArena text leaderboard with style control, overall category, published 2026-12-23 (dataset config <code>text_style_control</code>, split <code>latest</code>; ratings with lower and upper bounds; for duplicate names use the row with the most votes): <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset">https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset</a>; leaderboard: <a href="https://lmarena.ai/leaderboard/text">https://lmarena.ai/leaderboard/text</a></li>
+<li id="ref-11">LMArena text leaderboard with style control, overall category, published 2026-12-24 (dataset config <code>text_style_control</code>, split <code>latest</code>; ratings with lower and upper bounds; for duplicate names use the row with the most votes): <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset">https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset</a>; leaderboard: <a href="https://lmarena.ai/leaderboard/text">https://lmarena.ai/leaderboard/text</a></li>
 <li id="ref-12">Recursive, Flint 1.1 model card (39.8B total, ~2.5B active; Terminal-Bench 2.1 64.5 with Terminus 2, BF16, mean pass@1 over 5 attempts; NVFP4 simulated in BF16 costs 1.2 points of solve rate across six agents; temperature 1.0, top-p 0.95, top-k 20; Apache 2.0): <a href="https://huggingface.co/RecursiveSI/flint-v1.1">https://huggingface.co/RecursiveSI/flint-v1.1</a></li>
 <li id="ref-13">IST Austria DASLab, Qwen4-35B-A3B GSQ-RCO GGUF model card (results table: full BF16 model and each build on AIME25, GPQA-Diamond, LiveCodeBench v6, Terminal-Bench 2.1 with Terminus-2 and DeepSWE 1.1, one seed for the agentic benchmarks, all at reasoning effort xhigh; n-gram table kept off the GPU in llama.cpp): <a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF">https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF</a></li>
 <li id="ref-14">Ollama docs, Context length: <a href="https://docs.ollama.com/context-length">https://docs.ollama.com/context-length</a></li>
@@ -926,12 +943,15 @@ A closed issue may still affect your installation until your Ollama release incl
 <li id="ref-94">OpenCode 2 docs, Agents: <a href="https://opencode.ai/v2/docs/agents">https://opencode.ai/v2/docs/agents</a></li>
 <li id="ref-95">OpenCode 2 docs, MCP servers: <a href="https://opencode.ai/v2/docs/mcp-servers">https://opencode.ai/v2/docs/mcp-servers</a></li>
 <li id="ref-96">Ollama PR 19310, &ldquo;cmd/launch: fix OpenCode v2 launch and config parsing&rdquo; (&ldquo;OpenCode v2 rejects <code>--model</code> on the bare command&rdquo;), in v0.40.12: <a href="https://github.com/ollama/ollama/pull/19310">https://github.com/ollama/ollama/pull/19310</a></li>
+<li id="ref-97">Fermion Research, <a href="https://huggingface.co/FermionResearch/Neutrino-2/tree/8b242b071c7ff77d34a57c42deb4450d36ce7c27">Neutrino-2 files</a> and <a href="https://huggingface.co/FermionResearch/Neutrino-2/blob/8b242b071c7ff77d34a57c42deb4450d36ce7c27/README.md">model card, benchmarks and runtime requirements</a></li>
+<li id="ref-98">Fermion Research, <a href="https://huggingface.co/FermionResearch/Neutrino-2/blob/8b242b071c7ff77d34a57c42deb4450d36ce7c27/LICENSE.md">Fermion Community License 1.1, sections 1 and 2</a></li>
 </ol>
 
 <!-- STATE (read by the update process; not shown on the page)
-refreshed: 2026-12-25
+refreshed: 2026-12-26
 [source versions]
-library_checked: 2026-12-25 03:41 UTC
+neutrino_2_revision: 8b242b071c7ff77d34a57c42deb4450d36ce7c27
+library_checked: 2026-12-26 00:26 UTC
 opencode_stable: v2.6.7
 ollama_stable: v0.40.26
 aa_index_version: 5.1.1
@@ -942,7 +962,7 @@ aa_general_score: GS = hle 10, lcr 5 (both required; legacy columns after Index 
 vendor_tb_rule: vendor Terminal-Bench 2.1 counts only with the Terminus 2 harness (tb_harness in candidates.json; user decision 2026-11-04); ornith-1.5:122b (Claude Code) and nemotron-3.5-bolt:74b (harness unstated) dropped from coding
 lmarena_column: General tables show LMArena text style-control rating (overall), not part of GS (user decision 2026-11-04); ratings from publish date in lmarena_publish_date
 benchmarks_research: docs/research/benchmarks.md (2026-11-04)
-lmarena_publish_date: 2026-12-23
+lmarena_publish_date: 2026-12-24
 macbook_pro_newest: MacBook Pro (14-inch PROLED XDR, M5 Pro or M5 Max)
 macbook_pro_list: MacBook Pro (14-inch PROLED XDR, M5 Pro or M5 Max); MacBook Pro (14-inch, M5 Pro or M5 Max); MacBook Pro (14-inch, M6); MacBook Pro (16-inch PROLED XDR, M5 Pro or M5 Max); MacBook Pro (16-inch, M5 Pro or M5 Max); MacBook Pro (14-inch, M5); MacBook Pro (14-inch, M4 Pro or M4 Max, 2024); MacBook Pro (14-inch, M4, 2024); MacBook Pro (16-inch, 2024); MacBook Pro (14-inch, 2023); MacBook Pro (14-inch, M3 Pro or M3 Max, Nov 2023); MacBook Pro (14-inch, M3, Nov 2023); MacBook Pro (16-inch, 2023); MacBook Pro (16-inch, Nov 2023); MacBook Pro (13-inch, M2, 2022); MacBook Pro (14-inch, 2021); MacBook Pro (16-inch, 2021); MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports); MacBook Pro (13-inch, 2020, Two Thunderbolt 3 ports); MacBook Pro (13-inch, M1, 2020); MacBook Pro (13-inch, 2019, Four Thunderbolt 3 ports); MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports); MacBook Pro (15-inch, 2019); MacBook Pro (16-inch, 2019); MacBook Pro (13-inch, 2018, Four Thunderbolt 3 Ports); MacBook Pro (15-inch, 2018); MacBook Pro (13-inch, 2017, Four Thunderbolt 3 Ports); MacBook Pro (13-inch, 2017, Two Thunderbolt 3 ports); MacBook Pro (15-inch, 2017); MacBook Pro (13-inch, 2016, Four Thunderbolt 3 Ports); MacBook Pro (13-inch, 2016, Two Thunderbolt 3 ports); MacBook Pro (15-inch, 2016); MacBook Pro (Retina, 13-inch, Early 2015); MacBook Pro (Retina, 15-inch, Mid 2015); MacBook Pro (Retina, 13-inch, Mid 2014); MacBook Pro (Retina, 15-inch, Mid 2014); MacBook Pro (Retina, 13-inch, Early 2013); MacBook Pro (Retina, 13-inch, Late 2013); MacBook Pro (Retina, 15-inch, Early 2013); MacBook Pro (Retina, 15-inch, Late 2013); MacBook Pro (13-inch, Mid 2012); MacBook Pro (15-inch, Mid 2012); MacBook Pro (Mid 2012); MacBook Pro (Retina, 13-inch, Late 2012); MacBook Pro (Retina, Mid 2012); MacBook Pro (13-inch, Early 2011); MacBook Pro (13-inch, Late 2011); MacBook Pro (15-inch, Early 2011); MacBook Pro (15-inch, Late 2011); MacBook Pro (17-inch, Early 2011); MacBook Pro (17-inch, Late 2011); MacBook Pro (13-inch, Mid 2010); MacBook Pro (15-inch, Mid 2010); MacBook Pro (17-inch, Mid 2010); MacBook Pro (13-inch, Mid 2009); MacBook Pro (15-inch, 2.53GHz, Mid 2009); MacBook Pro (15-inch, Mid 2009); MacBook Pro (17-inch, Early 2009); MacBook Pro (17-inch, Mid 2009); MacBook Pro (15-inch Early 2008); MacBook Pro (15-inch, Late 2008); MacBook Pro (17-inch, Early 2008); MacBook Pro (17-inch, Late 2008); MacBook Pro (15-inch,  2.4 2.2GHz); MacBook Pro (15-inch, Late 2007); MacBook Pro (15-inch, Mid 2007); MacBook Pro (17-inch, 2.4GHZ); MacBook Pro (17-inch, Late 2007); MacBook Pro (17-inch, Mid 2007); MacBook Pro (15-inch Core 2 Duo); MacBook Pro (15-inch Glossy); MacBook Pro (17-inch Core 2 Duo); MacBook Pro (17-inch); MacBook Pro (original)
 dell_next_gen_found: Dell Pro Precision 5 Series 16 PW516261 (added to Windows 32 GB tier 2026-10-15 at user request; link to MC16260 unconfirmed). 2026-11-02: probes pa14270, mc16260, mb16260, pw716261, pw516262 invalid; Dell Pro Precision 7 16 PW716260 exists but tops out at RTX PRO 3000 12 GB, so not an MB16250 successor (not added); Dell Pro Precision 5 16S PW516260 exists, integrated graphics only (not added). 2026-11-10: user says Dell specs don't change; Dell checks dropped (probes mc16260, mb16260, pw516262, pw716261, pa14270 still invalid)
@@ -954,7 +974,7 @@ new_models_2026-11-19: inkling-2-small cloud-only (AA GS 57.2, TB 81.3); K2 Hori
 new_models_2026-12-04: qwen4:35b-a3b (AA GS5 12.6 at Xhigh only, Ollama default effort high; no TB 2.1 anywhere; 56.4B file incl. 20B n-gram table, 3B active); flint-1.1; medgemma2 health-specific (no AA, no TB); molmo3 no tools, 16k
 new_models_2026-11-27: inkling-2-mini (AA GS5 15.7, no GS; vendor TB 2.1 71.6 in pi, not counted; looped layers counted 3x for KV and 5.4B effective active for speed); hy4 cloud-only
 lfm3: lfm3 (vendor TB 12.9) and lfm3-vl/-audio/-omni have no GS (AA lists LFM3-1.7B and LFM3-VL-2B with Index only); lfm3 and lfm3-vl AA rows and local tags recorded in candidates.json, not ranked
-open_watched_issues: 19268,20177,20232,20319,20209,20230,20169,20175,20022,19886,19866,19829,19854,19947,19439,19273,19191,18754,16279,18131,17426,15880,17362,18840,17778,18649,18390,18354,16383,18053,18530,17882,17562,11991,12203,17197,16992,17957,13820,17602,17638,17656,18269,18275,15445,15315,18468,15670,17568,18861,15573,15719,16686,12751,18421,18658,18659,17765,19057,17347,19549,19529,19493,19694,19650,20357,20402,20440,20445,20462,20594,20608,20578,20580,20598,20531
+open_watched_issues: 20898,19268,20177,20232,20319,20209,20230,20169,20175,20022,19886,19866,19829,19854,19947,19439,19273,19191,18754,16279,18131,17426,15880,17362,18840,17778,18649,18390,18354,16383,18053,18530,17882,17562,11991,12203,17197,16992,17957,13820,17602,17638,17656,18269,18275,15445,15315,18468,15670,17568,18861,15573,15719,16686,12751,18421,18658,18659,17765,19057,17347,19549,19529,19493,19694,19650,20357,20402,20440,20445,20462,20594,20608,20578,20580,20598,20531
 homebrew_watch: Homebrew #329058 closed as likely fixed; Ollama #20232 remains open
 third_party_rules: (user decisions 2026-12-10/11) third-party Terminus 2 TB 2.1 counts, flagged (third-party) (tb_source; qwen4 61.8 from ISTA-DASLab); experimental third-party builds table per tier (candidates.json variants, variants_note, SKILL.md); host-backed n-gram tables left out of fit and speed (MLX load check fixed in 0.40.22)
 stack_0.40.22: released fixes for #20216 (PR 20261), #20173 and #19900 (PR 20280), #20177 load check (PR 19667), #19268 MLX stop (PR 20051); cautions removed, load_check_full dropped. #20177 and #19268 stay open on GitHub (PRs don't reference them; a 32 GB M6 'same problem' comment on #20177 came 13 h after the 0.40.22 tag, version not stated): re-check next Refresh
@@ -963,7 +983,7 @@ aa_gdp_pdf: GDP.pdf v1.0 pinned in aa_gdp_pdf_v1_0.json (Wayback capture 2026121
 refresh_2026-12-18: Ollama 0.40.23 (PR 20513 max_completion_tokens honored incl. reasoning; OpenCode 2.6.x sends limit.output as max_completion_tokens, fallback 32000) and 0.40.24 (PR 20597 closes #14986; molmoweb2 tools/thinking stripped); OpenCode 2.6.0-2.6.4 no Ollama provider changes; config example limit.output 16384 -> 32768 (user decision 2026-12-18). New library: nemotron-3.5-bolt:e2b (no AA/HLE/TB), molmoweb2 (no tools), decision models clef-2 nemotron-3.5-decision d3.1-nano, embeddinggemma-biomed. ISTA Qwen4 K builds and IQ2_S/Q2_K_XL/IQ3_XXS left out (no ollama.com upload, n-gram file must be renamed; user decision 2026-12-18). New unconfirmed reports: #20594 (qwen4 MLX panic on long prefill, caution shown with #20175), #20608 #20578 #20580 #20598 #20531 (tool-call/renderer, tracked in tool_call_note, not shown)
 watched_note: open_watched_issues includes unverified tool-call reports tracked for confirmation only (not shown in the report; see candidates.json tool_call_note)
 fleet_sha256: 3204c373cf09e4896f6290db09d8ac30a3ac95797f3ed910db649f1a7d860088
-candidates_sha256: 94dcf9f4920578753c9bfa18072dbfd9ca5f8905d016dc44377ab8adcd74e252
+candidates_sha256: 709e5ac2a7694f51f7d4343b7fab84ab65fd232b9e5a118f3e873c5fe512f107
 gdp_v10_sha256: 78a9b6ec115b669db426631f06d1ea62f667786b9b188ff2347f9ca0e3810c3a
 [picks]
 Mac M1 8 GB | general | 1 | qwen3:4b-thinking-2507-q4_K_M | GS 16.6

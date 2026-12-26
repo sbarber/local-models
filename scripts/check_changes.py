@@ -4,7 +4,7 @@ import argparse, json, os, re, subprocess, sys, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from change_detection import INPUTS, content_hash, gdp_v11_coverage, score_changes, updated_models, summary
+from change_detection import INPUTS, content_hash, gdp_v11_coverage, neutrino_changes, score_changes, updated_models, summary
 from verify_facts import check_equivalents, table_rows
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -117,6 +117,11 @@ def library():
     if fresh:
         reasons.append("Ollama library models added/updated since " + since + ": " + ", ".join(fresh))
 check("Ollama library", library)
+
+def neutrino():
+    metadata = json.loads(get("https://huggingface.co/api/models/FermionResearch/Neutrino-2"))
+    reasons.extend(neutrino_changes(state, metadata))
+check("Neutrino-2", neutrino)
 
 # 4. LMArena publish date
 def arena():

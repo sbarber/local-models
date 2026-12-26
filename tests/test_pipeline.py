@@ -303,6 +303,16 @@ class ReportTests(unittest.TestCase):
 
 
 class ChangeDetectionTests(unittest.TestCase):
+    def test_neutrino_release_watch(self):
+        metadata = {"sha": "a" * 40}
+        state = {"neutrino_2_revision": metadata["sha"]}
+        self.assertEqual(change_detection.neutrino_changes(state, metadata), [])
+        for previous in ({}, {"neutrino_2_revision": "b" * 40}):
+            self.assertIn("Neutrino-2", change_detection.neutrino_changes(previous, metadata)[0])
+        for broken in ({}, {"sha": None}, {"sha": "invalid"}):
+            with self.assertRaises(ValueError):
+                change_detection.neutrino_changes(state, broken)
+
     def test_score_change_even_if_index_version_is_unchanged(self):
         candidates = json.loads((ROOT / "candidates.json").read_text())["models"]
         models = json.loads((ROOT / "tests/fixtures/aa_models.json").read_text())

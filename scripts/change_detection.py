@@ -14,6 +14,16 @@ def content_hash(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def neutrino_changes(state, metadata):
+    """Watch Fermion's release independently of Ollama ranking eligibility."""
+    revision = metadata.get("sha")
+    if not isinstance(revision, str) or not re.fullmatch("[0-9a-f]{40}", revision):
+        raise ValueError("Missing or invalid Neutrino-2 revision")
+    if revision == state.get("neutrino_2_revision"):
+        return []
+    return [f"Fermion Research Neutrino-2 updated ({revision[:12]}): review the unranked watch section"]
+
+
 def score_changes(models, candidates):
     live = {m["name"]: row(m) for m in models}
     if not live or len(live) != len(models):
