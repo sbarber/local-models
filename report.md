@@ -817,7 +817,17 @@ The value is in MB. It must be larger than the model and smaller than total RAM 
 | Memory on a 16 GB MacBook Air at 131,072 tokens | 6.3 GB with Fermion-KV Compact; 9.9 GB with the FP16 cache |
 | Average accuracy across nine benchmarks | 86.97% versus 88.01% for Inkling 2 Mini, or 98.8% of the original average |
 
-These results do not establish fit on an 8 GB Mac or predict speed on other chips. The nine benchmarks omit Terminal-Bench 2.1. On Windows, Fermion specifies a Turing or newer NVIDIA GPU. With Fermion-KV’s 4-bit cache, it lists 32K context with 8 GB of VRAM and 131K with at least 16 GB [\[97\]](#ref-97).
+These results do not establish fit on an 8 GB Mac or predict speed on other chips. The nine benchmarks omit Terminal-Bench 2.1.
+
+**Windows 10/11 and Linux (x86-64 or Arm64):** Fermion specifies a Turing or newer NVIDIA GPU. Its model card gives the following context limits [\[97\]](#ref-97):
+
+| NVIDIA VRAM | Context | Conditions |
+|:---|:---|:---|
+| 6 GB | 16K | `fermion-research` 0.3.38 or later keeps some expert weights in system RAM |
+| 8 GB | 32K | Fermion-KV 4-bit cache |
+| 16 GB or more | 131K | Fermion-KV 4-bit cache |
+
+For the [Windows 32 GB tier](#tier-win-32), the 6 GB and 8 GB configurations both fall short of the 64K context required for the coding tables [\[15\]](#ref-15).
 
 **Check the license before internal business use.** The Fermion Community License 1.1 small-business terms require both prior fiscal year gross revenue and total funding to be below US$1 million each, including affiliates. Commercial use under those terms requires free registration. Organizations outside the license’s free-use categories need a commercial license [\[98\]](#ref-98).
 
@@ -943,15 +953,15 @@ A closed issue may still affect your installation until your Ollama release incl
 <li id="ref-94">OpenCode 2 docs, Agents: <a href="https://opencode.ai/v2/docs/agents">https://opencode.ai/v2/docs/agents</a></li>
 <li id="ref-95">OpenCode 2 docs, MCP servers: <a href="https://opencode.ai/v2/docs/mcp-servers">https://opencode.ai/v2/docs/mcp-servers</a></li>
 <li id="ref-96">Ollama PR 19310, &ldquo;cmd/launch: fix OpenCode v2 launch and config parsing&rdquo; (&ldquo;OpenCode v2 rejects <code>--model</code> on the bare command&rdquo;), in v0.40.12: <a href="https://github.com/ollama/ollama/pull/19310">https://github.com/ollama/ollama/pull/19310</a></li>
-<li id="ref-97">Fermion Research, <a href="https://huggingface.co/FermionResearch/Neutrino-2/tree/8b242b071c7ff77d34a57c42deb4450d36ce7c27">Neutrino-2 files</a> and <a href="https://huggingface.co/FermionResearch/Neutrino-2/blob/8b242b071c7ff77d34a57c42deb4450d36ce7c27/README.md">model card, benchmarks and runtime requirements</a></li>
-<li id="ref-98">Fermion Research, <a href="https://huggingface.co/FermionResearch/Neutrino-2/blob/8b242b071c7ff77d34a57c42deb4450d36ce7c27/LICENSE.md">Fermion Community License 1.1, sections 1 and 2</a></li>
+<li id="ref-97">Fermion Research, <a href="https://huggingface.co/FermionResearch/Neutrino-2/tree/9de5612b098035e68e33bb67b841e083427581db">Neutrino-2 files</a> and <a href="https://huggingface.co/FermionResearch/Neutrino-2/blob/9de5612b098035e68e33bb67b841e083427581db/README.md">model card, benchmarks and runtime requirements</a></li>
+<li id="ref-98">Fermion Research, <a href="https://huggingface.co/FermionResearch/Neutrino-2/blob/9de5612b098035e68e33bb67b841e083427581db/LICENSE.md">Fermion Community License 1.1, sections 1 and 2</a></li>
 </ol>
 
 <!-- STATE (read by the update process; not shown on the page)
 refreshed: 2026-12-26
 [source versions]
-neutrino_2_revision: 8b242b071c7ff77d34a57c42deb4450d36ce7c27
-library_checked: 2026-12-26 00:26 UTC
+neutrino_2_revision: 9de5612b098035e68e33bb67b841e083427581db
+library_checked: 2026-12-26 12:30 UTC
 opencode_stable: v2.6.7
 ollama_stable: v0.40.26
 aa_index_version: 5.1.1
